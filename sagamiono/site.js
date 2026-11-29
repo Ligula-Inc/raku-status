@@ -123,6 +123,11 @@ const SIGNUP_TO = "";
       });
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
     risers.forEach(function (el) { io.observe(el); });
+    /* 保険。見張りが何かの拍子に動かなくても、中身が消えたままにならないように、
+       少ししたら全部出す。写真が1枚も出ないページになるのがいちばん困る。 */
+    setTimeout(function () {
+      risers.forEach(function (el) { el.classList.add("in"); });
+    }, 2500);
   }
 
   /* ヒーローは読み込んだ時点で順に出す */
@@ -333,5 +338,54 @@ const SIGNUP_TO = "";
       });
     }, { threshold: 0.3 });   // 画面より背の高い動画でも効くように、低めにする
     io.observe(v);
+  });
+})();
+
+/* ── メニューの親子。押すと開く ─────────────────────
+   リンクはすべて Tab で辿れるままにする。role="menu" の類は付けない
+   (これはサイトのナビで、アプリのメニューではないため)。 */
+(function () {
+  var nav = document.querySelector('.sitenav');
+  if (!nav) return;
+  var groups = Array.prototype.slice.call(nav.querySelectorAll('.navgrp'));
+  if (!groups.length) return;
+
+  function open(g, on) {
+    var btn = g.querySelector('.navtop'), sub = g.querySelector('.navsub');
+    if (!btn || !sub) return;
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    sub.hidden = !on;
+  }
+  function closeAll(except) {
+    groups.forEach(function (g) { if (g !== except) open(g, false); });
+  }
+
+  groups.forEach(function (g) {
+    var btn = g.querySelector('.navtop');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var on = btn.getAttribute('aria-expanded') === 'true';
+      closeAll(g);
+      open(g, !on);
+    });
+    // 中から外へ移ったら閉じる(Tab で抜けたとき)
+    g.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !g.contains(e.relatedTarget)) { open(g, false); }
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.navgrp')) { closeAll(null); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var opened = groups.filter(function (g) {
+      return g.querySelector('.navtop[aria-expanded="true"]');
+    })[0];
+    if (!opened) return;
+    open(opened, false);
+    var btn = opened.querySelector('.navtop');
+    if (btn) { btn.focus(); }
   });
 })();

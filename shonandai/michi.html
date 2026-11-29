@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=ad2a63c7">
+<link rel="stylesheet" href="style.css?v=c8d23348">
 <style>
 .draft-band{background:#8E3B26;color:#fff;margin:0;
   font:500 .82rem/1.55 "Noto Sans JP",system-ui,-apple-system,sans-serif;
@@ -28,13 +28,13 @@
 </style>
 </head>
 <body class="theme-yu">
-<p class="draft-band"><b>制作中のたたき台です（2026-11-17）。</b>料金・写真・文言は、まだ確定していません。</p>
+<p class="draft-band"><b>制作中のたたき台です（2026-11-30）。</b>料金・写真・文言は、まだ確定していません。</p>
 <div class="topbar">
   <div class="wrap">
-    <span><b class="num">10:00</b> 〜 翌 <b class="num">10:00</b>（<b class="num">24</b>時間）</span>
-    <span class="sep">／</span><span>第3月曜 休館</span>
-    <span class="sep">／</span><span>湘南台駅 徒歩2分</span>
-    <a class="tel" href="plans.html">24時間営業（第3月曜 休館）</a>
+    <span class="t-hours"><b class="num">10:00</b> 〜 翌 <b class="num">10:00</b>（<b class="num">24</b>時間）</span>
+    <span class="sep">／</span><span class="t-closed">第3月曜 休館</span>
+    <span class="sep">／</span><span class="t-near">湘南台駅 徒歩2分</span>
+    <a class="tel" href="https://rsv.temanasi.jp/382/room/search">宿泊のご予約</a>
   </div>
 </div>
 <nav class="sitenav" aria-label="サイト">
@@ -42,10 +42,11 @@
   <button class="burger" type="button" aria-expanded="false" aria-controls="sitelinks">
     <span class="bl" aria-hidden="true"></span><span class="btx">メニュー</span>
   </button>
-  <div class="links" id="sitelinks"><a href="onsen.html">日帰り<small>day bath</small></a><a href="capsule.html">泊まる<small>stay</small></a><a href="sauna.html">サウナ<small>sauna</small></a><a href="plans.html">料金<small>price</small></a><a href="michi.html" aria-current="page">湯の道<small>water</small></a><a href="floors.html">館内<small>floors</small></a><a href="p/dining.html">食事<small>dining</small></a><a href="access.html">行き方<small>access</small></a><a href="en/index.html" class="en">English<small>for visitors</small></a></div>
+  <div class="links" id="sitelinks"><a href="onsen.html">日帰り<small>day bath</small></a><a href="capsule.html">宿泊<small>stay</small></a><a href="sauna.html">サウナ<small>sauna</small></a><a href="plans.html">料金<small>price</small></a><a href="michi.html" aria-current="page">湯の道<small>water</small></a><a href="floors.html">館内<small>floors</small></a><div class="navgrp"><button class="navtop" type="button" aria-expanded="false" aria-controls="navsub6">サービス<small>service</small></button><div class="navsub" id="navsub6" hidden><a href="p/dining.html">食事<small>dining</small></a><a href="p/wamichi.html">ボディ＆フット 和路<small>relax</small></a></div></div><a href="access.html">行き方<small>access</small></a><a href="en/index.html" class="en">English<small>for visitors</small></a></div>
 </nav>
 <header class="hero ">
   <div class="hero-bg" aria-hidden="true"><img src="assets/fujiki-river-yugawara-onsen-02.jpg" alt="" width="1920" height="1440"></div>
+  
   <div class="wrap hero-in">
     <h1>湯の道</h1>
     <p class="lede">万葉集にも詠まれた関東一の古湯、奥湯河原の神谷温泉。その湯が、山を越えて湘南台まで来ています。</p>
@@ -57,59 +58,55 @@
 
 <section class="ysec ysec-jo">
   <div class="wrap">
-    <h2 class="jo">湯は、山を越えてくる。</h2>
-    <p class="jo-p">神奈川の西のはずれ、箱根の山が相模湾に落ちていく谷に、1300年前から湧いている湯があります。<br>
-    その湯を、車で山をいくつも越えて、駅前のこの建物まで。毎日のことです。</p>
+    <h2 class="jo" data-f="jo_h">湯は、山を越えてくる。</h2>
+    <p class="jo-p" data-f="jo_body">神奈川の西のはずれ、箱根の山が相模湾に落ちていく谷に、1300年前から湧いている湯があります。<br>その湯を、車で山をいくつも越えて、駅前のこの建物まで。毎日のことです。</p>
   </div>
 </section>
 
 <section class="photoband">
-  <figure>
-    <img src="assets/man-yo-park-yugawara-onsen.jpg" alt="湯河原温泉の万葉公園" width="1920" height="1280" loading="lazy">
-    <figcaption>写真：万葉公園（湯河原温泉）。公園の名は、この土地の湯を詠んだ歌集からきています。</figcaption>
-  </figure>
+  <figure><img data-f="band1" src="assets/man-yo-park-yugawara-onsen.jpg" alt="湯河原温泉の万葉公園" width="1920" height="1280" loading="lazy"><figcaption data-f="band1_cap">写真：万葉公園（湯河原温泉）。公園の名は、この土地の湯を詠んだ歌集からきています。</figcaption></figure>
 </section>
 
 <section class="ysec ysec-waka">
   <div class="wrap grid">
-    <div class="c1"><h2 class="sec-head">1300年、<br class="pc">湧いている。</h2></div>
+    <div class="c1"><h2 class="sec-head" data-f="waka_h">1300年、<br class='pc'>湧いている。</h2></div>
     <div class="c2">
       <blockquote class="waka">
-        <p>足柄の土肥の河内に出づる湯の<br>世にもたのらに子ろが言はなくに</p>
-        <cite>万葉集 巻十四</cite>
+        <p data-f="waka_poem">足柄の土肥の河内に出づる湯の<br>世にもたのらに子ろが言はなくに</p>
+        <cite data-f="waka_cite">万葉集 巻十四</cite>
       </blockquote>
-      <p>湯河原の湯は、奈良時代に編まれた万葉集にすでに詠まれています。<b>土肥</b>は湯河原一帯の古い呼び名。谷あいに湧いてゆらぐ湯を、恋人の揺れる心にたとえた恋の歌です。</p>
-      <p>万葉集に出てくる温泉は、道後・有馬・南紀白浜など、選りぬきの古湯だけ。<b>東日本からは、湯河原ただ一つ。</b>文献のうえで、関東でいちばん古い温泉といえます。</p>
-      <p>平城京に都があったころ、この谷にはもう湯が湧いていた。その同じ土地の湯が、いま湘南台の湯船に張られています。</p>
+      <p data-f="waka_a">湯河原の湯は、奈良時代に編まれた万葉集にすでに詠まれています。<b>土肥</b>は湯河原一帯の古い呼び名。谷あいに湧いてゆらぐ湯を、恋人の揺れる心にたとえた恋の歌です。</p>
+      <p data-f="waka_b">万葉集に出てくる温泉は、道後・有馬・南紀白浜など、選りぬきの古湯だけ。<b>東日本からは、湯河原ただ一つ。</b>文献のうえで、関東でいちばん古い温泉といえます。</p>
+      <p data-f="waka_c">平城京に都があったころ、この谷にはもう湯が湧いていた。その同じ土地の湯が、いま湘南台の湯船に張られています。</p>
     </div>
   </div>
 </section>
 
 <section class="ysec ysec-dark">
   <div class="wrap grid">
-    <div class="c1"><h2 class="sec-head">江戸では、<br class="pc">東の小結。</h2></div>
+    <div class="c1"><h2 class="sec-head" data-f="edo_h">江戸では、<br class='pc'>東の小結。</h2></div>
     <div class="c2">
-      <p>江戸時代、温泉地を相撲の番付にならって格付けした「諸国温泉効能鑑」という刷り物がありました。湯河原温泉は、<b>東の温泉地のベスト3にあたる三役（小結）</b>に名を連ねています。</p>
-      <p>当時から評判だったのは、傷への効きめでした。石膏の成分を多く含むこの湯は<b>「傷の湯」</b>と呼ばれ、打ち身や傷、術後の回復が早いことで知られていました。江戸の史料にも、身の痛みにはとくによく効くと記されています。</p>
-      <p>土肥の豪族・土肥氏は、源頼朝の挙兵を助けた一族でもあります。湯と人の行き来が、ずいぶん古くからあった谷です。</p>
+      <p data-f="edo_a">江戸時代、温泉地を相撲の番付にならって格付けした「諸国温泉効能鑑」という刷り物がありました。湯河原温泉は、<b>東の温泉地のベスト3にあたる三役（小結）</b>に名を連ねています。</p>
+      <p data-f="edo_b">当時から評判だったのは、傷への効きめでした。石膏の成分を多く含むこの湯は<b>「傷の湯」</b>と呼ばれ、打ち身や傷、術後の回復が早いことで知られていました。江戸の史料にも、身の痛みにはとくによく効くと記されています。</p>
+      <p data-f="edo_c">土肥の豪族・土肥氏は、源頼朝の挙兵を助けた一族でもあります。湯と人の行き来が、ずいぶん古くからあった谷です。</p>
     </div>
   </div>
 </section>
 
 <section class="pair">
   <div class="wrap">
-    <figure><img src="assets/ph-gensen-sign.jpg" alt="神谷温泉の表札" width="1800" height="1200" loading="lazy"><figcaption>写真：源泉の表札。この奥に、三本の自家源泉があります。</figcaption></figure>
-    <figure><img src="assets/downtown-yugawara-20120822.jpg" alt="湯河原の町と相模湾" width="1920" height="1280" loading="lazy"><figcaption>写真：湯河原の町と相模湾。山と海のあいだの、細い谷です。</figcaption></figure>
+    <figure><img data-f="pair1" src="assets/ph-gensen-sign.jpg" alt="神谷温泉の表札" width="1800" height="450" loading="lazy"><figcaption data-f="pair1_cap">写真：源泉の表札。この奥に、三本の自家源泉があります。</figcaption></figure>
+    <figure><img data-f="pair2" src="assets/downtown-yugawara-20120822.jpg" alt="湯河原の町と相模湾" width="1920" height="1280" loading="lazy"><figcaption data-f="pair2_cap">写真：湯河原の町と相模湾。山と海のあいだの、細い谷です。</figcaption></figure>
   </div>
 </section>
 
 <section class="ysec">
   <div class="wrap grid">
-    <div class="c1"><h2 class="sec-head">湯河原という町。</h2></div>
+    <div class="c1"><h2 class="sec-head" data-f="town_h">湯河原という町。</h2></div>
     <div class="c2">
-      <p>箱根の山が相模湾に落ちていく、その切れ目に湯河原はあります。藤木川と千歳川が刻んだ谷に宿が並び、源泉が集まる一帯には湯けむりの上がる<b>温泉櫓</b>が立っています。</p>
-      <p>湧出量が多く、<b>最高 80度以上</b>の高温の源泉に恵まれた土地です。その奥、いちばん山側が<b>奥湯河原</b>。らくの湯は、ここにある三本の自家源泉から来ています。</p>
-      <p class="sec-note">源泉の所有者は湯河原温泉地所株式会社（神谷温泉）。運搬は配送を専門とする会社が行っています。</p>
+      <p data-f="town_a">箱根の山が相模湾に落ちていく、その切れ目に湯河原はあります。藤木川と千歳川が刻んだ谷に宿が並び、源泉が集まる一帯には湯けむりの上がる<b>温泉櫓</b>が立っています。</p>
+      <p data-f="town_b">湧出量が多く、<b>最高 80度以上</b>の高温の源泉に恵まれた土地です。その奥、いちばん山側が<b>奥湯河原</b>。らくの湯は、ここにある三本の自家源泉から来ています。</p>
+      <p class="sec-note" data-f="town_c">源泉の所有者は湯河原温泉地所株式会社（神谷温泉）。運搬は配送を専門とする会社が行っています。</p>
     </div>
   </div>
 </section>
@@ -120,24 +117,24 @@
     <img id="bg-2" src="assets/ph-tank-fill.jpg" alt="" width="1800" height="1200" loading="lazy">
     <img id="bg-3" src="assets/ph-truck-logo.jpg" alt="" width="1800" height="1200" loading="lazy">
     <img id="bg-4" src="assets/ph-mountain-road.jpg" alt="" width="1800" height="1200" loading="lazy">
-    <img id="bg-5" src="assets/ph-gaikan.jpg" alt="" width="1920" height="1440" loading="lazy">
-    <img id="bg-6" src="assets/fig-map.jpg" alt="" width="1024" height="768" loading="lazy">
+    <img id="bg-5" src="assets/ph-gaikan.jpg" alt="" width="1066" height="1600" loading="lazy">
+    <img id="bg-6" src="assets/ph-3f-daiyokuso-w.jpg" alt="" width="1600" height="1066" loading="lazy">
   </div>
   <div class="intro"><div class="scrim">
-    <h2>汲んで、運んで、注ぐ。</h2>
-    <p>谷から駅前まで、湯が通ってくる道のりです。紙をさわると、その土地の写真に変わります。</p>
+    <h2 data-f="map_h">汲んで、運んで、注ぐ。</h2>
+    <p data-f="map_note">谷から駅前まで、湯が通ってくる道のりです。紙をさわると、その土地の写真に変わります。</p>
   </div></div>
   <figure class="mapwrap">
     <img src="assets/fig-michi-map.webp" alt="山あいの温泉地から平野の町まで、一本の道がつながる絵図" width="1500" height="845" loading="lazy">
     <figcaption>湯河原から湘南台へ。</figcaption>
   </figure>
-  <div class="slips" role="list"><button class="slip" type="button" role="listitem" data-bg="bg-1" aria-current="true"><h3>奥湯河原</h3><p>湯河原の奥座敷と呼ばれる谷に、三本の自家源泉があります。</p><p class="cap">写真：奥湯河原の温泉櫓</p></button><button class="slip" type="button" role="listitem" data-bg="bg-2"><span class="mark"><img src="assets/fig-step-kumu.webp" alt="湯が湧き出すところに手桶を差し入れる絵記号" width="560" height="373" loading="lazy"></span><h3>汲む</h3><p>源泉から湯を取ります。湧いたばかりの、熱い湯です。</p><p class="cap">写真：汲み上げられた湯</p></button><button class="slip" type="button" role="listitem" data-bg="bg-3"><span class="mark"><img src="assets/fig-step-tsumu.webp" alt="横長のタンクに上から湯を注ぐ絵記号" width="560" height="373" loading="lazy"></span><h3>積む</h3><p>温泉を運ぶための専用の車に積みます。</p><p class="cap">写真：神谷温泉の配送車</p></button><button class="slip" type="button" role="listitem" data-bg="bg-4"><span class="mark"><img src="assets/fig-step-hakobu.webp" alt="タンクを積んだトラックの絵記号" width="560" height="373" loading="lazy"></span><h3>運ぶ</h3><p>湯河原を出て、山を越え、藤沢へ向かいます。</p><p class="cap">写真：山を下りる道</p></button><button class="slip" type="button" role="listitem" data-bg="bg-5"><span class="mark"><img src="assets/fig-step-sosogu.webp" alt="湯船に湯が注がれ湯気が立つ絵記号" width="560" height="373" loading="lazy"></span><h3>届く</h3><p>駅のそばの、店の裏手で降ろします。</p><p class="cap">写真：湘南台駅 西口</p></button><button class="slip" type="button" role="listitem" data-bg="bg-6"><h3>浸かる</h3><p>湯船に張られて、ようやく人の肌に触れます。</p><p class="cap">写真：湘南台の通り</p></button></div>
+  <div class="slips" role="list"><button class="slip" type="button" role="listitem" data-bg="bg-1" aria-current="true"><h3>奥湯河原</h3><p>湯河原の奥座敷と呼ばれる谷に、三本の自家源泉があります。</p><p class="cap">写真：奥湯河原の温泉櫓</p></button><button class="slip" type="button" role="listitem" data-bg="bg-2"><span class="mark"><img src="assets/fig-step-kumu.webp" alt="湯が湧き出すところに手桶を差し入れる絵記号" width="560" height="373" loading="lazy"></span><h3>汲む</h3><p>源泉から湯を取ります。湧いたばかりの、熱い湯です。</p><p class="cap">写真：汲み上げられた湯</p></button><button class="slip" type="button" role="listitem" data-bg="bg-3"><span class="mark"><img src="assets/fig-step-tsumu.webp" alt="横長のタンクに上から湯を注ぐ絵記号" width="560" height="373" loading="lazy"></span><h3>積む</h3><p>温泉を運ぶための専用の車に積みます。</p><p class="cap">写真：神谷温泉の配送車</p></button><button class="slip" type="button" role="listitem" data-bg="bg-4"><span class="mark"><img src="assets/fig-step-hakobu.webp" alt="タンクを積んだトラックの絵記号" width="560" height="373" loading="lazy"></span><h3>運ぶ</h3><p>湯河原を出て、山を越え、藤沢へ向かいます。</p><p class="cap">写真：山を下りる道</p></button><button class="slip" type="button" role="listitem" data-bg="bg-5"><span class="mark"><img src="assets/fig-step-sosogu.webp" alt="湯船に湯が注がれ湯気が立つ絵記号" width="560" height="373" loading="lazy"></span><h3>届く</h3><p>駅のそばの、店の裏手で降ろします。</p><p class="cap">写真：湘南台駅 西口</p></button><button class="slip" type="button" role="listitem" data-bg="bg-6"><h3>浸かる</h3><p>湯船に張られて、ようやく人の肌に触れます。</p><p class="cap">写真：3階の大浴場</p></button></div>
 </section>
 
 <section class="ysec film">
   <div class="wrap">
-    <h2 class="sec-head">運ぶところを、撮ってきました。</h2>
-    <p class="sec-note">源泉から、山を越えて、駅前まで。55秒。音楽が流れます。</p>
+    <h2 class="sec-head" data-f="film_h">運ぶところを、撮ってきました。</h2>
+    <p class="sec-note" data-f="film_note">源泉から、山を越えて、駅前まで。55秒。音楽が流れます。</p>
     <figure class="filmwrap">
       <video controls preload="none" poster="assets/vid-yunomichi.jpg" width="1600" height="900">
         <source src="assets/vid-yunomichi.mp4" type="video/mp4">
@@ -149,32 +146,29 @@
 
 <section class="ysec">
   <div class="wrap">
-    <h2 class="sec-head">古くから、こう呼ばれてきました。</h2>
-    <p class="sec-note">万葉集に詠まれたころから、人が入ってきた湯です。この土地では、三つの呼ばれ方をしてきました。</p>
+    <h2 class="sec-head" data-f="yobi_h">古くから、こう呼ばれてきました。</h2>
+    <p class="sec-note" data-f="yobi_note">万葉集に詠まれたころから、人が入ってきた湯です。この土地では、三つの呼ばれ方をしてきました。</p>
     <div class="shikumi-grid">
-      <div class="sk"><h3>湯冷めしにくい湯</h3>
-        <p>湯から上がったあと、<b>体が冷えにくい</b>と言われてきました。</p>
-        <p class="sk-use">寝る前に入る日に向いています。</p></div>
-      <div class="sk"><h3>「傷の湯」</h3>
-        <p>打ち身や傷によいとされ、古くから<b>「傷の湯」</b>と呼ばれてきました。</p>
-        <p class="sk-use">江戸時代の温泉番付では、東の小結。</p></div>
-      <div class="sk"><h3>「美肌の湯」</h3>
-        <p>湯あがりに肌がしっとりするとされ、<b>「美肌の湯」</b>とも呼ばれます。</p>
-        <p class="sk-use">湯あがりに。</p></div>
+      <div class="sk"><h3 data-f="yobi1_h">湯冷めしにくい湯</h3>
+        <p data-f="yobi1_a">湯から上がったあと、<b>体が冷えにくい</b>と言われてきました。</p>
+        <p class="sk-use" data-f="yobi1_b">寝る前に入る日に向いています。</p></div>
+      <div class="sk"><h3 data-f="yobi2_h">「傷の湯」</h3>
+        <p data-f="yobi2_a">打ち身や傷によいとされ、古くから<b>「傷の湯」</b>と呼ばれてきました。</p>
+        <p class="sk-use" data-f="yobi2_b">江戸時代の温泉番付では、東の小結。</p></div>
+      <div class="sk"><h3 data-f="yobi3_h">「美肌の湯」</h3>
+        <p data-f="yobi3_a">湯あがりに肌がしっとりするとされ、<b>「美肌の湯」</b>とも呼ばれます。</p>
+        <p class="sk-use" data-f="yobi3_b">湯あがりに。</p></div>
     </div>
   </div>
 </section>
 
 <section class="photoband">
-  <figure>
-    <img src="assets/ph-fleet.jpg" alt="並んだ温泉配送車" width="1800" height="1200" loading="lazy">
-    <figcaption>写真：温泉を運ぶための専用車。この車で、毎日運ばれてきます。</figcaption>
-  </figure>
+  <figure><img data-f="band2" src="assets/ph-fleet.jpg" alt="並んだ温泉配送車" width="1800" height="1200" loading="lazy"><figcaption data-f="band2_cap">写真：温泉を運ぶための専用車。この車で、毎日運ばれてきます。</figcaption></figure>
 </section>
 
 <section class="ysec ysec-paper">
   <div class="wrap">
-    <h2 class="sec-head">源泉は三本。</h2>
+    <h2 class="sec-head" data-f="gensen_h">源泉は三本。</h2>
     <div class="tablewrap">
       <table class="ptable">
         <caption class="sr">神谷温泉の自家源泉の泉質</caption>
@@ -186,23 +180,23 @@
         </tbody>
       </table>
     </div>
-    <p class="sec-note">数値は源泉の所有者である湯河原温泉地所株式会社（神谷温泉）の公表値です。当店の浴槽の成分分析書は館内に掲示します。</p>
+    <p class="sec-note" data-f="gensen_note">数値は源泉の所有者である湯河原温泉地所株式会社（神谷温泉）の公表値です。当店の浴槽の成分分析書は館内に掲示します。</p>
 
     <div class="kounou">
-      <div><h3>効能</h3>
-        <p>切り傷、打撲、外傷、神経痛、腰痛、婦人病に効果があるといわれています。</p></div>
-      <div><h3>適応症</h3>
-        <p>神経痛、筋肉痛、関節痛、五十肩、運動麻痺、関節のこわばり、うちみ、くじき、慢性消化器病、痔疾、冷え性、病後回復期、疲労回復、健康増進、切り傷、やけど、慢性皮膚病、虚弱体質、慢性婦人病など。</p>
-        <p class="sec-note">効能は湯の一般的な性質によるもので、効果をお約束するものではありません。</p></div>
+      <div><h3 data-f="kounou_h">効能</h3>
+        <p data-f="kounou_body">切り傷、打撲、外傷、神経痛、腰痛、婦人病に効果があるといわれています。</p></div>
+      <div><h3 data-f="tekiou_h">適応症</h3>
+        <p data-f="tekiou_body">神経痛、筋肉痛、関節痛、五十肩、運動麻痺、関節のこわばり、うちみ、くじき、慢性消化器病、痔疾、冷え性、病後回復期、疲労回復、健康増進、切り傷、やけど、慢性皮膚病、虚弱体質、慢性婦人病など。</p>
+        <p class="sec-note" data-f="tekiou_note">効能は湯の一般的な性質によるもので、効果をお約束するものではありません。</p></div>
     </div>
   </div>
 </section>
 
 <section class="ysec ysec-dark ysec-end">
   <div class="wrap">
-    <h2 class="jo">駅から歩いて、1300年の湯へ。</h2>
-    <p class="jo-p">湘南台駅から徒歩2分。第3月曜の休館をのぞいて24時間あいています。泊まることもできます。</p>
-    <p class="yu-act"><a class="btn btn-accent" href="plans.html">料金を見る</a> <a class="btn btn-ghost" href="capsule.html">泊まるについて</a></p>
+    <h2 class="jo" data-f="end_h">駅から歩いて、1300年の湯へ。</h2>
+    <p class="jo-p" data-f="end_body">湘南台駅から徒歩2分。第3月曜の休館をのぞいて24時間あいています。泊まることもできます。</p>
+    <p class="yu-act"><a class="btn btn-accent" href="plans.html" data-fh="end_link1" data-f="end_cta1">料金を見る</a> <a class="btn btn-ghost" href="capsule.html" data-fh="end_link2" data-f="end_cta2">泊まるについて</a></p>
   </div>
 </section>
 <section class="sister">
@@ -245,8 +239,9 @@
       </div>
       <p class="imprint">
         © 湘南台温泉 らく　藤沢市湘南台・24時間営業<br>
-        写真: <a href="https://commons.wikimedia.org/wiki/File:Downtown_Yugawara_20120822.jpg">“Downtown Yugawara 20120822”</a> by Batholith, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=109080581">“Otonashi river mouth (Yugawara, Kanagawa)”</a> by 妖精書士, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:JR_Yugawara_station2017.JPG">“JR Yugawara station2017”</a> by Mizuhara gumi, public domain; <a href="https://commons.wikimedia.org/w/index.php?curid=20002117">“Yugawara Town Hall”</a> by Waka77, CC0; <a href="https://commons.wikimedia.org/wiki/File:Sagamiono-Sta-N.JPG">“Sagamiono-Sta-N”</a> by Nyao148, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Train_on_Odakyu_line_7.jpg">“Train on Odakyu line 7”</a> by Syced, CC0; <a href="https://commons.wikimedia.org/wiki/File:Chitose_River_(Kanagawa-Shizuoka)_merged_with_Fujiki_River.jpg">“Chitose River merged with Fujiki River”</a> by Yoshi Canopus, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Yugawara_view_of_downtown.jpg">“Yugawara view of downtown”</a> by BsBsBs, CC BY-SA 3.0; <a href="https://www.flickr.com/photos/31029865@N06/8456173730">“Sagamiono Corridor Street”</a> by Dick Thomas Johnson, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons / Flickr。施設の写真は湘南台店の実際のものです。石肌・蒸気・湯の面など、ページの頭に使っている絵はイラストです。
+        施設の写真は湘南台店の実際のものです。石肌・蒸気・湯の面など、ページの頭に使っている絵はイラストです。
       </p>
+      <details class="foot-cr"><summary>写真の出どころ（7点）</summary><span><a href="https://commons.wikimedia.org/wiki/File:Sagamiono-Sta-N.JPG">“Sagamiono-Sta-N”</a> by Nyao148, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Chitose_River_(Kanagawa-Shizuoka)_merged_with_Fujiki_River.jpg">“Chitose River (Kanagawa-Shizuoka) merged with Fujiki River”</a> by Yoshi Canopus, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Yugawara_view_of_downtown.jpg">“Yugawara view of downtown”</a> by BsBsBs, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://www.flickr.com/photos/31029865@N06/8456173730">“Sagamiono Corridor Street”</a> by Dick Thomas Johnson, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fujiki_river_-_Yugawara_onsen_02.jpg">“Fujiki river - Yugawara onsen 02”</a> by Quercus acuta, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fujiki_river_-_Yugawara_onsen.jpg">“Fujiki river - Yugawara onsen”</a> by Quercus acuta, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Man%27y%C5%8D_Park_-Yugawara_Onsen.jpg">“Man'yō Park -Yugawara Onsen”</a> by Tighten up! from Tokyo, Japan, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>。パブリックドメインと CC0 の写真は、ここには挙げていません。via Wikimedia Commons / Flickr。</span></details>
     </div>
   </div>
 </footer>
@@ -256,6 +251,6 @@
   <a href="https://rsv.temanasi.jp/382/room/search">泊まる予約</a>
 </nav>
 
-<script src="site.js?v=5714e57f" defer></script>
+<script src="site.js?v=e14aa758" defer></script>
 </body>
 </html>

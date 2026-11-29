@@ -17,6 +17,7 @@
   --yu-deep:#C0522F;     /* 濃い橙（線や小さな印に） */
   --mizu:#8A9178;
   --mizu-pale:#F0F2D6;
+  --line:#DFE0BC;       /* 細い仕切り線 */
 
   --font:"Noto Sans JP",system-ui,sans-serif;
   --disp:"Shippori Mincho","Hiragino Mincho ProN",serif;
@@ -199,11 +200,19 @@ main > section{padding-block:var(--gap)}
 .evf > div{display:flex;gap:1rem;align-items:baseline}
 .evf dt{font-size:var(--s-small);color:var(--muted);flex:0 0 3.5rem}
 .evf dd{margin:0;font-weight:700;font-size:var(--s-small)}
+/* イベントの写真と、くわしく見る先 */
+.ev-img{margin:.35rem 0 .9rem}
+.ev-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ev-cta{margin-top:.9rem}
+.ev-cta .lk{font-size:var(--s-small);font-weight:700;color:var(--navy);
+  text-decoration:underline;text-underline-offset:.25em}
 .newslist time{font-family:var(--disp);font-weight:700;color:var(--navy);font-size:var(--s-small);letter-spacing:.08em}
 .newslist h3{font-size:var(--s-lead);margin:.35rem 0 .5rem}
 .newslist p{color:var(--muted)}
 .iggrid{margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
 .iggrid img{aspect-ratio:1;object-fit:cover;width:100%}
+.igframe{display:block;width:100%;border:0;margin-top:2rem;background:var(--white)}
+.iglink{margin-top:1.2rem}
 .igsay{margin-top:2rem;color:var(--muted)}
 
 /* == 行き方の要点 == */
@@ -739,3 +748,296 @@ html{scroll-behavior:smooth}
 .film-sound:hover{background:rgba(20,17,14,.88)}
 .film-sound:focus-visible{outline:2px solid var(--yu);outline-offset:2px}
 @media (max-width:640px){.film-sound{bottom:3rem;right:.5rem;padding:.5rem .8rem}}
+
+/* 上の帯。携帯では3行に折り返して場所を食うので、要点だけにする。
+   休館日と最寄り駅は、フッターと行き方のページに出ている。 */
+@media (max-width:640px){
+  .topbar .t-closed,.topbar .t-near,.topbar .sep{display:none}
+  .topbar .wrap{display:flex;align-items:center;gap:.75rem;justify-content:space-between}
+  .topbar .tel{margin-inline-start:0;white-space:nowrap}
+  .topbar .t-hours{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* フッターの写真クレジット。畳んでおく(開けば全部読める) */
+.foot-cr{display:block;margin-top:.6rem;font-size:var(--s-small);color:var(--on-navy);opacity:.8}
+.foot-cr > summary{cursor:pointer;display:inline-block;text-decoration:underline;
+  text-underline-offset:.25em;list-style:none}
+.foot-cr > summary::-webkit-details-marker{display:none}
+.foot-cr > summary::before{content:"▸ ";font-size:.9em}
+.foot-cr[open] > summary::before{content:"▾ "}
+.foot-cr > span{display:block;margin-top:.5rem;line-height:1.7;opacity:.85}
+
+/* ── メニューの親子 ──────────────────────────────
+   子を持つ項目は、押すと下に開く。<details> は使わない
+   (読み上げのされ方がブラウザごとに違うため)。button + aria-expanded。 */
+.navgrp{position:relative}
+.sitenav .links .navtop{background:none;border:0;cursor:pointer;font:inherit;color:inherit;
+  padding:.3rem 0 .25rem;text-align:center;line-height:1.3;position:relative}
+.sitenav .links .navtop small{display:block;font-size:.75rem;letter-spacing:.14em;
+  color:var(--muted);font-weight:400;margin-top:.1rem}
+.sitenav .links .navtop::after{content:"";position:absolute;left:0;right:100%;bottom:.1rem;
+  height:2px;background:var(--yu);transition:right var(--t)}
+.sitenav .links .navtop:hover::after,
+.sitenav .links .navtop[aria-expanded="true"]::after,
+.sitenav .links .navtop.here::after{right:0}
+/* 開いていることが色だけに頼らないよう、印を添える */
+.sitenav .links .navtop::before{content:"";position:absolute;inset-inline-end:-.75rem;top:.65rem;
+  width:0;height:0;border-inline:4px solid transparent;border-top:5px solid var(--muted);
+  transition:transform var(--t)}
+.sitenav .links .navtop[aria-expanded="true"]::before{transform:rotate(180deg)}
+
+.navsub{position:absolute;inset-inline-start:50%;translate:-50% 0;top:calc(100% + .5rem);
+  z-index:50;min-inline-size:11rem;display:grid;gap:.1rem;
+  background:var(--white);border:1px solid var(--line);border-radius:4px;padding:.5rem}
+.navsub[hidden]{display:none}
+.sitenav .links .navsub a{display:block;text-align:start;padding:.5rem .6rem;border-radius:3px}
+.sitenav .links .navsub a::after{display:none}
+.sitenav .links .navsub a:hover,
+.sitenav .links .navsub a[aria-current]{background:var(--paper-2)}
+
+/* 狭い画面(ハンバーガーの中)では、floating をやめて字下げした並びにする */
+@media(max-width:860px){
+  .sitenav .links .navtop{display:block;width:100%;text-align:start}
+  .navsub{position:static;translate:none;border:0;padding:0 0 0 1rem;
+    background:none;border-inline-start:2px solid var(--line);margin:.2rem 0 .4rem}
+  /* 印は行の右端に置く。::before は文字より前に流れるので、位置で合わせる */
+  .sitenav .links .navtop::before{inset-inline-end:.3rem;top:.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .sitenav .links .navtop::after,
+  .sitenav .links .navtop::before{transition:none}
+}
+
+/* ── 近道ボタン ──────────────────────────────
+   ヘッダーのすぐ下の段。料金・宿泊・お湯など、よく見られる行き先へ一息で行く。
+   メニューを開くボタン(三本線)はこの帯より上の段にある。
+   どの行を出すかはメニューの「近道に出す」で決める。正本は content/menu.json。 */
+.quickbar{background:var(--navy);color:var(--on-navy)}
+.qb-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.quickbar a{display:flex;align-items:center;justify-content:center;min-height:3.4rem;
+  padding:.6rem .75rem;text-decoration:none;font-weight:700;font-size:var(--s-small);
+  text-align:center;line-height:1.3;border-inline-start:1px solid rgba(255,255,255,.14);
+  transition:background var(--t),color var(--t)}
+.quickbar a:first-child{border-inline-start:0}
+.quickbar a:hover,.quickbar a[aria-current]{background:var(--yu);color:var(--ink)}
+
+/* 狭い画面では横に流す。端まで使い、切れていることが分かるよう端をぼかす */
+@media(max-width:860px){
+  .quickbar .wrap{width:100%}
+  .qb-row{grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none;
+    overscroll-behavior-inline:contain;scroll-snap-type:inline mandatory;
+    container-type:scroll-state}
+  .qb-row::-webkit-scrollbar{display:none}
+  .quickbar a{scroll-snap-align:start;white-space:nowrap;padding-inline:1.15rem;min-height:3rem}
+}
+/* まだ右に続いていることを、薄い影で知らせる。
+   対応していないブラウザでは影が出ないだけで、横に流せることは変わらない */
+@supports (container-type:scroll-state){
+  @container scroll-state(scrollable: right){
+    .quickbar a:last-child{
+      background-image:linear-gradient(to left,rgba(0,0,0,.35),transparent 2.5rem)}
+  }
+}
+@media(prefers-reduced-motion:reduce){.quickbar a{transition:none}}
+
+/* ── 4階ラウンジ(泊まるページ) ───────────────────── */
+.lounge{background:var(--paper)}
+.lounge .grid{align-items:start}
+.lounge .left{grid-column:1/span 5}
+.lounge .right{grid-column:7/span 6}
+.lounge .cap{margin-top:1.25rem;font-size:var(--s-lead);line-height:1.8;color:var(--muted);max-width:40ch}
+.lounge-book{margin-top:1.25rem}
+.lounge-book b{background:var(--yu);color:var(--ink);padding:.1rem .45rem;font-weight:700}
+.lounge .facts{margin-bottom:1.5rem}
+.lounge-fig img,.lounge figure img{width:100%}
+@media (max-width:1000px){.lounge .left,.lounge .right{grid-column:1/-1}}
+
+/* ── イベントカレンダー ────────────────────────── */
+.evreg{background:var(--navy);color:var(--on-navy)}
+.evreg .sec-head{color:var(--white)}
+.evreg-when{display:inline-block;background:var(--yu);color:var(--ink);font-weight:700;
+  font-size:var(--s-small);padding:.25rem .8rem;margin-bottom:1rem}
+.evreg .sec-note{max-width:48ch;margin-top:1rem}
+.evreg-fig{margin:2rem 0}
+.evreg .facts{margin-top:1.75rem}
+.evreg .facts dt{color:var(--on-navy);opacity:.8}
+.evreg-note{margin-top:1.25rem;font-size:var(--s-small);opacity:.85}
+.evreg .act{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem}
+
+.ev-month-grp{margin-top:3rem}
+.ev-month{font-size:var(--s-lead);padding-bottom:.5rem;border-bottom:2px solid var(--ink)}
+.ev-month .num{font-size:1.4em}
+.evrows{margin-top:1.5rem;display:grid;gap:2rem}
+.evrow{display:grid;grid-template-columns:5.5rem 1fr;gap:1.5rem;align-items:start}
+.evrow-d{display:flex;flex-direction:column;align-items:start;gap:.25rem;
+  border-inline-start:3px solid var(--yu);padding-inline-start:.9rem}
+.evrow-d .evd{font-size:2.4rem;line-height:1}
+.evrow-d .evt{font-size:var(--s-small);color:var(--muted)}
+.evrow-b h4{font-family:var(--disp);font-size:var(--s-lead);margin:0 0 .5rem}
+.evrow-b .bd{margin-top:.5rem}
+.evrow-b .ev-img{margin:1rem 0}
+.evrow-b .evf{margin-top:1rem}
+@media (max-width:640px){
+  .evrow{grid-template-columns:1fr;gap:.75rem}
+  .evrow-d{flex-direction:row;align-items:baseline;gap:.75rem}
+  .evrow-d .evd{font-size:1.8rem}
+}
+
+/* ── 料金表。「いつ」でまとめ、値段を目立たせる ─────────────── */
+.ptable tbody tr.grp th{background:var(--paper-2);color:var(--ink);
+  font-family:var(--disp);font-size:var(--s-body);padding:.7rem .9rem;
+  border-bottom:1px solid var(--line);letter-spacing:.04em}
+.ptable tbody tr.grp:hover th{background:var(--paper-2)}
+.ptable .yen{font-size:var(--s-lead);line-height:1.2;color:var(--ink)}
+.ptable tbody tr:not(.grp):nth-of-type(even) th,
+.ptable tbody tr:not(.grp):nth-of-type(even) td{background:rgba(249,250,223,.5)}
+.ptable tbody tr:hover th,.ptable tbody tr:hover td{background:var(--mizu-pale)}
+@media (max-width:860px){
+  /* 1行＝1枚の札になる。まとまりの見出しは札の上の小見出しにする */
+  .ptable tbody tr.grp{display:block;background:transparent;margin:1.75rem 0 .5rem;padding:0}
+  .ptable tbody tr.grp th{display:block;background:transparent;border-bottom:2px solid var(--ink);
+    padding:0 0 .35rem}
+  .ptable tbody tr:not(.grp):nth-of-type(even) th,
+  .ptable tbody tr:not(.grp):nth-of-type(even) td{background:transparent}
+  .ptable .yen{font-size:var(--s-body)}
+}
+
+/* ── ヒーローの文字を読めるようにする ──────────────────
+   明るい写真(料金ページの完成予想図など)の上だと、クリーム色の見出しが
+   写真に沈んで読めなかった。写真の面ぜんぶを暗くはせず、
+   文字のある下側だけに薄い影を置く。絵は上半分がそのまま見える。 */
+.hero::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;block-size:72%;
+  background:linear-gradient(to top,rgba(26,22,19,.74),rgba(26,22,19,.34) 46%,transparent);
+  pointer-events:none;z-index:0}
+.hero-in{z-index:1}
+
+/* ── らくすけ(看板キャラクター) ─────────────────────
+   トップの頭の写真の上に立たせる。文字(.hero-in)より前に置いてあるので、
+   見出しや説明文がらくすけの上に来る。重なっても字は読める。 */
+.hero-mascot{position:absolute;inset-block-end:0;inset-inline-end:clamp(1rem,5vw,5rem);
+  z-index:1;pointer-events:none;display:flex;align-items:flex-end}
+.hero-mascot .hm-img{height:clamp(15rem,44svh,32rem);width:auto;
+  filter:drop-shadow(0 8px 22px rgba(20,17,14,.5))}
+/* 狭い画面では、下に文字とボタンが並ぶので上の空きに移す */
+/* 狭い画面では、下に見出し・説明・ボタンが縦に並ぶ。
+   そこに重ねると字が読めないので、上の空いているところに小さく置く。 */
+@media (max-width:860px){
+  .hero-mascot{inset-block-end:auto;inset-block-start:.25rem;inset-inline-end:.5rem}
+  .hero-mascot .hm-img{height:clamp(5rem,14svh,7.5rem)}
+}
+
+/* 「入り方」の見出しの横。はじめての方にらくすけが付き添う形にする */
+.hajime-head{display:grid;grid-template-columns:1fr auto;gap:clamp(1.5rem,4vw,3rem);
+  align-items:end}
+.hajime-mascot{margin:0;text-align:center;max-inline-size:14rem}
+.hajime-mascot .hj-img{height:clamp(8rem,16vw,13rem);width:auto;margin-inline:auto}
+.hajime-mascot figcaption{margin-top:.5rem;font-size:var(--s-small);color:var(--muted)}
+@media (max-width:760px){
+  .hajime-head{grid-template-columns:1fr;gap:1rem}
+  .hajime-mascot{justify-self:end;max-inline-size:9rem}
+  .hajime-mascot .hj-img{height:7rem}
+  .hajime-mascot figcaption{font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){.hero-mascot{transition:none}}
+
+/* ── 階を選ぶ暖簾 ──────────────────────────────
+   要件(実物の暖簾に寄せる):
+     1 布は上の棹に縫い付けてある。裾はまっすぐにならず、波打つ
+     2 垂れた布には縦のたわみができ、濃淡の筋になる
+     3 手を入れた左下の角が、曲線を描いてめくれ、裏地が見える
+     4 めくれた布は、下の布に影を落とす
+   作り:
+     布は SVG の path。四角い div では角が立って布に見えないため。
+     形(d)の切り替えは CSS の d:path()。文字とリンクは DOM のまま残す。
+   重さへの手当て(見た目は変えずに):
+     ・形(d)が動くのは布の本体だけ。めくれの形は固定で、
+       動かすのは transform と opacity だけにする
+     ・SVG 全体に影(drop-shadow)を置かない。形が動くあいだ毎フレーム
+       描き直しになり、これがいちばんカクつく
+     ・形の動きに行き過ぎ(オーバーシュート)を使わない。曲線が行き過ぎると
+       布がはためいて見えず、ただ震えて見える
+   採らなかった案:
+     canvas/WebGL の布シミュレーション。本物に近いが、文字とリンクが DOM から
+     消えて読み上げ・検索・キーボードに不利で、開業前に入れるには重い。 */
+
+.noren{padding-block:clamp(2rem,5vw,3.5rem) 0}
+.noren-row{display:flex;gap:7px;padding-top:13px;position:relative}
+/* 木の棹 */
+.noren-row::before{content:"";position:absolute;inset-inline:-12px;inset-block-start:0;
+  block-size:13px;border-radius:7px;z-index:3;
+  background:linear-gradient(180deg,#9A7850,#6B4F33 55%,#4A3522)}
+/* 棹のすぐ下は縫い付けてあるので切れ目がない */
+.noren-row::after{content:"";position:absolute;inset-inline:0;inset-block-start:11px;
+  block-size:1.5rem;background:#EE7C56;pointer-events:none;z-index:0}
+
+.noren .nr{flex:1;position:relative;z-index:1;display:grid;place-items:center;
+  min-block-size:6rem;text-decoration:none;color:var(--white);
+  font-family:var(--disp);font-weight:700;
+  font-size:clamp(1.05rem,2.2vw,1.5rem);letter-spacing:.14em}
+
+.nr-svg{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:0;overflow:visible}
+
+/* 布の形。裾は波打つ。上端(棹)はまっすぐ */
+.nr-body{
+  d:path("M0 0 L200 0 L200 104 C168 112 140 100 110 108 C80 116 48 101 0 107 Z");
+  transition:d .6s cubic-bezier(.22,1,.36,1),filter .35s ease}
+/* 触れたとき。左下の角が曲線を描いてめくれ、裾がその分だけ上がる */
+.noren .nr:hover .nr-body,
+.noren .nr:focus-visible .nr-body{
+  d:path("M0 0 L200 0 L200 106 C168 114 140 101 110 110 C92 115 74 112 56 108 C38 98 16 84 0 56 Z");
+  filter:brightness(.88) saturate(1.05)}
+
+/* めくれて見えている裏地。木の葉のような形で、角が丸い。
+   形は固定。大きさと濃さだけを動かす */
+.nr-curl{
+  d:path("M0 56 C20 86 40 100 56 108 C26 98 6 82 0 56 Z");
+  opacity:0;transform-box:fill-box;transform-origin:0% 100%;
+  transform:scale(.3);
+  transition:opacity .28s ease,transform .5s cubic-bezier(.3,1.4,.5,1);
+  filter:drop-shadow(3px -3px 4px rgb(50 43 41 / .45));will-change:transform,opacity}
+.noren .nr:hover .nr-curl,.noren .nr:focus-visible .nr-curl{opacity:1;transform:scale(1)}
+
+/* 文字。布よりわずかに遅れて、少しだけ連れていかれる */
+.nr-txt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;
+  gap:.2rem;transition:transform .6s cubic-bezier(.22,1,.36,1) 60ms;will-change:transform}
+.nr-txt em{font-style:normal;font-size:.8em;line-height:1;opacity:.9}
+.noren .nr:hover .nr-txt,.noren .nr:focus-visible .nr-txt{transform:translate(6px,-2px)}
+
+@media (max-width:640px){
+  .noren-row{gap:5px}
+  .noren .nr{min-block-size:4.5rem;letter-spacing:.06em}
+}
+/* 動きを減らしたい人には、形は変えずに濃さだけ */
+@media (prefers-reduced-motion:reduce){
+  .nr-body,.nr-curl,.nr-txt{transition:none}
+  .noren .nr:hover .nr-body,.noren .nr:focus-visible .nr-body{
+    d:path("M0 0 L200 0 L200 104 C168 112 140 100 110 108 C80 116 48 101 0 107 Z")}
+  .noren .nr:hover .nr-curl,.noren .nr:focus-visible .nr-curl{opacity:0}
+  .noren .nr:hover .nr-txt,.noren .nr:focus-visible .nr-txt{transform:none}
+}
+
+/* ── まだ決まっていないところ ───────────────────
+   英語の Coming Soon を大きく出し、その下に日本語で「いつ分かるか」を添える。
+   読めない人が困らないよう、英語だけにはしない。 */
+.soon{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;
+  margin-block:1.5rem;padding:1.1rem 1.4rem;border:2px dashed var(--control,#C7C5B0);
+  border-color:var(--yu);background:rgb(240 124 86 / .07)}
+.soon b{font-family:var(--disp);font-weight:800;letter-spacing:.14em;
+  font-size:clamp(1.1rem,2.6vw,1.6rem);color:var(--yu-deep);text-transform:none}
+.soon span{font-size:var(--s-small);color:var(--muted);line-height:1.7}
+.evreg .soon{border-color:var(--yu);background:rgb(240 124 86 / .14)}
+.evreg .soon b{color:var(--yu)}
+.evreg .soon span{color:var(--on-navy)}
+.fl .soon{margin-block:1.25rem 0}
+
+/* ── 写真のページ ────────────────────────────── */
+.gal{padding-block:clamp(2.5rem,6vw,5rem)}
+.gal + .gal{padding-block-start:0}
+.galgrid{margin-top:1.75rem;display:grid;gap:clamp(.5rem,1.2vw,1rem);
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.galgrid figure{margin:0}
+.galgrid figcaption{margin-top:.5rem;font-size:var(--s-small);color:var(--muted)}
+.galgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--paper-2)}
+
+.morephoto{padding-block:clamp(2rem,5vw,3.5rem)}
+.morephoto .sec-note{margin-bottom:1.25rem}

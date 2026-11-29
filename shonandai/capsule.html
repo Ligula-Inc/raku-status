@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=ad2a63c7">
+<link rel="stylesheet" href="style.css?v=c8d23348">
 <style>
 .draft-band{background:#8E3B26;color:#fff;margin:0;
   font:500 .82rem/1.55 "Noto Sans JP",system-ui,-apple-system,sans-serif;
@@ -28,13 +28,13 @@
 </style>
 </head>
 <body>
-<p class="draft-band"><b>制作中のたたき台です（2026-11-17）。</b>料金・写真・文言は、まだ確定していません。</p>
+<p class="draft-band"><b>制作中のたたき台です（2026-11-30）。</b>料金・写真・文言は、まだ確定していません。</p>
 <div class="topbar">
   <div class="wrap">
-    <span><b class="num">10:00</b> 〜 翌 <b class="num">10:00</b>（<b class="num">24</b>時間）</span>
-    <span class="sep">／</span><span>第3月曜 休館</span>
-    <span class="sep">／</span><span>湘南台駅 徒歩2分</span>
-    <a class="tel" href="plans.html">24時間営業（第3月曜 休館）</a>
+    <span class="t-hours"><b class="num">10:00</b> 〜 翌 <b class="num">10:00</b>（<b class="num">24</b>時間）</span>
+    <span class="sep">／</span><span class="t-closed">第3月曜 休館</span>
+    <span class="sep">／</span><span class="t-near">湘南台駅 徒歩2分</span>
+    <a class="tel" href="https://rsv.temanasi.jp/382/room/search">宿泊のご予約</a>
   </div>
 </div>
 <nav class="sitenav" aria-label="サイト">
@@ -42,30 +42,26 @@
   <button class="burger" type="button" aria-expanded="false" aria-controls="sitelinks">
     <span class="bl" aria-hidden="true"></span><span class="btx">メニュー</span>
   </button>
-  <div class="links" id="sitelinks"><a href="onsen.html">日帰り<small>day bath</small></a><a href="capsule.html" aria-current="page">泊まる<small>stay</small></a><a href="sauna.html">サウナ<small>sauna</small></a><a href="plans.html">料金<small>price</small></a><a href="michi.html">湯の道<small>water</small></a><a href="floors.html">館内<small>floors</small></a><a href="p/dining.html">食事<small>dining</small></a><a href="access.html">行き方<small>access</small></a><a href="en/index.html" class="en">English<small>for visitors</small></a></div>
+  <div class="links" id="sitelinks"><a href="onsen.html">日帰り<small>day bath</small></a><a href="capsule.html" aria-current="page">宿泊<small>stay</small></a><a href="sauna.html">サウナ<small>sauna</small></a><a href="plans.html">料金<small>price</small></a><a href="michi.html">湯の道<small>water</small></a><a href="floors.html">館内<small>floors</small></a><div class="navgrp"><button class="navtop" type="button" aria-expanded="false" aria-controls="navsub6">サービス<small>service</small></button><div class="navsub" id="navsub6" hidden><a href="p/dining.html">食事<small>dining</small></a><a href="p/wamichi.html">ボディ＆フット 和路<small>relax</small></a></div></div><a href="access.html">行き方<small>access</small></a><a href="en/index.html" class="en">English<small>for visitors</small></a></div>
 </nav>
 <header class="hero ">
-  <div class="hero-bg" aria-hidden="true"><img src="assets/ph-2f-recliner.jpg" alt="" width="1600" height="900"></div>
+  <div class="hero-bg" aria-hidden="true"><img src="assets/ph-capsule-row.jpg" alt="" width="1600" height="900"></div>
+  
   <div class="wrap hero-in">
     <h1>泊まる</h1>
     <p class="lede">終電を逃しても、朝風呂。24時間あいているので、夜のうちに入って、ベッドで寝て、朝もう一度入ってから出かけられます。</p>
-    <p class="hero-cap">写真：2階 プレミアムラウンジ</p>
+    <p class="hero-cap">写真：カプセルベッドの並ぶ区画</p>
   </div>
 </header>
 
 <main>
 <section class="lead2">
   <div class="wrap grid">
-    <div class="c1"><h2 class="sec-head">終電を逃しても、<br class="pc">朝風呂。</h2>
-      <p class="sec-note">夜のうちに入って、ベッドで寝て、朝もう一度入ってから出勤できます。</p></div>
+    <div class="c1"><h2 class="sec-head" data-f="lead_h">終電を逃しても、<br class='pc'>朝風呂。</h2>
+      <p class="sec-note" data-f="lead_note">夜のうちに入って、ベッドで寝て、朝もう一度入ってから出勤できます。</p></div>
     <div class="c2">
-      <dl class="facts facts-wide">
-        <div><dt>平日</dt><dd class="num">¥3,300</dd></div>
-        <div><dt>金土・休前日</dt><dd class="num">¥3,800</dd></div>
-        <div><dt>チェックイン</dt><dd class="num">15:00</dd></div>
-        <div><dt>チェックアウト</dt><dd class="num">10:00</dd></div>
-      </dl>
-      <p class="sec-note">ご予約制です。お一人さまにつき1台。小学生以下のお子さま2名までご一緒いただけます。22:00 以降、18歳未満の方は保護者の方とご一緒にお願いします。</p>
+      <dl class="facts facts-wide" data-f="lead_facts"><div><dt>平日</dt><dd class="num">¥3,300</dd></div><div><dt>金土・休前日</dt><dd class="num">¥3,800</dd></div><div><dt>チェックイン</dt><dd class="num">15:00</dd></div><div><dt>チェックアウト</dt><dd class="num">10:00</dd></div></dl>
+      <p class="sec-note" data-f="lead_foot">ご予約制です。お一人さまにつき1台。小学生以下のお子さま2名までご一緒いただけます。22:00 以降、18歳未満の方は保護者の方とご一緒にお願いします。</p>
     </div>
   </div>
 </section>
@@ -73,19 +69,29 @@
 <section class="neuchi">
   <div class="wrap grid">
     <div class="left">
-      <h2 class="sec-head">あと ¥600 で、<br class="pc">ベッドがつく。</h2>
-      <p class="cap">朝まで風呂に入って、2階のラウンジで休むだけなら ¥2,700。エアウィーヴのベッドで横になるなら ¥3,300 です。カプセルは1人1台、仕切られています。</p>
+      <h2 class="sec-head" data-f="neuchi_h">あと ¥600 で、<br class='pc'>ベッドがつく。</h2>
+      <p class="cap" data-f="neuchi_body">朝まで風呂に入って、4階のラウンジで休むだけなら ¥2,700。エアウィーヴのベッドで横になるなら ¥3,300 です。カプセルは1人1台、仕切られています。</p>
     </div>
     <div class="right">
       <div class="receipt">
-        <h3>1泊に含まれるもの</h3>
-        <div class="leader"><span class="n">お風呂・サウナ・水風呂</span><span class="dots"></span><span class="v">込み</span></div>
-        <div class="leader"><span class="n">館内着・タオル・アメニティ</span><span class="dots"></span><span class="v">込み</span></div>
-        <div class="leader"><span class="n">2階のラウンジ</span><span class="dots"></span><span class="v">込み</span></div>
-        <div class="leader"><span class="n">朝風呂（翌 9:30 まで）</span><span class="dots"></span><span class="v">込み</span></div>
-        <div class="leader"><span class="n">エアウィーヴの寝具</span><span class="dots"></span><span class="v">込み</span></div>
-        <p class="total"><span>カプセルベッド 1泊（平日）</span><span class="v num">¥3,300</span></p>
+        <h3 data-f="inc_h">1泊に含まれるもの</h3>
+        <div class="leader" data-f="inc"><span class="n">お風呂・サウナ・水風呂</span><span class="dots"></span><span class="v">込み</span></div><div class="leader" data-f="inc"><span class="n">館内着・タオル・アメニティ</span><span class="dots"></span><span class="v">込み</span></div><div class="leader" data-f="inc"><span class="n">4階のラウンジ（ドリンク付き）</span><span class="dots"></span><span class="v">込み</span></div><div class="leader" data-f="inc"><span class="n">朝風呂（翌 9:30 まで）</span><span class="dots"></span><span class="v">込み</span></div><div class="leader" data-f="inc"><span class="n">エアウィーヴの寝具（全室）</span><span class="dots"></span><span class="v">込み</span></div><div class="leader" data-f="inc"><span class="n">女性専用エリア</span><span class="dots"></span><span class="v">あり</span></div>
+        <p class="total"><span data-f="total_n">カプセルベッド 1泊（平日）</span><span class="v num" data-f="total_v">¥3,300</span></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="lounge">
+  <div class="wrap grid">
+    <div class="left">
+      <h2 class="sec-head" data-f="lounge_h">4階は、休むための階。</h2>
+      <p class="cap" data-f="lounge_body">湯から上がって、倒せる椅子で休めます。ドリンクのサービスがあります。お泊まりの料金に含まれていますので、追加の料金はかかりません。</p>
+      <p class="sec-note lounge-book" data-f="lounge_book">リクライナーは<b>事前にご予約いただけます</b>。日帰りのご利用でも、オプションとしてお使いいただけます。</p>
+    </div>
+    <div class="right">
+      <dl class="facts" data-f="lounge_facts"><div><dt>リクライナー</dt><dd>完備・事前予約可</dd></div><div><dt>ドリンク</dt><dd>サービスあり</dd></div><div><dt>本棚</dt><dd>あり</dd></div><div><dt>お泊まりの方</dt><dd>料金に込み</dd></div><div><dt>日帰りの方</dt><dd>オプション</dd></div></dl>
+      <figure class="lounge-fig"><img src="assets/ph-2f-recliner.jpg" alt="" width="1600" height="900" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -95,16 +101,8 @@
     
     <div class="sheet">
       <div class="floor">
-        <h3>お泊まりの前に</h3>
-        <div class="leader"><span class="n">寝具</span><span class="dots"></span><span class="v">エアウィーヴ・枕・シーツ</span></div>
-        <div class="leader"><span class="n">館内着・タオル</span><span class="dots"></span><span class="v">付いています</span></div>
-        <div class="leader"><span class="n">アメニティ</span><span class="dots"></span><span class="v">歯ブラシ・ブラシ・カミソリ</span></div>
-        <div class="leader"><span class="n">荷物</span><span class="dots"></span><span class="v">鍵付きロッカー</span></div>
-        <p class="d">大きなお荷物はフロントでお預かりします。</p>
-        <div class="leader"><span class="n">領収書</span><span class="dots"></span><span class="v">出せます</span></div>
-        <p class="d">宛名と但し書きをフロントでお申し付けください。</p>
-        <div class="leader"><span class="n">連泊</span><span class="dots"></span><span class="v">できます</span></div>
-        <div class="leader"><span class="n">浴室</span><span class="dots"></span><span class="v">男女別</span></div>
+        <h3 data-f="before_h">お泊まりの前に</h3>
+        <div class="leader" data-f="before"><span class="n">寝具</span><span class="dots"></span><span class="v">エアウィーヴ・枕・シーツ</span></div><div class="leader" data-f="before"><span class="n">館内着・タオル</span><span class="dots"></span><span class="v">付いています</span></div><div class="leader" data-f="before"><span class="n">アメニティ</span><span class="dots"></span><span class="v">歯ブラシ・ブラシ・カミソリ</span></div><div class="leader" data-f="before"><span class="n">荷物</span><span class="dots"></span><span class="v">鍵付きロッカー</span></div><p class="d" data-f="before">大きなお荷物はフロントでお預かりします。</p><div class="leader" data-f="before"><span class="n">領収書</span><span class="dots"></span><span class="v">出せます</span></div><p class="d" data-f="before">宛名と但し書きをフロントでお申し付けください。</p><div class="leader" data-f="before"><span class="n">連泊</span><span class="dots"></span><span class="v">できます</span></div><div class="leader" data-f="before"><span class="n">浴室</span><span class="dots"></span><span class="v">男女別</span></div>
       </div>
     </div>
   </div>
@@ -113,27 +111,22 @@
 
 <section class="pair">
   <div class="wrap">
-    <figure><img src="assets/train-on-odakyu-line-7.jpg" alt="小田急線を走る電車" width="1920" height="1446" loading="lazy"><figcaption>写真：小田急線。終電は、このあたりで終わります。</figcaption></figure>
-    <figure><img src="assets/ph-gaikan.jpg" alt="湘南台温泉 らく の外観" width="1920" height="1440" loading="lazy"><figcaption>写真：湘南台温泉 らく の外観。湘南台駅 西口から徒歩2分です。</figcaption></figure>
+    <figure><img data-f="pair1" src="assets/ph-capsule-in.jpg" alt="カプセルベッドの中" width="1200" height="1600" loading="lazy"><figcaption data-f="pair1_cap">写真：カプセルベッドの中。1人1台、仕切られています。</figcaption></figure>
+    <figure><img src="assets/ph-gaikan.jpg" alt="湘南台温泉 らく の外観" width="1066" height="1600" loading="lazy"><figcaption>写真：湘南台温泉 らく の外観。湘南台駅 西口から徒歩2分です。</figcaption></figure>
   </div>
 </section>
 <section class="faq">
   <div class="wrap grid">
-    <div class="h"><h2 class="sec-head">泊まることの<br>よくある質問</h2></div>
+    <div class="h"><h2 class="sec-head" data-f="faq_h">泊まることの<br>よくある質問</h2></div>
     <dl class="body">
-      <div class="qa"><dt>いびきや物音は気になりませんか？</dt><dd>カプセルは一台ずつ仕切られています。耳栓もご用意します。</dd></div>
-      <div class="qa"><dt>チェックアウトのあとにお風呂に入れますか？</dt><dd>入れます。朝風呂に入ってからお出かけいただけます。</dd></div>
-      <div class="qa"><dt>女性でも安心して泊まれますか？</dt><dd>浴室は男女別です。カプセルの区画についても、安心してお休みいただける形でご用意します。</dd></div>
-      <div class="qa"><dt>子どもと一緒に泊まれますか？</dt><dd>小学生以下のお子さま2名までご一緒いただけます。</dd></div>
-      <div class="qa"><dt>予約は要りますか？</dt><dd>泊まるときはご予約が必要です。日帰りのご入浴はそのままお越しください。</dd></div>
-      <div class="qa"><dt>タトゥーがあっても泊まれますか？</dt><dd>専用のシール（10×15cm・1枚 ¥220）3枚で隠れる範囲であれば、ご入館いただけます。</dd></div>
+      <div class="qa" data-f="faq"><dt>いびきや物音は気になりませんか？</dt><dd>カプセルは一台ずつ仕切られています。耳栓もご用意します。</dd></div><div class="qa" data-f="faq"><dt>チェックアウトのあとにお風呂に入れますか？</dt><dd>入れます。朝風呂に入ってからお出かけいただけます。</dd></div><div class="qa" data-f="faq"><dt>女性でも安心して泊まれますか？</dt><dd>浴室は男女別です。カプセルの区画についても、安心してお休みいただける形でご用意します。</dd></div><div class="qa" data-f="faq"><dt>子どもと一緒に泊まれますか？</dt><dd>小学生以下のお子さま2名までご一緒いただけます。</dd></div><div class="qa" data-f="faq"><dt>予約は要りますか？</dt><dd>泊まるときはご予約が必要です。日帰りのご入浴はそのままお越しください。</dd></div><div class="qa" data-f="faq"><dt>タトゥーがあっても泊まれますか？</dt><dd>泊まれます。隠していただく必要はありません。</dd></div>
     </dl>
   </div>
 </section>
 
 <section class="photoband">
   <figure>
-    <img src="assets/fig-map.jpg" alt="湘南台駅からの地図" width="1024" height="768" loading="lazy">
+    <img src="assets/fig-map.jpg" alt="湘南台駅からの地図" width="908" height="626" loading="lazy">
     <figcaption>図：湘南台駅からの道のり。西口から歩いて2分です。</figcaption>
   </figure>
 </section>
@@ -177,8 +170,9 @@
       </div>
       <p class="imprint">
         © 湘南台温泉 らく　藤沢市湘南台・24時間営業<br>
-        写真: <a href="https://commons.wikimedia.org/wiki/File:Downtown_Yugawara_20120822.jpg">“Downtown Yugawara 20120822”</a> by Batholith, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=109080581">“Otonashi river mouth (Yugawara, Kanagawa)”</a> by 妖精書士, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:JR_Yugawara_station2017.JPG">“JR Yugawara station2017”</a> by Mizuhara gumi, public domain; <a href="https://commons.wikimedia.org/w/index.php?curid=20002117">“Yugawara Town Hall”</a> by Waka77, CC0; <a href="https://commons.wikimedia.org/wiki/File:Sagamiono-Sta-N.JPG">“Sagamiono-Sta-N”</a> by Nyao148, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Train_on_Odakyu_line_7.jpg">“Train on Odakyu line 7”</a> by Syced, CC0; <a href="https://commons.wikimedia.org/wiki/File:Chitose_River_(Kanagawa-Shizuoka)_merged_with_Fujiki_River.jpg">“Chitose River merged with Fujiki River”</a> by Yoshi Canopus, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Yugawara_view_of_downtown.jpg">“Yugawara view of downtown”</a> by BsBsBs, CC BY-SA 3.0; <a href="https://www.flickr.com/photos/31029865@N06/8456173730">“Sagamiono Corridor Street”</a> by Dick Thomas Johnson, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons / Flickr。施設の写真は湘南台店の実際のものです。石肌・蒸気・湯の面など、ページの頭に使っている絵はイラストです。
+        施設の写真は湘南台店の実際のものです。石肌・蒸気・湯の面など、ページの頭に使っている絵はイラストです。
       </p>
+      <details class="foot-cr"><summary>写真の出どころ（7点）</summary><span><a href="https://commons.wikimedia.org/wiki/File:Sagamiono-Sta-N.JPG">“Sagamiono-Sta-N”</a> by Nyao148, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Chitose_River_(Kanagawa-Shizuoka)_merged_with_Fujiki_River.jpg">“Chitose River (Kanagawa-Shizuoka) merged with Fujiki River”</a> by Yoshi Canopus, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Yugawara_view_of_downtown.jpg">“Yugawara view of downtown”</a> by BsBsBs, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://www.flickr.com/photos/31029865@N06/8456173730">“Sagamiono Corridor Street”</a> by Dick Thomas Johnson, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fujiki_river_-_Yugawara_onsen_02.jpg">“Fujiki river - Yugawara onsen 02”</a> by Quercus acuta, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fujiki_river_-_Yugawara_onsen.jpg">“Fujiki river - Yugawara onsen”</a> by Quercus acuta, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Man%27y%C5%8D_Park_-Yugawara_Onsen.jpg">“Man'yō Park -Yugawara Onsen”</a> by Tighten up! from Tokyo, Japan, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>。パブリックドメインと CC0 の写真は、ここには挙げていません。via Wikimedia Commons / Flickr。</span></details>
     </div>
   </div>
 </footer>
@@ -188,6 +182,6 @@
   <a href="https://rsv.temanasi.jp/382/room/search">泊まる予約</a>
 </nav>
 
-<script src="site.js?v=5714e57f" defer></script>
+<script src="site.js?v=e14aa758" defer></script>
 </body>
 </html>

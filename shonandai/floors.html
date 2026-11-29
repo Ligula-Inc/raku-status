@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=ad2a63c7">
+<link rel="stylesheet" href="style.css?v=c8d23348">
 <style>
 .draft-band{background:#8E3B26;color:#fff;margin:0;
   font:500 .82rem/1.55 "Noto Sans JP",system-ui,-apple-system,sans-serif;
@@ -28,13 +28,13 @@
 </style>
 </head>
 <body>
-<p class="draft-band"><b>制作中のたたき台です（2026-11-17）。</b>料金・写真・文言は、まだ確定していません。</p>
+<p class="draft-band"><b>制作中のたたき台です（2026-11-30）。</b>料金・写真・文言は、まだ確定していません。</p>
 <div class="topbar">
   <div class="wrap">
-    <span><b class="num">10:00</b> 〜 翌 <b class="num">10:00</b>（<b class="num">24</b>時間）</span>
-    <span class="sep">／</span><span>第3月曜 休館</span>
-    <span class="sep">／</span><span>湘南台駅 徒歩2分</span>
-    <a class="tel" href="plans.html">24時間営業（第3月曜 休館）</a>
+    <span class="t-hours"><b class="num">10:00</b> 〜 翌 <b class="num">10:00</b>（<b class="num">24</b>時間）</span>
+    <span class="sep">／</span><span class="t-closed">第3月曜 休館</span>
+    <span class="sep">／</span><span class="t-near">湘南台駅 徒歩2分</span>
+    <a class="tel" href="https://rsv.temanasi.jp/382/room/search">宿泊のご予約</a>
   </div>
 </div>
 <nav class="sitenav" aria-label="サイト">
@@ -42,33 +42,23 @@
   <button class="burger" type="button" aria-expanded="false" aria-controls="sitelinks">
     <span class="bl" aria-hidden="true"></span><span class="btx">メニュー</span>
   </button>
-  <div class="links" id="sitelinks"><a href="onsen.html">日帰り<small>day bath</small></a><a href="capsule.html">泊まる<small>stay</small></a><a href="sauna.html">サウナ<small>sauna</small></a><a href="plans.html">料金<small>price</small></a><a href="michi.html">湯の道<small>water</small></a><a href="floors.html" aria-current="page">館内<small>floors</small></a><a href="p/dining.html">食事<small>dining</small></a><a href="access.html">行き方<small>access</small></a><a href="en/index.html" class="en">English<small>for visitors</small></a></div>
+  <div class="links" id="sitelinks"><a href="onsen.html">日帰り<small>day bath</small></a><a href="capsule.html">宿泊<small>stay</small></a><a href="sauna.html">サウナ<small>sauna</small></a><a href="plans.html">料金<small>price</small></a><a href="michi.html">湯の道<small>water</small></a><a href="floors.html" aria-current="page">館内<small>floors</small></a><div class="navgrp"><button class="navtop" type="button" aria-expanded="false" aria-controls="navsub6">サービス<small>service</small></button><div class="navsub" id="navsub6" hidden><a href="p/dining.html">食事<small>dining</small></a><a href="p/wamichi.html">ボディ＆フット 和路<small>relax</small></a></div></div><a href="access.html">行き方<small>access</small></a><a href="en/index.html" class="en">English<small>for visitors</small></a></div>
 </nav>
 <header class="hero ">
-  <div class="hero-bg" aria-hidden="true"><img src="assets/tx-yumen.jpg" alt="" width="1600" height="900"></div>
+  <div class="hero-bg" aria-hidden="true"><img src="assets/ph-torii.jpg" alt="" width="1600" height="900"></div>
+  
   <div class="wrap hero-in">
     <h1>館内</h1>
     <p class="lede">屋上から1階まで。どの階で何ができるかを、先にお見せします。</p>
-    <p class="hero-cap">イラスト：湯の面</p>
+    <p class="hero-cap">写真：入口の鳥居をくぐって、受付へ。</p>
   </div>
 </header>
 
 <main>
-<section class="xsec-sec">
-  <div class="wrap">
-    <div class="xsec-big">
-      <svg viewBox="0 0 240 380" role="img" aria-labelledby="xt" width="240" height="380">
-        <title id="xt">建物を横から見た図。上から屋上、3階、2階、1階</title>
-        <path d="M22 16 L66 3 L120 16 L174 3 L218 16" fill="none" class="f-roof" stroke-width="3"></path>
-        <a href="#f-roof"><rect x="22" y="18" width="196" height="76" class="f-a"></rect><text x="38" y="62" class="f-t1">屋上</text><text x="130" y="62" class="f-t2">露天・サウナ</text></a>
-        <a href="#f-3"><rect x="22" y="100" width="196" height="82" class="f-b"></rect><text x="38" y="148" class="f-t1">3階</text><text x="130" y="148" class="f-t2">大浴場</text></a>
-        <a href="#f-2"><rect x="22" y="188" width="196" height="82" class="f-a"></rect><text x="38" y="236" class="f-t1">2階</text><text x="130" y="236" class="f-t2">ラウンジ</text></a>
-        <a href="#f-1"><rect x="22" y="276" width="196" height="90" class="f-b"></rect><text x="38" y="328" class="f-t1">1階</text><text x="130" y="328" class="f-t2">受付・食事</text></a>
-        </svg>
-      <p class="xsec-note">階をおすと、そこへ移ります。</p>
-    </div>
-  </div>
-</section>
+<nav class="noren" aria-label="階を選ぶ">
+  <div class="wrap"><div class="noren-row"><a class="nr" href="#f-roof"><svg class="nr-svg" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="nr-f-roof-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9714B"/><stop offset=".14" stop-color="#F28461"/><stop offset=".3" stop-color="#EC7850"/><stop offset=".48" stop-color="#F38865"/><stop offset=".66" stop-color="#EB7750"/><stop offset=".84" stop-color="#F28461"/><stop offset="1" stop-color="#E46C47"/></linearGradient><linearGradient id="nr-f-roof-b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D7795A"/><stop offset=".4" stop-color="#F6B9A2"/><stop offset="1" stop-color="#FDE6DA"/></linearGradient></defs><path class="nr-body" fill="url(#nr-f-roof-f)"/><path class="nr-curl" fill="url(#nr-f-roof-b)"/></svg><span class="nr-txt">屋上<em aria-hidden="true">﹀</em></span></a><a class="nr" href="#f-3"><svg class="nr-svg" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="nr-f-3-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9714B"/><stop offset=".14" stop-color="#F28461"/><stop offset=".3" stop-color="#EC7850"/><stop offset=".48" stop-color="#F38865"/><stop offset=".66" stop-color="#EB7750"/><stop offset=".84" stop-color="#F28461"/><stop offset="1" stop-color="#E46C47"/></linearGradient><linearGradient id="nr-f-3-b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D7795A"/><stop offset=".4" stop-color="#F6B9A2"/><stop offset="1" stop-color="#FDE6DA"/></linearGradient></defs><path class="nr-body" fill="url(#nr-f-3-f)"/><path class="nr-curl" fill="url(#nr-f-3-b)"/></svg><span class="nr-txt">3階<em aria-hidden="true">﹀</em></span></a><a class="nr" href="#f-2"><svg class="nr-svg" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="nr-f-2-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9714B"/><stop offset=".14" stop-color="#F28461"/><stop offset=".3" stop-color="#EC7850"/><stop offset=".48" stop-color="#F38865"/><stop offset=".66" stop-color="#EB7750"/><stop offset=".84" stop-color="#F28461"/><stop offset="1" stop-color="#E46C47"/></linearGradient><linearGradient id="nr-f-2-b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D7795A"/><stop offset=".4" stop-color="#F6B9A2"/><stop offset="1" stop-color="#FDE6DA"/></linearGradient></defs><path class="nr-body" fill="url(#nr-f-2-f)"/><path class="nr-curl" fill="url(#nr-f-2-b)"/></svg><span class="nr-txt">2階<em aria-hidden="true">﹀</em></span></a><a class="nr" href="#f-1"><svg class="nr-svg" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="nr-f-1-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9714B"/><stop offset=".14" stop-color="#F28461"/><stop offset=".3" stop-color="#EC7850"/><stop offset=".48" stop-color="#F38865"/><stop offset=".66" stop-color="#EB7750"/><stop offset=".84" stop-color="#F28461"/><stop offset="1" stop-color="#E46C47"/></linearGradient><linearGradient id="nr-f-1-b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D7795A"/><stop offset=".4" stop-color="#F6B9A2"/><stop offset="1" stop-color="#FDE6DA"/></linearGradient></defs><path class="nr-body" fill="url(#nr-f-1-f)"/><path class="nr-curl" fill="url(#nr-f-1-b)"/></svg><span class="nr-txt">1階<em aria-hidden="true">﹀</em></span></a></div></div>
+</nav>
+
 
 <article class="fl" id="f-roof">
   <div class="wrap grid">
@@ -79,7 +69,7 @@
       <div class="leader"><span class="n">らくの湯</span><span class="dots"></span><span class="v">露天</span></div><div class="leader"><span class="n">炭酸風呂</span><span class="dots"></span><span class="v">疲れ・肩こりに</span></div><div class="leader"><span class="n">寝ころび湯</span><span class="dots"></span><span class="v">寝ころんで</span></div><div class="leader"><span class="n">ドライサウナ</span><span class="dots"></span><span class="v">あり</span></div><div class="leader"><span class="n">水風呂</span><span class="dots"></span><span class="v">あり</span></div><div class="leader"><span class="n">ご利用</span><span class="dots"></span><span class="v num">深夜 3:00 まで</span></div>
       <p class="fl-cta"><a class="btn btn-accent" href="sauna.html">サウナについて</a></p>
     </div>
-    <div class="fl-fig"><figure><img src="assets/ph-roof-rakunoyu-m.jpg" alt="屋上の露天風呂「らくの湯」" width="660" height="440" loading="lazy"><figcaption>写真：屋上 らくの湯</figcaption></figure></div>
+    <div class="fl-fig"><figure><img src="assets/ph-roof-rakunoyu-m.jpg" alt="屋上の露天風呂「らくの湯」" width="1600" height="1066" loading="lazy"><figcaption>写真：屋上 らくの湯</figcaption></figure></div>
   </div>
 </article>
 
@@ -92,7 +82,7 @@
       <div class="leader"><span class="n">大浴場</span><span class="dots"></span><span class="v">男女別</span></div><div class="leader"><span class="n">大浴槽</span><span class="dots"></span><span class="v num">間口 7m・深さ 90cm</span></div><div class="leader"><span class="n">ジェット・バイブラバス</span><span class="dots"></span><span class="v">あり</span></div><div class="leader"><span class="n">脱衣所・ロッカー</span><span class="dots"></span><span class="v">この階</span></div>
       <p class="fl-cta"><a class="btn btn-accent" href="michi.html">湯の道を見る</a></p>
     </div>
-    <div class="fl-fig"><figure><img src="assets/ph-3f-daiyokuso-m.jpg" alt="3階の大浴場「奥湯河原の湯」" width="660" height="441" loading="lazy"><figcaption>写真：3階 奥湯河原の湯</figcaption></figure></div>
+    <div class="fl-fig"><figure><img src="assets/ph-3f-daiyokuso-m.jpg" alt="3階の大浴場「奥湯河原の湯」" width="1600" height="1066" loading="lazy"><figcaption>写真：3階 奥湯河原の湯</figcaption></figure></div>
   </div>
 </article>
 
@@ -105,7 +95,7 @@
       <div class="leader"><span class="n">自遊広場</span><span class="dots"></span><span class="v">畳の小上がり</span></div><div class="leader"><span class="n">リクライニング</span><span class="dots"></span><span class="v">エアウィーヴ</span></div><div class="leader"><span class="n">縁側ラウンジ</span><span class="dots"></span><span class="v">足を伸ばせる席</span></div><div class="leader"><span class="n">ライブラリー</span><span class="dots"></span><span class="v num">マンガ 2万冊以上</span></div><div class="leader"><span class="n">マッサージチェア</span><span class="dots"></span><span class="v">無料</span></div>
       <p class="fl-note">マンガの一部は電子書籍です。</p>
     </div>
-    <div class="fl-fig"><figure><img src="assets/ph-2f-jiyuhiroba.jpg" alt="2階の自遊広場" width="1477" height="1108" loading="lazy"><figcaption>写真：2階 自遊広場</figcaption></figure></div>
+    <div class="fl-fig"><figure><img src="assets/ph-2f-jiyuhiroba.jpg" alt="2階の自遊広場" width="1600" height="1200" loading="lazy"><figcaption>写真：2階 自遊広場</figcaption></figure></div>
   </div>
 </article>
 
@@ -118,9 +108,17 @@
       <div class="leader"><span class="n">フロント</span><span class="dots"></span><span class="v">24時間</span></div><div class="leader"><span class="n">百年ダイニング</span><span class="dots"></span><span class="v">1階 食事処</span></div><div class="leader"><span class="n">和路（なごみみち）</span><span class="dots"></span><span class="v">ご予約制</span></div><div class="leader"><span class="n">らくらく広場</span><span class="dots"></span><span class="v">お子さま連れに</span></div>
       <p class="fl-cta"><a class="btn btn-ghost" href="p/dining.html">食事とリラクゼーション</a></p>
     </div>
-    <div class="fl-fig"><figure><img src="assets/ph-1f-dining.jpg" alt="1階の食事処「百年ダイニング」" width="660" height="440" loading="lazy"><figcaption>写真：1階 百年ダイニング</figcaption></figure></div>
+    <div class="fl-fig"><figure><img src="assets/ph-1f-dining.jpg" alt="1階の食事処「百年ダイニング」" width="1600" height="1066" loading="lazy"><figcaption>写真：1階 百年ダイニング</figcaption></figure></div>
   </div>
 </article>
+
+<section class="morephoto">
+  <div class="wrap">
+    <p class="sec-note">場所ごとの写真を、1枚ずつまとめています。</p>
+    <a class="btn btn-accent" href="photos.html">館内の写真を見る</a>
+  </div>
+</section>
+
 
 <section class="photoband">
   <figure>
@@ -168,8 +166,9 @@
       </div>
       <p class="imprint">
         © 湘南台温泉 らく　藤沢市湘南台・24時間営業<br>
-        写真: <a href="https://commons.wikimedia.org/wiki/File:Downtown_Yugawara_20120822.jpg">“Downtown Yugawara 20120822”</a> by Batholith, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=109080581">“Otonashi river mouth (Yugawara, Kanagawa)”</a> by 妖精書士, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:JR_Yugawara_station2017.JPG">“JR Yugawara station2017”</a> by Mizuhara gumi, public domain; <a href="https://commons.wikimedia.org/w/index.php?curid=20002117">“Yugawara Town Hall”</a> by Waka77, CC0; <a href="https://commons.wikimedia.org/wiki/File:Sagamiono-Sta-N.JPG">“Sagamiono-Sta-N”</a> by Nyao148, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Train_on_Odakyu_line_7.jpg">“Train on Odakyu line 7”</a> by Syced, CC0; <a href="https://commons.wikimedia.org/wiki/File:Chitose_River_(Kanagawa-Shizuoka)_merged_with_Fujiki_River.jpg">“Chitose River merged with Fujiki River”</a> by Yoshi Canopus, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Yugawara_view_of_downtown.jpg">“Yugawara view of downtown”</a> by BsBsBs, CC BY-SA 3.0; <a href="https://www.flickr.com/photos/31029865@N06/8456173730">“Sagamiono Corridor Street”</a> by Dick Thomas Johnson, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons / Flickr。施設の写真は湘南台店の実際のものです。石肌・蒸気・湯の面など、ページの頭に使っている絵はイラストです。
+        施設の写真は湘南台店の実際のものです。石肌・蒸気・湯の面など、ページの頭に使っている絵はイラストです。
       </p>
+      <details class="foot-cr"><summary>写真の出どころ（7点）</summary><span><a href="https://commons.wikimedia.org/wiki/File:Sagamiono-Sta-N.JPG">“Sagamiono-Sta-N”</a> by Nyao148, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Chitose_River_(Kanagawa-Shizuoka)_merged_with_Fujiki_River.jpg">“Chitose River (Kanagawa-Shizuoka) merged with Fujiki River”</a> by Yoshi Canopus, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Yugawara_view_of_downtown.jpg">“Yugawara view of downtown”</a> by BsBsBs, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://www.flickr.com/photos/31029865@N06/8456173730">“Sagamiono Corridor Street”</a> by Dick Thomas Johnson, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fujiki_river_-_Yugawara_onsen_02.jpg">“Fujiki river - Yugawara onsen 02”</a> by Quercus acuta, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fujiki_river_-_Yugawara_onsen.jpg">“Fujiki river - Yugawara onsen”</a> by Quercus acuta, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Man%27y%C5%8D_Park_-Yugawara_Onsen.jpg">“Man'yō Park -Yugawara Onsen”</a> by Tighten up! from Tokyo, Japan, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>。パブリックドメインと CC0 の写真は、ここには挙げていません。via Wikimedia Commons / Flickr。</span></details>
     </div>
   </div>
 </footer>
@@ -179,6 +178,6 @@
   <a href="https://rsv.temanasi.jp/382/room/search">泊まる予約</a>
 </nav>
 
-<script src="site.js?v=5714e57f" defer></script>
+<script src="site.js?v=e14aa758" defer></script>
 </body>
 </html>

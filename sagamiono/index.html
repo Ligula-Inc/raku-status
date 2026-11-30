@@ -86,7 +86,11 @@
     <h2 class="sec-head">運ぶところを、撮ってきました。</h2>
     <p class="sec-note">源泉から、山を越えて、駅前まで。55秒。画面に入ると、音つきで始まります。消すときは右下のボタンから。</p>
     <figure class="filmwrap">
-      <video class="film-v" controls playsinline preload="metadata" loading="lazy"
+      <!-- loading="lazy" は付けない。下の IntersectionObserver が再生を受け持っているのに、
+           ブラウザ側の遅延読み込みが資源の選択ごと止めてしまい、画面に入っても
+           readyState が 0 のまま動かなくなる(2026-11-30 に本番で確認)。
+           初動の重さは preload="metadata" で抑える。 -->
+      <video class="film-v" controls playsinline preload="metadata"
              poster="assets/vid-yunomichi.jpg" width="1600" height="900" data-autoplay>
         <source src="assets/vid-yunomichi.mp4" type="video/mp4">
       </video>

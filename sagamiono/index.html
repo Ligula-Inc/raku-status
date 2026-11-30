@@ -84,13 +84,13 @@
 <section class="ysec film">
   <div class="wrap">
     <h2 class="sec-head">運ぶところを、撮ってきました。</h2>
-    <p class="sec-note">源泉から、山を越えて、駅前まで。55秒。画面に入ると音なしで始まります。音は右下のボタンから。</p>
+    <p class="sec-note">源泉から、山を越えて、駅前まで。55秒。画面に入ると、音つきで始まります。消すときは右下のボタンから。</p>
     <figure class="filmwrap">
-      <video class="film-v" controls muted playsinline preload="metadata"
+      <video class="film-v" controls playsinline preload="metadata" loading="lazy"
              poster="assets/vid-yunomichi.jpg" width="1600" height="900" data-autoplay>
         <source src="assets/vid-yunomichi.mp4" type="video/mp4">
       </video>
-      <button type="button" class="film-sound" hidden aria-pressed="false">音を出す</button>
+      <button type="button" class="film-sound" hidden aria-pressed="true">音を消す</button>
       <figcaption data-f="film_credit">撮影：神谷温泉（湯河原温泉地所株式会社）ご提供の素材より編集。</figcaption>
     </figure>
   </div>
@@ -110,7 +110,7 @@
   </div>
 
   <article class="band">
-    <div class="band-fig"><img data-f="b1_img" src="assets/fujiki-river-yugawara-onsen.jpg" alt="藤木川沿いの湯河原温泉街" width="1920" height="1439" loading="lazy"></div>
+    <div class="band-fig"><figure class="bandfig"><img data-f="b1_img" src="assets/cg-rotenburo.webp" alt="露天風呂" width="1800" height="1012" loading="lazy"><figcaption><b>イメージ写真</b><span data-f="b1_cap">実際の仕上がりとは異なります</span></figcaption></figure></div>
     <div class="band-txt">
       <h3 data-f="b1_h">日帰りで入る</h3>
       <p data-f="b1_body">湯河原から運んだ湯に、ふらっと入って帰れます。サウナも水風呂も外気浴も、入浴料に込みです。</p>
@@ -120,7 +120,7 @@
   </article>
 
   <article class="band band-alt">
-    <div class="band-fig"><img data-f="b2_img" src="assets/sagamiono-sta-n.jpg" alt="小田急 相模大野駅 北口" width="1920" height="1440" loading="lazy"></div>
+    <div class="band-fig"><figure class="bandfig"><img data-f="b2_img" src="assets/cg-capsule-hero.webp" alt="カプセルベッドが並ぶ寝室区画" width="1800" height="900" loading="lazy"><figcaption><b>イメージ写真</b><span data-f="b2_cap">実際の仕上がりとは異なります</span></figcaption></figure></div>
     <div class="band-txt">
       <h3 data-f="b2_h">泊まる</h3>
       <p data-f="b2_body">終電を逃しても、朝風呂に入って出勤できます。1人1台のカプセルベッド。寝具は全室エアウィーヴ。女性専用エリアもあります。</p>
@@ -210,8 +210,8 @@
 
 <section class="photoband">
   <figure>
-    <img src="assets/sagamiono-sta-n.jpg" alt="小田急 相模大野駅 北口" width="1920" height="1440" loading="lazy">
-    <figcaption>写真：小田急 相模大野駅 北口。ここから歩いて来られます。</figcaption>
+    <img src="assets/sagamiono-corridor-street.jpg" alt="相模大野の並木道" width="1024" height="768" loading="lazy">
+    <figcaption>写真：相模大野の並木道。駅から歩いて来られます。</figcaption>
   </figure>
 </section>
 
@@ -310,6 +310,6 @@
   <a href="index.html#shirase">開業のお知らせ</a>
 </nav>
 
-<script src="site.js?v=e14aa758" defer></script>
+<script src="site.js?v=68624e42" defer></script>
 </body>
 </html>

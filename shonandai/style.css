@@ -22,11 +22,15 @@
   --font:"Noto Sans JP",system-ui,sans-serif;
   --disp:"Shippori Mincho","Hiragino Mincho ProN",serif;
 
-  --s-small:1rem;
-  --s-body:clamp(1rem,0.96rem + 0.2vw,1.125rem);
-  --s-lead:clamp(1.25rem,1.1rem + 0.6vw,1.6875rem);
-  --s-head:clamp(2rem,1.2rem + 3.5vw,4.25rem);
-  --s-mon:clamp(3rem,8.2vw,9rem);
+  /* 字の段。隣どうしが見分けられる間隔で、上から下まで6段にしてある。
+     ここを変えると全ページに効く。個別のページで大きさを書き足さないこと。 */
+  --s-micro:clamp(.75rem,.72rem + .12vw,.8125rem);      /* 12-13 上の帯・ふりがな・但し書き */
+  --s-small:clamp(.8125rem,.78rem + .18vw,.9375rem);    /* 13-15 注記・補足 */
+  --s-body:clamp(1rem,.97rem + .14vw,1.0625rem);        /* 16-17 本文 */
+  --s-lead:clamp(1.1875rem,1.1rem + .4vw,1.4375rem);    /* 19-23 リード・表の値 */
+  --s-sub:clamp(1.5rem,1.2rem + 1.2vw,2.125rem);        /* 24-34 小見出し */
+  --s-head:clamp(1.875rem,1.3rem + 2.4vw,3rem);         /* 30-48 節の見出し */
+  --s-mon:clamp(2.75rem,7.4vw,7rem);                    /* 44-112 トップの頭だけ */
 
   --g:clamp(1.25rem,2.4vw,2.25rem);
   --gap:clamp(5rem,9vw,10rem);
@@ -50,17 +54,19 @@ button,input,select{font:inherit;color:inherit}
 main > section{padding-block:var(--gap)}
 
 /* == 上の帯 / ナビ == */
-.topbar{background:var(--navy);color:var(--on-navy);font-size:var(--s-small)}
+.topbar{background:var(--navy);color:var(--on-navy);font-size:var(--s-micro)}
 .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.1rem;min-height:2.7rem;padding-block:.5rem}
 .topbar .sep{opacity:.4}
-.topbar .tel{margin-inline-start:auto;text-decoration:none;color:var(--white)}
+/* 上の帯で唯一押せるもの。ここだけは一段上げて、指で押せる大きさにする */
+.topbar .tel{margin-inline-start:auto;text-decoration:none;color:var(--white);
+  font-size:var(--s-small);font-weight:700}
 .topbar .tel:hover{color:var(--mizu)}
 .sitenav{position:sticky;top:0;z-index:40;background:var(--white);display:flex;align-items:center;
   justify-content:space-between;gap:1rem;padding:.9rem var(--g);flex-wrap:wrap}
 .sitenav .word{font-family:var(--disp);font-weight:800;font-size:var(--s-lead);text-decoration:none;letter-spacing:.04em}
 .sitenav .word span{font-family:var(--disp);font-weight:500;font-size:var(--s-small);margin-inline-start:.5rem;color:var(--muted);letter-spacing:.06em}
-.sitenav .links{display:flex;flex-wrap:wrap;gap:.25rem 2rem;font-size:var(--s-small);font-weight:500}
-.sitenav .links small{display:block;font-size:.75rem;letter-spacing:.14em;color:var(--muted);font-weight:400;margin-top:.1rem}
+.sitenav .links{display:flex;flex-wrap:wrap;gap:.25rem 2rem;font-size:var(--s-small);font-weight:700}
+.sitenav .links small{display:block;font-size:var(--s-micro);letter-spacing:.14em;color:var(--muted);font-weight:400;margin-top:.1rem}
 .sitenav .links a{text-decoration:none;padding:.3rem 0 .25rem;position:relative;text-align:center;line-height:1.3}
 .sitenav .links a::after{content:"";position:absolute;left:0;right:100%;bottom:.1rem;height:2px;background:var(--yu);transition:right var(--t)}
 .sitenav .links a:hover::after,.sitenav .links a[aria-current]::after{right:0}
@@ -167,7 +173,7 @@ main > section{padding-block:var(--gap)}
 .bandfig figcaption,.wide figcaption,.cgfig figcaption{font-size:var(--s-small);color:var(--muted);margin-top:.6rem}
 .bandfig figcaption b,.wide figcaption b,.cgfig figcaption b{font-weight:700;background:var(--navy);color:var(--white);padding:.1rem .5rem;margin-inline-end:.5rem}
 .band-txt{padding-inline:0}
-.band-txt h3{font-size:var(--s-head);margin-bottom:1rem}
+.band-txt h3{font-size:var(--s-sub);margin-bottom:1rem}
 .band-txt > p{color:var(--muted);max-width:38ch;line-height:1.95}
 .facts{display:grid;gap:.1rem;margin:1.75rem 0}
 .facts > div{display:flex;align-items:baseline;gap:1rem;padding:.6rem 0;flex-wrap:wrap}
@@ -181,7 +187,7 @@ main > section{padding-block:var(--gap)}
 .teaser .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
 .teaser .mapwrap{order:2}
 .teaser .teaser-txt{order:1}
-.teaser h2{font-size:var(--s-head);line-height:1.25}
+.teaser h2{font-size:var(--s-sub);line-height:1.25}
 .teaser p{margin:1.25rem 0 2rem;color:var(--on-navy);max-width:34ch}
 .mapwrap{margin:0}
 .mapwrap figcaption{font-size:var(--s-small);color:var(--on-navy);margin-top:.7rem}
@@ -236,7 +242,7 @@ main > section{padding-block:var(--gap)}
 
 /* == 料金 == */
 .tablewrap{margin-top:2.5rem;overflow-x:auto}
-.ptable{width:100%;border-collapse:collapse;font-size:var(--s-small);line-height:1.5}
+.ptable{width:100%;border-collapse:collapse;font-size:var(--s-body);line-height:1.6}
 .ptable caption{text-align:left}
 .ptable th,.ptable td{padding:.9rem .9rem;vertical-align:top;text-align:left;border-bottom:1px solid var(--paper-2)}
 .ptable thead th{background:var(--navy);color:var(--white);font-weight:700;white-space:nowrap;border-bottom:0;
@@ -290,7 +296,7 @@ main > section{padding-block:var(--gap)}
 .michi .bgwrap img.on{opacity:.42}
 .michi .intro{position:relative;padding:clamp(3rem,7vw,5.5rem) var(--g) 0;width:min(100%,48rem);margin-inline:auto}
 .michi .scrim{background:rgba(22,19,17,.9);padding:clamp(1.5rem,3vw,2.25rem)}
-.michi h2{font-size:var(--s-head);margin-bottom:1rem}
+.michi h2{font-size:var(--s-sub);margin-bottom:1rem}
 .michi .intro p{font-size:var(--s-lead);line-height:1.6;color:var(--white);max-width:40ch}
 .michi .intro p + p{margin-top:.9rem}
 .michi .mapwrap{position:relative;padding:clamp(1.5rem,3.5vw,2.5rem) var(--g) 0;width:min(100%,46rem);margin-inline:auto}
@@ -392,7 +398,7 @@ main > section{padding-block:var(--gap)}
 .fl-no{grid-column:1/span 2}
 .fl-no span{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,3.4vw,3rem);letter-spacing:.08em;color:var(--yu-deep);display:block;line-height:1.1}
 .fl-body{grid-column:3/span 5}
-.fl-body h2{font-size:var(--s-head);margin-bottom:1.25rem;line-height:1.25}
+.fl-body h2{font-size:var(--s-sub);margin-bottom:1.25rem;line-height:1.25}
 .fl-lead{color:var(--muted);margin-bottom:2.25rem;max-width:38ch;line-height:1.95}
 .fl-body .leader{margin-bottom:.45rem}
 .fl-note{margin-top:1rem;color:var(--muted);font-size:var(--s-small)}
@@ -452,7 +458,7 @@ main > section{padding-block:var(--gap)}
 .flow li:not(:has(.fmark)) .ftx{grid-column:2/-1}
 .flow .ftx{display:flex;flex-direction:column;gap:.15rem}
 .flow .ftx b{font-size:var(--s-body)}
-.flow .ftx span{font-size:var(--s-small);color:var(--muted);line-height:1.5}
+.flow .ftx span{font-size:var(--s-small);color:var(--muted);line-height:1.7}
 @media (max-width:640px){
   .flow li{grid-template-columns:2.25rem 1fr;gap:.9rem;padding:.9rem 1rem}
   .flow .fmark{display:none}
@@ -493,7 +499,7 @@ main > section{padding-block:var(--gap)}
 .coupon{background:var(--navy);color:var(--white);display:grid;grid-template-columns:1fr 1.05fr;
   gap:clamp(1.75rem,4vw,3.5rem);padding:clamp(2rem,4vw,3.5rem);position:relative;width:100%}
 .coupon::after{content:"";position:absolute;top:10%;bottom:10%;left:46%;border-left:5px dotted var(--white);opacity:.3}
-.coupon h2{font-size:var(--s-head)}
+.coupon h2{font-size:var(--s-sub)}
 .coupon .say{margin-top:1.25rem;color:var(--on-navy);max-width:32ch}
 .coupon form{display:grid;gap:10px;align-content:start}
 .coupon input,.coupon select{width:100%;min-height:3.4rem;border:0;background:var(--navy-2);color:#fff;padding:0 1rem}
@@ -506,7 +512,7 @@ main > section{padding-block:var(--gap)}
 footer{background:var(--navy);padding-block:var(--gap)}
 .card{background:var(--paper);color:var(--ink);width:100%;
   padding:clamp(2rem,4vw,3.5rem);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem)}
-.card h2{font-size:var(--s-head);margin-bottom:1rem}
+.card h2{font-size:var(--s-sub);margin-bottom:1rem}
 .card-say p{color:var(--muted);max-width:40ch;margin-bottom:1.75rem}
 .card-addr{display:flex;flex-direction:column;align-items:flex-end;gap:1.5rem}
 .stamp{width:92px;margin:0;background:var(--white);padding:6px}
@@ -594,12 +600,12 @@ a.bn-in{transition:transform .25s ease, box-shadow .25s ease}
 a.bn-in:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(40,34,30,.18)}
 .bn-img{position:relative;margin:0;overflow:hidden}
 .bn-img img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9}
-.bn-note{position:absolute;left:10px;bottom:10px;font-size:.68rem;letter-spacing:.04em;
+.bn-note{position:absolute;left:10px;bottom:10px;font-size:var(--s-micro);letter-spacing:.04em;
   background:rgba(26,22,20,.72);color:var(--on-navy);padding:3px 8px;border-radius:2px}
 .bn-tx{padding:clamp(22px,2.6vw,38px);display:flex;flex-direction:column;justify-content:center;gap:10px;
   color:var(--on-navy)}
 .bn-foot{margin:6px 0 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.bn-tag{font-size:.74rem;letter-spacing:.14em;color:var(--yu);
+.bn-tag{font-size:var(--s-micro);letter-spacing:.14em;color:var(--yu);
   border:1px solid rgba(240,124,86,.5);padding:3px 10px;border-radius:999px}
 .bn-tx h3{margin:0;font-family:var(--disp);font-weight:700;line-height:1.3;
   font-size:clamp(1.25rem,2.4vw,1.9rem);color:var(--white)}
@@ -676,7 +682,7 @@ a.bn-in:hover .bn-cta{border-bottom-color:var(--white)}
   background:var(--ink);transition:transform .22s ease, top .22s ease}
 .burger .bl::before{top:-7px}
 .burger .bl::after{top:7px}
-.burger .btx{font-size:.74rem;letter-spacing:.12em;color:var(--muted)}
+.burger .btx{font-size:var(--s-micro);letter-spacing:.12em;color:var(--muted)}
 .sitenav.open .burger .bl{background:transparent}
 .sitenav.open .burger .bl::before{top:0;transform:rotate(45deg)}
 .sitenav.open .burger .bl::after{top:0;transform:rotate(-45deg)}
@@ -692,7 +698,7 @@ a.bn-in:hover .bn-cta{border-bottom-color:var(--white)}
   .sitenav .links a{text-align:left;padding:.85rem .2rem;border-bottom:1px solid var(--paper-2);
     font-size:1rem;display:flex;align-items:baseline;gap:.7rem}
   .sitenav .links a:last-child{border-bottom:0}
-  .sitenav .links small{display:inline;margin-top:0;font-size:.7rem}
+  .sitenav .links small{display:inline;margin-top:0;font-size:var(--s-micro)}
   .sitenav .links a::after{display:none}
   .sitenav .links a[aria-current]{color:var(--yu-deep);font-weight:700}
 }
@@ -773,7 +779,7 @@ html{scroll-behavior:smooth}
 .navgrp{position:relative}
 .sitenav .links .navtop{background:none;border:0;cursor:pointer;font:inherit;color:inherit;
   padding:.3rem 0 .25rem;text-align:center;line-height:1.3;position:relative}
-.sitenav .links .navtop small{display:block;font-size:.75rem;letter-spacing:.14em;
+.sitenav .links .navtop small{display:block;font-size:var(--s-micro);letter-spacing:.14em;
   color:var(--muted);font-weight:400;margin-top:.1rem}
 .sitenav .links .navtop::after{content:"";position:absolute;left:0;right:100%;bottom:.1rem;
   height:2px;background:var(--yu);transition:right var(--t)}

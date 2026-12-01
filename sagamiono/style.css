@@ -208,7 +208,10 @@ main > section{padding-block:var(--gap)}
 .evf dd{margin:0;font-weight:700;font-size:var(--s-small)}
 /* イベントの写真と、くわしく見る先 */
 .ev-img{margin:.35rem 0 .9rem}
-.ev-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+/* 横長の写真も縦長のチラシも、切らずにそのままの形で収める。
+   高さだけ頭打ちにして、縦長が画面を占領しないようにする。 */
+.ev-img img{display:block;inline-size:auto;max-inline-size:100%;
+  max-block-size:min(72svh,34rem);margin-inline:auto}
 .ev-cta{margin-top:.9rem}
 .ev-cta .lk{font-size:var(--s-small);font-weight:700;color:var(--navy);
   text-decoration:underline;text-underline-offset:.25em}

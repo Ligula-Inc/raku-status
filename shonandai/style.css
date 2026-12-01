@@ -419,6 +419,10 @@ main > section{padding-block:var(--gap)}
 .fl-fig img{width:100%;height:auto}
 .fl-fig .pict{width:min(100%,9rem);mix-blend-mode:multiply}
 .fl-fig figcaption{margin-top:.6rem;font-size:var(--s-small);color:var(--muted)}
+/* 間取りの図。線画なので、白っぽい地に置いて輪郭を見やすくする */
+.flmap{margin-top:1.6rem !important;background:var(--white);
+  border:1px solid var(--line);padding:.9rem}
+.flmap img{display:block;inline-size:auto;max-inline-size:100%;margin-inline:auto}
 .fl-fig figcaption b{font-weight:700;background:var(--navy);color:var(--white);padding:.1rem .5rem;margin-inline-end:.5rem}
 
 @media (max-width:1000px){

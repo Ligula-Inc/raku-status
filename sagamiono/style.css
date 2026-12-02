@@ -1078,6 +1078,19 @@ html{scroll-behavior:smooth}
 
 .nr-svg{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:0;overflow:visible}
 
+/* 布の色。**SVG にじか書きせず、ここで決める。**
+   湘南台は差し色が藍(`--bengara`)なので、じか書きすると弁柄のまま出る。
+   たわみの濃淡は、弁柄を少しだけ黒／白に寄せて作る(強くすると布が汚れて見える)。
+   裏地は染めていない生成り。2店とも同じ。 */
+.nrg-0{stop-color:var(--bengara)}
+.nrg-d1{stop-color:color-mix(in srgb,var(--bengara) 95%,#000)}
+.nrg-d2{stop-color:color-mix(in srgb,var(--bengara) 97%,#000)}
+.nrg-d3{stop-color:color-mix(in srgb,var(--bengara) 90%,#000)}
+.nrg-l1{stop-color:color-mix(in srgb,var(--bengara) 96%,#fff)}
+.nrb-0{stop-color:var(--bengara-deep)}
+.nrb-1{stop-color:var(--paper-2)}
+.nrb-2{stop-color:var(--paper)}
+
 /* 布の形。裾は波打つ。上端(棹)はまっすぐ */
 .nr-body{
   d:path("M0 0 L200 0 L200 104 C168 112 140 100 110 108 C80 116 48 101 0 107 Z");
@@ -1282,30 +1295,14 @@ p,dd,li{overflow-wrap:anywhere}
 @media (max-width:1000px){ .yu3i{border-inline-end:0;margin:0;border-block-end:1px solid rgb(228 222 208 / .18);padding-block-end:1.5rem} }
 
 /* ── のれん(トップ画像の下) ──
-   弁柄一色。項目のあいだに細いすき間(布の割れ)。下端に細い白線で布の縁。
-   触れると少しだけ揺れる。英語は入れない。 */
-.noren-qb{background:var(--white);padding:0}
-.nq-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:3px;
-  background:var(--white)}
-.nq{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;
-  min-block-size:7.25rem;padding:1.1rem .5rem 1.4rem;background:var(--bengara);color:var(--white);
-  text-decoration:none;font-family:var(--disp);font-weight:700;letter-spacing:.2em;
-  font-size:var(--s-body);transform-origin:50% 0;transition:transform 240ms cubic-bezier(.2,.6,.2,1),background 240ms}
-/* 縫い目の白線 */
-.nq::after{content:"";position:absolute;inset-inline:0;inset-block-end:.45rem;block-size:1px;
-  background:rgb(251 248 241 / .55)}
-.nq:hover,.nq:focus-visible{transform:skewX(-2deg);background:var(--bengara-deep)}
-.nq[aria-current]{background:var(--bengara-deep)}
-.nq-mon{inline-size:1.9rem;block-size:1.9rem;fill:none;stroke:currentColor;stroke-width:1.5;
-  stroke-linecap:round;stroke-linejoin:round}
-.nq-l{line-height:1.2;padding-inline-start:.2em}
-.nq .nr-s{display:none}
-@media (max-width:767px){
-  .nq-row{grid-template-columns:repeat(3,1fr);grid-auto-flow:row}
-  .nq{min-block-size:5.6rem;gap:.4rem;padding:.8rem .3rem 1.1rem;font-size:var(--s-small);letter-spacing:.14em}
-  .nq-mon{inline-size:1.6rem;block-size:1.6rem}
-}
-@media (prefers-reduced-motion:reduce){ .nq{transition:background 240ms} .nq:hover,.nq:focus-visible{transform:none} }
+   **館内の「階を選ぶ暖簾」と同じ布・同じ動き**(`.noren` 一式をそのまま使う)。
+   2026-12-02 に今井の指定で、平らな布(`.nq`)から戻した。触れたときに
+   「少し傾く」だけでは館内の暖簾と動きが食い違って見えるため。
+   違うのは、幅いっぱいに下げることと、字を小さくして紋を染めることだけ。 */
+.noren-qb{background:var(--white);padding-block:0}
+/* 紋は 24 の枠で描いてあるので、線の太さは館内の布(48 の枠)の半分 */
+.noren-qb .nr-mon{inline-size:clamp(1.6rem,3vw,2.1rem);stroke-width:1.6}
+.noren-qb .nr[aria-current] .nr-body{filter:brightness(.88)}
 /* スマホではらくすけの足もとが、のれんに少しかかる。上だけ余白 */
 @media (max-width:860px){ .noren-qb{padding-block-start:.9rem} }
 

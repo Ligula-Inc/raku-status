@@ -195,6 +195,9 @@ main > section{padding-block:var(--gap)}
 /* == お知らせ / Instagram == */
 .news{background:var(--paper)}
 .news .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,5vw,4.5rem)}
+/* お知らせと「これからの催し」は別の枠。見出しごと縦に積む */
+.news-col{display:grid;gap:clamp(2.2rem,4vw,3.4rem);align-content:start}
+.news-box .newslist{margin-top:1.4rem}
 .newslist{margin-top:2rem;display:grid;gap:.5rem}
 .newslist li{background:var(--white);padding:1.4rem 1.5rem 1.5rem}
 .newslist .meta{display:flex;align-items:center;gap:.9rem;margin-bottom:.6rem}

@@ -1363,6 +1363,17 @@ p,dd,li{overflow-wrap:anywhere}
   .fuda dd{font-size:var(--s-body)}
 }
 .lead2 .fudas{margin-top:0}
+/* 英語の木札は横書き。縦書きにすると "Weekdays" が1文字ずつ縦に倒れて読めない
+   (2026-12-03)。札の作り(生成りの地・弁柄の枠・吊り穴)はそのまま。 */
+.fudas-h .fuda{writing-mode:horizontal-tb;min-height:0;min-inline-size:8.5rem;
+  padding:1.9rem .9rem 1rem;text-align:center}
+.fudas-h .fuda dt{margin:0 0 .35rem}
+.fudas-h .fuda dd{text-orientation:mixed;white-space:normal}
+@media (max-width:640px){
+  .fudas-h .fuda{min-inline-size:6.5rem;padding:1.7rem .7rem .85rem}
+}
+
+
 
 /* ── トップの3つの使い方。交互の繰り返しをやめ、組み方を変える ──
    1枚目: 写真7・文5の非対称(写真は 4:5 に切る)

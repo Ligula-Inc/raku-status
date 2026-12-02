@@ -266,13 +266,14 @@ const SIGNUP_TO = "";
   show(0); hold();
 })();
 
-/* ── スマホのメニュー。開いて、押したら閉じる ───────────────── */
+/* ── メニュー(ハンバーガー)。開いて、押したら閉じる ─────────────
+   2026-12-02 デザイン改修: パソコンでも出す。開くのは全ページの一覧(.drawer)。 */
 (function () {
   var nav = document.querySelector('.sitenav');
   if (!nav) return;
   var btn = nav.querySelector('.burger');
-  var links = nav.querySelector('.links');
-  if (!btn || !links) return;
+  var list = nav.querySelector('.drawer') || nav.querySelector('.links');
+  if (!btn || !list) return;
 
   function set(open) {
     nav.classList.toggle('open', open);
@@ -282,7 +283,7 @@ const SIGNUP_TO = "";
     e.stopPropagation();
     set(!nav.classList.contains('open'));
   });
-  links.addEventListener('click', function (e) {
+  list.addEventListener('click', function (e) {
     if (e.target.closest('a')) set(false);
   });
   document.addEventListener('click', function (e) {
@@ -290,11 +291,6 @@ const SIGNUP_TO = "";
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') set(false);
-  });
-  // 幅が広がったら、開いたままにしない
-  var mq = window.matchMedia('(min-width:861px)');
-  (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () {
-    if (mq.matches) set(false);
   });
 })();
 

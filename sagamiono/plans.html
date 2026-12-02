@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-store="sagamiono">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
@@ -11,12 +11,12 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=45faabdf">
+<link rel="stylesheet" href="style.css?v=8370583d">
 <style>
 .draft-band{background:#8E3B26;color:#fff;margin:0;
   font:500 .82rem/1.55 "Noto Sans JP",system-ui,-apple-system,sans-serif;
@@ -39,13 +39,14 @@
 </div>
 <nav class="sitenav" aria-label="サイト">
   <a class="word word-logo" href="index.html"><img src="assets/logo-yoko.png" alt="らく 相模大野店" width="1400" height="442"></a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="sitelinks">
+  <div class="links" id="sitelinks"><a href="onsen.html">日帰り</a><a href="capsule.html">宿泊</a><a href="sauna.html">サウナ</a><a href="plans.html" aria-current="page">料金</a><a href="p/point.html">ポイント</a><a href="michi.html">湯の道</a><div class="navgrp"><button class="navtop" type="button" aria-expanded="false" aria-controls="navsub6">サービス</button><div class="navsub" id="navsub6" hidden><a href="p/dining.html">お食事処</a><a href="p/akasuri.html">あかすり</a></div></div><a href="floors.html">館内</a><a href="access.html">行き方</a><a href="events.html">イベント</a><a href="en/index.html" class="en" lang="en">English</a></div>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="drawer">
     <span class="bl" aria-hidden="true"></span><span class="btx">メニュー</span>
   </button>
-  <div class="links" id="sitelinks"><a href="onsen.html">日帰り<small>day bath</small></a><a href="capsule.html">宿泊<small>stay</small></a><a href="sauna.html">サウナ<small>sauna</small></a><a href="plans.html" aria-current="page">料金<small>price</small></a><a href="p/point.html">ポイント<small>point</small></a><a href="michi.html">湯の道<small>water</small></a><div class="navgrp"><button class="navtop" type="button" aria-expanded="false" aria-controls="navsub6">サービス<small>service</small></button><div class="navsub" id="navsub6" hidden><a href="p/dining.html">お食事処<small>dining</small></a><a href="p/akasuri.html">あかすり<small>scrub</small></a></div></div><a href="floors.html">館内<small>floors</small></a><a href="access.html">行き方<small>access</small></a><a href="events.html">イベント<small>events</small></a><a href="en/index.html" class="en">English<small>for visitors</small></a></div>
+  <div class="drawer" id="drawer"><ul><li><a href="onsen.html">日帰り</a></li><li><a href="capsule.html">宿泊</a></li><li><a href="sauna.html">サウナ</a></li><li><a href="plans.html" aria-current="page">料金</a></li><li><a href="p/point.html">ポイント</a></li><li><a href="michi.html">湯の道</a></li><li><span class="dr-grp">サービス</span><ul><li><a href="p/dining.html">お食事処</a></li><li><a href="p/akasuri.html">あかすり</a></li></ul></li><li><a href="floors.html">館内</a></li><li><a href="access.html">行き方</a></li><li><a href="events.html">イベント</a></li><li><a href="index.html#news">お知らせ</a></li><li><a href="en/index.html" lang="en">English</a></li></ul></div>
 </nav>
 <nav class="quickbar" aria-label="よく見られるページ">
-  <div class="wrap qb-row"><a href="michi.html">お湯について</a><a href="capsule.html">宿泊</a><a href="sauna.html">サウナ</a><a href="plans.html" aria-current="page">料金</a><a href="access.html">行き方</a></div>
+  <div class="wrap qb-row"><a href="michi.html">お湯</a><a href="onsen.html">日帰り</a><a href="capsule.html">泊まる</a><a href="sauna.html">サウナ</a><a href="plans.html" aria-current="page">料金</a><a href="access.html">行き方</a></div>
 </nav>
 <header class="hero ">
   <div class="hero-bg" aria-hidden="true"><img src="assets/cg-front.webp" alt="" width="1600" height="900"></div>
@@ -53,7 +54,7 @@
   <div class="wrap hero-in">
     <h1>料金</h1>
     <p class="lede">いつ来て、いつ帰るかで変わります。条件もいっしょに書いています。表示は消費税込みです。</p>
-    <p class="hero-cap"><b>イメージ写真</b>実際のものとは異なります</p>
+    <p class="img-note" aria-hidden="true">イメージ</p><p class="sr">イメージ写真。実際のものとは異なります</p>
   </div>
 </header>
 
@@ -68,31 +69,31 @@
   <input class="bandradio" type="radio" name="band" id="b-yoru">
   <div class="folders">
     <section class="folder">
-      <label class="tab" for="b-asa"><span class="when">朝だけ</span><span class="hours">5:00 – 8:30</span><span class="from"><small>から</small>¥550</span></label>
+      <label class="tab" for="b-asa"><span class="when">朝だけ</span><span class="hours">5:00 – 8:30</span><span class="from"><small>から</small><span class="yen-s">¥</span>550</span></label>
       <div class="panel"><h2 class="sr">朝だけ</h2>
-        <div class="rows"><div class="row"><span class="n">早朝入浴</span><span class="v">¥550</span></div><div class="row"><span class="n">早朝入浴＋朝食</span><span class="v">¥990</span></div></div>
+        <div class="rows"><div class="row"><span class="n">早朝入浴</span><span class="v"><span class="yen-s">¥</span>550</span></div><div class="row"><span class="n">早朝入浴＋朝食</span><span class="v"><span class="yen-s">¥</span>990</span></div></div>
         <p class="note">浴室のみのご利用です。</p>
         <p class="cta"><a class="btn btn-ghost" href="plans.html">料金をぜんぶ見る</a></p></div>
     </section>
     <section class="folder">
-      <label class="tab" for="b-hiru"><span class="when">昼に入る</span><span class="hours">10:00 – 23:00</span><span class="from"><small>から</small>¥880</span></label>
+      <label class="tab" for="b-hiru"><span class="when">昼に入る</span><span class="hours">10:00 – 23:00</span><span class="from"><small>から</small><span class="yen-s">¥</span>880</span></label>
       <div class="panel"><h2 class="sr">昼に入る</h2>
-        <div class="rows"><div class="row"><span class="n">中学生以上 平日</span><span class="v">¥880</span></div><div class="row"><span class="n">中学生以上 土日</span><span class="v">¥990</span></div><div class="row"><span class="n">プレミアムラウンジ 全日</span><span class="v">¥1,100</span></div></div>
+        <div class="rows"><div class="row"><span class="n">中学生以上 平日</span><span class="v"><span class="yen-s">¥</span>880</span></div><div class="row"><span class="n">中学生以上 土日</span><span class="v"><span class="yen-s">¥</span>990</span></div><div class="row"><span class="n">プレミアムラウンジ 全日</span><span class="v"><span class="yen-s">¥</span>1,100</span></div></div>
         <p class="note">お風呂、サウナ、水風呂、外気浴。サウナハットとポンチョは無料です。</p>
         <p class="cta"><a class="btn btn-ghost" href="floors.html">館内を見る</a></p></div>
     </section>
     <section class="folder">
-      <label class="tab" for="b-tomaru"><span class="when">泊まる</span><span class="hours">15:00 – 翌 10:00</span><span class="from"><small>から</small>¥4,400</span></label>
+      <label class="tab" for="b-tomaru"><span class="when">泊まる</span><span class="hours">15:00 – 翌 10:00</span><span class="from"><small>から</small><span class="yen-s">¥</span>4,400</span></label>
       <div class="panel"><h2 class="sr">泊まる</h2>
-        <div class="rows"><div class="row"><span class="n">カプセルベッド 日〜木</span><span class="v">¥4,400</span></div><div class="row"><span class="n">カプセルベッド 金・土・祝前日</span><span class="v">¥4,950</span></div></div>
+        <div class="rows"><div class="row"><span class="n">カプセルベッド 日〜木</span><span class="v"><span class="yen-s">¥</span>4,400</span></div><div class="row"><span class="n">カプセルベッド 金・土・祝前日</span><span class="v"><span class="yen-s">¥</span>4,950</span></div></div>
         <p class="note">エアウィーヴ・枕・シーツ付き。15:00 チェックイン、10:00 チェックアウト。<b>朝風呂に入ってから出られます。</b></p>
         <p class="cta"><a class="btn btn-accent" href="capsule.html">泊まるについて</a></p></div>
     </section>
     <section class="folder">
-      <label class="tab" for="b-yoru"><span class="when">夜だけ 70分</span><span class="hours">21:00 – 翌 5:00</span><span class="from"><small>から</small>¥770</span></label>
+      <label class="tab" for="b-yoru"><span class="when">夜だけ 70分</span><span class="hours">21:00 – 翌 5:00</span><span class="from"><small>から</small><span class="yen-s">¥</span>770</span></label>
       <div class="panel"><h2 class="sr">夜だけ 70分</h2>
-        <div class="rows"><div class="row"><span class="n">夜間ひとっ風呂 平日(70分)</span><span class="v">¥770</span></div><div class="row"><span class="n">夜間ひとっ風呂 土日</span><span class="v">準備中</span></div></div>
-        <p class="note">21:00 から翌 5:00 のあいだの70分。<b>日曜の男性と月曜の女性は翌 2:00 まで。</b>4階はご利用いただけません。10分以上の超過は +¥500、以降1時間ごとに +¥500。</p>
+        <div class="rows"><div class="row"><span class="n">夜間ひとっ風呂 平日(70分)</span><span class="v"><span class="yen-s">¥</span>770</span></div><div class="row"><span class="n">夜間ひとっ風呂 土日</span><span class="v">準備中</span></div></div>
+        <p class="note">21:00 から翌 5:00 のあいだの70分。<b>日曜の男性と月曜の女性は翌 2:00 まで。</b>4階はご利用いただけません。10分以上の超過は +<span class="yen-s">¥</span>500、以降1時間ごとに +<span class="yen-s">¥</span>500。</p>
         <p class="cta"><a class="btn btn-ghost" href="plans.html">料金をぜんぶ見る</a></p></div>
     </section>
   </div>
@@ -100,7 +101,8 @@
 </div>
 </section>
 
-<section class="ryokin">
+<section class="ryokin has-wm">
+  <img class="wm" src="assets/mascot-rakusuke.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <div class="wrap">
     <h2 class="sec-head" data-f="table_h">ぜんぶの料金</h2>
     <p class="sec-note" data-f="table_note">横に読むと、そのコースで何時から何時まで、いくらで、何が付くかが分かります。表示は消費税込みです。</p>
@@ -112,7 +114,7 @@
           <tr><th scope="col">コース</th><th scope="col">対象</th>
               <th scope="col">時間</th><th scope="col">平日</th><th scope="col">土日</th><th scope="col">付くもの</th></tr>
         </thead>
-        <tbody><tr class="grp"><th colspan="6" scope="colgroup">昼に入る</th></tr><tr><th scope="row">一般入浴</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">10:00 – 23:00</td><td data-l="平日" class="num yen">¥880</td><td data-l="土日" class="num yen">¥990</td><td data-l="付くもの">館内着とタオルは無料でお貸しします</td></tr><tr><th scope="row">プレミアムラウンジ</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">10:00 – 23:00</td><td data-l="平日" class="num yen">¥1,100</td><td data-l="土日" class="num yen">¥1,100</td><td data-l="付くもの">入浴に加えて、ラウンジでお過ごしいただけます。館内着とタオルは無料</td></tr><tr><th scope="row">こども入浴</th><td data-l="対象">お子さま</td><td data-l="時間" class="num">10:00 – 23:00</td><td data-l="平日" class="num yen">準備中</td><td data-l="土日" class="num yen">準備中</td><td data-l="付くもの">対象の年齢と料金は、決まり次第お知らせします</td></tr><tr class="grp"><th colspan="6" scope="colgroup">泊まる</th></tr><tr><th scope="row">カプセルベッド</th><td data-l="対象">1人1台・ご予約制</td><td data-l="時間" class="num">15:00 – 翌10:00</td><td data-l="平日" class="num yen">¥4,400</td><td data-l="土日" class="num yen">¥4,950</td><td data-l="付くもの">寝具・館内着・タオル</td></tr><tr class="grp"><th colspan="6" scope="colgroup">夜だけ</th></tr><tr><th scope="row">夜間ひとっ風呂</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">21:00 – 翌5:00 の70分</td><td data-l="平日" class="num yen">¥770</td><td data-l="土日" class="num yen">準備中</td><td data-l="付くもの">70分を超えると、1時間ごとに ¥500</td></tr><tr class="grp"><th colspan="6" scope="colgroup">朝だけ</th></tr><tr><th scope="row">早朝入浴</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">5:00 – 8:30</td><td data-l="平日" class="num yen">¥550</td><td data-l="土日" class="num yen">¥550</td><td data-l="付くもの">浴室のみのご利用です</td></tr><tr><th scope="row">早朝入浴（朝食付き）</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">5:00 – 8:30</td><td data-l="平日" class="num yen">¥990</td><td data-l="土日" class="num yen">¥990</td><td data-l="付くもの">早朝入浴に朝食が付きます</td></tr><tr class="grp"><th colspan="6" scope="colgroup">追加</th></tr><tr><th scope="row">館内着・タオル</th><td data-l="対象">どなたでも</td><td data-l="時間" class="num">終日</td><td data-l="平日" class="num yen">無料</td><td data-l="土日" class="num yen">無料</td><td data-l="付くもの">貸し出しは無料です</td></tr></tbody>
+        <tbody><tr class="grp"><th colspan="6" scope="colgroup">昼に入る</th></tr><tr><th scope="row">一般入浴</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">10:00 – 23:00</td><td data-l="平日" class="num yen"><span class="yen-s">¥</span>880</td><td data-l="土日" class="num yen"><span class="yen-s">¥</span>990</td><td data-l="付くもの">館内着とタオルは無料でお貸しします</td></tr><tr><th scope="row">プレミアムラウンジ</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">10:00 – 23:00</td><td data-l="平日" class="num yen"><span class="yen-s">¥</span>1,100</td><td data-l="土日" class="num yen"><span class="yen-s">¥</span>1,100</td><td data-l="付くもの">入浴に加えて、ラウンジでお過ごしいただけます。館内着とタオルは無料</td></tr><tr><th scope="row">こども入浴</th><td data-l="対象">お子さま</td><td data-l="時間" class="num">10:00 – 23:00</td><td data-l="平日" class="num yen">準備中</td><td data-l="土日" class="num yen">準備中</td><td data-l="付くもの">対象の年齢と料金は、決まり次第お知らせします</td></tr><tr class="grp"><th colspan="6" scope="colgroup">泊まる</th></tr><tr><th scope="row">カプセルベッド</th><td data-l="対象">1人1台・ご予約制</td><td data-l="時間" class="num">15:00 – 翌10:00</td><td data-l="平日" class="num yen"><span class="yen-s">¥</span>4,400</td><td data-l="土日" class="num yen"><span class="yen-s">¥</span>4,950</td><td data-l="付くもの">寝具・館内着・タオル</td></tr><tr class="grp"><th colspan="6" scope="colgroup">夜だけ</th></tr><tr><th scope="row">夜間ひとっ風呂</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">21:00 – 翌5:00 の70分</td><td data-l="平日" class="num yen"><span class="yen-s">¥</span>770</td><td data-l="土日" class="num yen">準備中</td><td data-l="付くもの">70分を超えると、1時間ごとに <span class="yen-s">¥</span>500</td></tr><tr class="grp"><th colspan="6" scope="colgroup">朝だけ</th></tr><tr><th scope="row">早朝入浴</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">5:00 – 8:30</td><td data-l="平日" class="num yen"><span class="yen-s">¥</span>550</td><td data-l="土日" class="num yen"><span class="yen-s">¥</span>550</td><td data-l="付くもの">浴室のみのご利用です</td></tr><tr><th scope="row">早朝入浴（朝食付き）</th><td data-l="対象">中学生以上</td><td data-l="時間" class="num">5:00 – 8:30</td><td data-l="平日" class="num yen"><span class="yen-s">¥</span>990</td><td data-l="土日" class="num yen"><span class="yen-s">¥</span>990</td><td data-l="付くもの">早朝入浴に朝食が付きます</td></tr><tr class="grp"><th colspan="6" scope="colgroup">追加</th></tr><tr><th scope="row">館内着・タオル</th><td data-l="対象">どなたでも</td><td data-l="時間" class="num">終日</td><td data-l="平日" class="num yen">無料</td><td data-l="土日" class="num yen">無料</td><td data-l="付くもの">貸し出しは無料です</td></tr></tbody>
       </table>
     </div>
 
@@ -135,9 +137,9 @@
   <div class="wrap">
     <h2 class="sec-head" data-f="trio_h">この料金で、使えるところ。</h2>
     <div class="trio-grid">
-      <figure><img data-f="trio1_img" src="assets/cg-bath2.webp" alt="大浴場" width="1800" height="1273" loading="lazy"><figcaption><b data-f="trio1_n">大浴場</b><span data-f="trio1_v">昼に入る ¥880〜</span></figcaption></figure>
+      <figure><img data-f="trio1_img" src="assets/cg-bath2.webp" alt="大浴場" width="1800" height="1273" loading="lazy"><figcaption><b data-f="trio1_n">大浴場</b><span data-f="trio1_v">昼に入る <span class="yen-s">¥</span>880〜</span></figcaption></figure>
       <figure><img data-f="trio2_img" src="assets/cg-sauna-hero.webp" alt="ドライサウナ" width="1800" height="1013" loading="lazy"><figcaption><b data-f="trio2_n">サウナ</b><span data-f="trio2_v">入浴料に込み</span></figcaption></figure>
-      <figure><img data-f="trio3_img" src="assets/cg-capsule-hero.webp" alt="カプセルベッド" width="1800" height="900" loading="lazy"><figcaption><b data-f="trio3_n">カプセル</b><span data-f="trio3_v">泊まる ¥4,400〜</span></figcaption></figure>
+      <figure><img data-f="trio3_img" src="assets/cg-capsule-hero.webp" alt="カプセルベッド" width="1800" height="900" loading="lazy"><figcaption><b data-f="trio3_n">カプセル</b><span data-f="trio3_v">泊まる <span class="yen-s">¥</span>4,400〜</span></figcaption></figure>
     </div>
     <p class="sec-note" data-f="trio_note">浴場・サウナ・カプセルの写真はイメージ写真です。実際のものとは異なります。</p>
   </div>
@@ -225,6 +227,6 @@
   <a href="index.html#shirase">開業のお知らせ</a>
 </nav>
 
-<script src="site.js?v=68624e42" defer></script>
+<script src="site.js?v=65b4d004" defer></script>
 </body>
 </html>

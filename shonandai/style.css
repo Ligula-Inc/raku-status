@@ -1,26 +1,33 @@
 /* らく 相模大野店
-   配色は看板とブランドの三色。クリーム #F9FADF / 墨 #322b29 / 橙 #F07C56
-   書体 Shippori Mincho(見出し・数字) + Noto Sans JP(本文) */
+   2026-12-02 デザイン改修(raku-sagamiono-design-refresh.md)
+   色は三系統だけ。墨・焦げ茶 / 生成り / 弁柄。これ以外の色を足さない。
+   書体 Zen Old Mincho(見出し・数字) + Zen Kaku Gothic New(本文)。太さは 400 / 700、ヒーローだけ 900 */
 
 :root{
-  /* 看板の筆文字から取った三色。生成りの地 / 墨 / 印の朱 */
-  --ink:#322b29;         /* 墨。やや赤みのある温かい黒 ← ここを差し替えて試せる */
-  --paper:#F9FADF;       /* 地（クリーム） */
-  --paper-2:#EEEFCB;     /* 地の一段下 */
-  --white:#FDFEEE;       /* 紙 */
+  /* 墨・焦げ茶（現行維持） */
+  --ink:#322b29;
   --navy:#2A2522;        /* 暗い面（墨の地） */
   --navy-2:#1E1A18;
   --navy-3:#3D3733;
-  --on-navy:#DCD9C8;     /* 暗い面の上の文字 */
-  --muted:#5A534E;       /* 薄墨 */
-  --yu:#F07C56;          /* 橙。面と印に。文字を載せるときは墨 */
-  --yu-deep:#C0522F;     /* 濃い橙（線や小さな印に） */
-  --mizu:#8A9178;
-  --mizu-pale:#F0F2D6;
-  --line:#DFE0BC;       /* 細い仕切り線 */
+  --on-navy:#E4DED0;     /* 暗い面の上の文字（旧 #DCD9C8 を生成り寄りに） */
+  --muted:#6A615A;       /* 薄墨。本文の補足（旧 #5A534E） */
 
-  --font:"Noto Sans JP",system-ui,sans-serif;
-  --disp:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  /* 紙（黄緑のクリーム → 生成り） */
+  --white:#FBF8F1;       /* 紙（旧 #FDFEEE） */
+  --paper:#F5F0E6;       /* 地（旧 #F9FADF） */
+  --paper-2:#ECE4D3;     /* 地の一段下（旧 #EEEFCB） */
+  --line:#DCD2BF;        /* 細い仕切り線（旧 #DFE0BC） */
+  --mizu:#8C8A7A;        /* 旧 #8A9178。緑みを抜いた */
+  --mizu-pale:#EFEADF;   /* 旧 #F0F2D6 */
+
+  /* 弁柄（相模大野の色）と CTA */
+  --bengara:#8E3B24;     /* のれん・木札・見出しの差し色 */
+  --bengara-deep:#6E2C1A;
+  --yu:#B4532F;          /* 主ボタン。弁柄寄りの朱（旧 #F07C56）。文字は白 */
+  --yu-deep:#8E3B24;     /* 線や小さな印（旧 #C0522F） */
+
+  --font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --disp:"Zen Old Mincho","Hiragino Mincho ProN",serif;
 
   /* 字の段。隣どうしが見分けられる間隔で、上から下まで6段にしてある。
      ここを変えると全ページに効く。個別のページで大きさを書き足さないこと。 */
@@ -39,10 +46,11 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font);
-  font-size:var(--s-body);line-height:1.75;font-feature-settings:"palt" 1;overflow-x:hidden}
+  font-size:var(--s-body);line-height:1.95;letter-spacing:.04em;font-feature-settings:"palt" 0;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3{margin:0;font-family:var(--disp);font-weight:700;line-height:1.2;letter-spacing:.01em}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:700;line-height:1.45;letter-spacing:.08em}
+.disp{font-family:var(--disp);font-weight:700;letter-spacing:.08em;line-height:1.45}
 p{margin:0} ul,ol,dl{margin:0;padding:0;list-style:none}
 button,input,select{font:inherit;color:inherit}
 .num{font-family:var(--disp);font-variant-numeric:tabular-nums lining-nums;font-weight:700}
@@ -54,7 +62,7 @@ button,input,select{font:inherit;color:inherit}
 main > section{padding-block:var(--gap)}
 
 /* == 上の帯 / ナビ == */
-.topbar{background:var(--navy);color:var(--on-navy);font-size:var(--s-micro)}
+.topbar{background:var(--navy-2);color:var(--on-navy);font-size:var(--s-micro)}
 .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.1rem;min-height:2.7rem;padding-block:.5rem}
 .topbar .sep{opacity:.4}
 /* 上の帯で唯一押せるもの。ここだけは一段上げて、指で押せる大きさにする */
@@ -67,13 +75,12 @@ main > section{padding-block:var(--gap)}
 .sitenav{position:sticky;top:0;z-index:40;background:var(--white);display:flex;align-items:center;
   justify-content:space-between;gap:1rem;padding:.9rem var(--g);flex-wrap:wrap;
   border-block-end:1px solid var(--line)}
-.sitenav .word{font-family:var(--disp);font-weight:800;font-size:var(--s-lead);text-decoration:none;letter-spacing:.04em}
-.sitenav .word span{font-family:var(--disp);font-weight:500;font-size:var(--s-small);margin-inline-start:.5rem;color:var(--muted);letter-spacing:.06em}
-/* 右詰め。2026-12-02 に今井が指定。一度「残り幅いっぱいに均す」にしたが、
-   項目の幅がばらばらなので、均すと間隔が揃って見えず表組みのようになる。
-   間隔は幅に合わせて伸ばし、広い画面でロゴとの間が空きすぎないようにする。 */
-.sitenav .links{display:flex;justify-content:flex-end;flex-wrap:wrap;
-  gap:.25rem clamp(1.1rem,2.2vw,2.4rem);font-size:var(--s-small);font-weight:700}
+.sitenav .word{font-family:var(--disp);font-weight:700;font-size:var(--s-lead);text-decoration:none;letter-spacing:.04em}
+.sitenav .word span{font-family:var(--disp);font-weight:400;font-size:var(--s-small);margin-inline-start:.5rem;color:var(--muted);letter-spacing:.06em}
+/* 残りの幅いっぱいに均して並べる。右に寄せると、項目の少ない湘南台
+   (9つ)でロゴとの間が大きく空いて、帯が間延びして見えるため。 */
+.sitenav .links{display:flex;flex:1;justify-content:space-between;flex-wrap:wrap;
+  gap:.25rem 1.5rem;font-size:var(--s-small);font-weight:700}
 .sitenav .links small{display:block;font-size:var(--s-micro);letter-spacing:.14em;color:var(--muted);font-weight:400;margin-top:.1rem}
 .sitenav .links a{text-decoration:none;padding:.3rem 0 .25rem;position:relative;text-align:center;line-height:1.3}
 .sitenav .links a::after{content:"";position:absolute;left:0;right:100%;bottom:.1rem;height:2px;background:var(--yu);transition:right var(--t)}
@@ -97,7 +104,7 @@ main > section{padding-block:var(--gap)}
 .hero-in{position:relative;z-index:1}
 /* 覆いの代わり。字の輪郭にだけ影を置く。画像の面は暗くならない。 */
 .hero h1,.hero .lede,.hero-cap{text-shadow:0 1px 3px rgba(20,17,14,.55),0 2px 14px rgba(20,17,14,.45)}
-.hero h1{font-family:var(--disp);font-weight:800;font-size:var(--s-mon);line-height:1.04;letter-spacing:.015em}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:var(--s-mon);line-height:1.04;letter-spacing:.015em}
 .hero .lede{margin-top:1.5rem;max-width:36rem;font-size:var(--s-lead);line-height:1.6;color:var(--on-navy)}
 .hero .act{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem}
 .hero-cap{margin-top:1.75rem;font-size:var(--s-small);color:var(--on-navy)}
@@ -108,8 +115,8 @@ main > section{padding-block:var(--gap)}
   font-weight:700;font-size:var(--s-body);text-decoration:none;cursor:pointer;
   background:var(--navy);color:var(--white);transition:transform var(--t),background var(--t)}
 .btn:hover{background:var(--navy-3)} .btn:active{transform:scale(.97)}
-.btn-accent{background:var(--yu);color:var(--ink)}
-.btn-accent:hover{background:#FF9472}
+.btn-accent{background:var(--yu);color:var(--white)}
+.btn-accent:hover{background:var(--yu-deep)}
 .btn-ghost{background:transparent;color:inherit;outline:2px solid currentColor;outline-offset:-2px}
 .btn-ghost:hover{background:rgba(255,255,255,.14)}
 .btn-paper{background:var(--paper);color:var(--navy)} .btn-paper:hover{background:var(--white)}
@@ -290,7 +297,7 @@ main > section{padding-block:var(--gap)}
 .receipt{background:var(--paper);padding:1.75rem 1.5rem 2.5rem}
 .receipt h3{font-size:var(--s-lead);margin-bottom:1.1rem}
 .receipt .leader{margin-bottom:.55rem}
-.receipt .leader .dots{border-bottom-color:#ddd6c4}
+.receipt .leader .dots{border-bottom-color:var(--line)}
 .receipt .total{display:flex;justify-content:space-between;gap:1rem;background:var(--navy);color:var(--white);padding:.9rem 1rem;margin-top:1.25rem;font-weight:700}
 .receipt .total .v{font-family:var(--disp);font-size:var(--s-lead)}
 
@@ -382,15 +389,14 @@ main > section{padding-block:var(--gap)}
 .kounou p{color:var(--muted)}
 
 /* == 湯の道だけ、和のトンマナに == */
-.theme-yu{--paper:#F4F5D6;--paper-2:#E7E9BE;--white:#FBFCE8;
-  --navy:#241F1D;--navy-2:#191514;--navy-3:#39322E;--on-navy:#DCD9C8;
-  --muted:#5A534E;--yu:#F07C56;--yu-deep:#C0522F;--mizu-pale:#F0F2D6}
-.theme-yu body,.theme-yu{background:#fbf8f1}
+.theme-yu{--paper:#F2ECDF;--paper-2:#E6DDCB;--white:#F9F5EC;
+  --navy:#241F1D;--navy-2:#191514;--navy-3:#39322E}
+.theme-yu body,.theme-yu{background:var(--white)}
 .theme-yu h1,.theme-yu h2,.theme-yu h3{letter-spacing:.06em}
-.theme-yu .sitenav{background:#fbf8f1}
+.theme-yu .sitenav{background:var(--white)}
 .theme-yu .waka p{font-size:clamp(1.35rem,2.1vw,1.9rem)}
-.theme-yu .ptable thead th{background:#1c1a17}
-.theme-yu .btn-accent{color:#fbf8f1}
+.theme-yu .ptable thead th{background:var(--navy-2)}
+.theme-yu .btn-accent{color:var(--white)}
 
 @media (max-width:1000px){
   .yu3,.shikumi-grid{grid-template-columns:1fr}
@@ -407,8 +413,8 @@ main > section{padding-block:var(--gap)}
 .xsec-big a:hover rect{fill:var(--yu)}
 .xsec-note{margin-top:1.25rem;font-size:var(--s-small);color:var(--muted)}
 .f-a{fill:var(--navy)} .f-b{fill:var(--navy-3)} .f-roof{stroke:var(--yu)}
-.f-t1{fill:#fff;font-family:"Shippori Mincho",serif;font-size:19px;font-weight:700}
-.f-t2{fill:#d7e2ee;font-family:"Noto Sans JP",sans-serif;font-size:13px}
+.f-t1{fill:var(--white);font-family:var(--disp);font-size:19px;font-weight:700}
+.f-t2{fill:var(--on-navy);font-family:var(--font);font-size:13px}
 
 .fl{padding-block:clamp(3.5rem,7vw,6rem)}
 .fl-alt{background:var(--paper)}
@@ -455,7 +461,7 @@ main > section{padding-block:var(--gap)}
 .bar[open] summary .plus{transform:rotate(45deg)}
 .bar .body{padding:0 1.25rem 1.5rem}
 .bar .body .leader{margin-bottom:.4rem}
-.bar .body .leader .dots{border-bottom-color:#e5decd}
+.bar .body .leader .dots{border-bottom-color:var(--line)}
 .bar .body p{color:var(--muted);margin-top:.9rem;max-width:56ch}
 .bar .shot{margin-top:1.25rem;width:min(100%,24rem)}
 .bar .shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -581,8 +587,8 @@ main > section{padding-block:var(--gap)}
 .coupon form{display:grid;gap:10px;align-content:start}
 .coupon input,.coupon select{width:100%;min-height:3.4rem;border:0;background:var(--navy-2);color:#fff;padding:0 1rem}
 .coupon input::placeholder{color:var(--on-navy);opacity:1}
-.coupon .submit{min-height:3.6rem;background:var(--yu);color:var(--ink);border:0;font-weight:700;cursor:pointer;transition:background var(--t)}
-.coupon .submit:hover{background:#FF9472}
+.coupon .submit{min-height:3.6rem;background:var(--yu);color:var(--white);border:0;font-weight:700;cursor:pointer;transition:background var(--t)}
+.coupon .submit:hover{background:var(--yu-deep)}
 .coupon .wired{font-size:var(--s-small);color:var(--on-navy);margin-top:.3rem}
 
 /* == フッター == */
@@ -674,7 +680,7 @@ body.en .wrap>h2.sec-head+p.sec-note{max-width:68ch}
 .bn-in{display:grid;grid-template-columns:1fr;text-decoration:none;color:inherit;
   border-radius:2px;overflow:hidden;background:var(--navy);min-height:clamp(220px,26vw,320px)}
 a.bn-in{transition:transform .25s ease, box-shadow .25s ease}
-a.bn-in:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(40,34,30,.18)}
+a.bn-in:hover{transform:translateY(-2px)}
 .bn-img{position:relative;margin:0;overflow:hidden}
 .bn-img img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9}
 .bn-note{position:absolute;left:10px;bottom:10px;font-size:var(--s-micro);letter-spacing:.04em;
@@ -683,7 +689,7 @@ a.bn-in:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(40,34,30,.1
   color:var(--on-navy)}
 .bn-foot{margin:6px 0 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .bn-tag{font-size:var(--s-micro);letter-spacing:.14em;color:var(--yu);
-  border:1px solid rgba(240,124,86,.5);padding:3px 10px;border-radius:999px}
+  border:1px solid rgb(180 83 47 / .6);padding:3px 10px;border-radius:999px}
 .bn-tx h3{margin:0;font-family:var(--disp);font-weight:700;line-height:1.3;
   font-size:clamp(1.25rem,2.4vw,1.9rem);color:var(--white)}
 .bn-lead{margin:0;font-size:.95rem;line-height:1.85;color:var(--on-navy);max-width:46em}
@@ -699,7 +705,7 @@ a.bn-in:hover .bn-cta{border-bottom-color:var(--white)}
   .bn-img img{height:100%;aspect-ratio:auto}
 }
 .bn-arw{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
-  border:1px solid rgba(220,217,200,.5);background:rgba(26,22,20,.55);cursor:pointer;z-index:2}
+  border:1px solid rgb(228 222 208 / .5);background:rgba(26,22,20,.55);cursor:pointer;z-index:2}
 .bn-arw::before{content:"";position:absolute;inset:0;margin:auto;width:9px;height:9px;
   border-top:2px solid var(--white);border-right:2px solid var(--white)}
 .bn-prev{left:4px}.bn-prev::before{transform:rotate(-135deg);margin-left:18px}
@@ -976,7 +982,7 @@ html{scroll-behavior:smooth}
 .ptable tbody tr.grp:hover th{background:var(--paper-2)}
 .ptable .yen{font-size:var(--s-lead);line-height:1.2;color:var(--ink)}
 .ptable tbody tr:not(.grp):nth-of-type(even) th,
-.ptable tbody tr:not(.grp):nth-of-type(even) td{background:rgba(249,250,223,.5)}
+.ptable tbody tr:not(.grp):nth-of-type(even) td{background:rgb(245 240 230 / .5)}
 .ptable tbody tr:hover th,.ptable tbody tr:hover td{background:var(--mizu-pale)}
 @media (max-width:860px){
   /* 1行＝1枚の札になる。まとまりの見出しは札の上の小見出しにする */
@@ -1060,10 +1066,10 @@ html{scroll-behavior:smooth}
 /* 木の棹 */
 .noren-row::before{content:"";position:absolute;inset-inline:-12px;inset-block-start:0;
   block-size:13px;border-radius:7px;z-index:3;
-  background:linear-gradient(180deg,#9A7850,#6B4F33 55%,#4A3522)}
+  background:var(--navy-3)}
 /* 棹のすぐ下は縫い付けてあるので切れ目がない */
 .noren-row::after{content:"";position:absolute;inset-inline:0;inset-block-start:11px;
-  block-size:1.5rem;background:#EE7C56;pointer-events:none;z-index:0}
+  block-size:1.5rem;background:var(--bengara);pointer-events:none;z-index:0}
 
 .noren .nr{flex:1;position:relative;z-index:1;display:grid;place-items:center;
   min-block-size:6rem;text-decoration:none;color:var(--white);
@@ -1102,10 +1108,7 @@ html{scroll-behavior:smooth}
    布・棹・めくれは上の「階を選ぶ暖簾」と同じものを使う。違うのは
    字を小さくして、上に紋(アイコン)を染めるところだけ。
    ヘッダーのすぐ下に下がるので、上の余白は付けない。 */
-/* 地はトップ画像と同じ墨。白いままだと、写真と本文のあいだに白い帯が
-   1本だけ挟まって見える(2026-12-02 に今井が指摘)。暗い地にすると、
-   布が入口の暗がりに下がっているように見え、写真から続いた面になる。 */
-.noren-qb{padding-block:0;background:var(--navy)}
+.noren-qb{padding-block:0}
 .noren-qb .nr{min-block-size:7.5rem;letter-spacing:.08em;
   font-size:clamp(.9375rem,1.6vw,1.125rem)}
 .noren-qb .nr-txt{gap:.45rem;padding-block-start:.6rem;text-align:center}
@@ -1139,12 +1142,12 @@ html{scroll-behavior:smooth}
    読めない人が困らないよう、英語だけにはしない。 */
 .soon{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;
   margin-block:1.5rem;padding:1.1rem 1.4rem;border:2px dashed var(--control,#C7C5B0);
-  border-color:var(--yu);background:rgb(240 124 86 / .07)}
-.soon b{font-family:var(--disp);font-weight:800;letter-spacing:.14em;
+  border-color:var(--yu);background:rgb(142 59 36 / .05)}
+.soon b{font-family:var(--disp);font-weight:700;letter-spacing:.14em;
   font-size:clamp(1.1rem,2.6vw,1.6rem);color:var(--yu-deep);text-transform:none}
 .soon span{font-size:var(--s-small);color:var(--muted);line-height:1.7}
-.evreg .soon{border-color:var(--yu);background:rgb(240 124 86 / .14)}
-.evreg .soon b{color:var(--yu)}
+.evreg .soon{border-color:var(--yu);background:rgb(142 59 36 / .18)}
+.evreg .soon b{color:var(--on-navy)}
 .evreg .soon span{color:var(--on-navy)}
 .fl .soon{margin-block:1.25rem 0}
 
@@ -1160,13 +1163,225 @@ html{scroll-behavior:smooth}
 .morephoto{padding-block:clamp(2rem,5vw,3.5rem)}
 .morephoto .sec-note{margin-bottom:1.25rem}
 
-/* ── 帯が詰まる幅では、英語のふりがなを落とす ───────────────
-   項目が11ある相模大野だと、1200px を切ったあたりで日本語と英語の2段が
-   詰まって、帯が壊れて見える。狭いうちは1段にする(2026-12-02 に今井が指摘)。
-   ハンバーガーに変わる 860px 以下では、縦に並ぶので英語を残す。
-   「サービス」だけは button で別の指定を持つので、名前を挙げて落とす。
-   この2つの指定より後に書かないと効かないので、ここに置いてある。 */
-@media (min-width:861px) and (max-width:1180px){
-  .sitenav .links small,
-  .sitenav .links .navtop small{display:none}
+/* ══════════════════════════════════════════════════════════════
+   2026-12-02 デザイン改修(raku-sagamiono-design-refresh.md)
+   方向: 湯景(静けさ・余白・大きな写真)を土台に、銭湯の要素は
+   「のれん」「木札」「らくすけ」の3つだけ足す。
+   使わないもの: 湯気・波紋などの動き / グラデの地 / ぼかし / 影 / 大きな角丸 / 絵文字 / 斜めの帯
+   迷ったら「黄金湯くらい静かか？」で判断する。
+   ══════════════════════════════════════════════════════════════ */
+
+/* 湘南台は藍の暖簾(2026-11-12 決定 湘南台＝藍 / 相模大野＝弁柄)。
+   墨・生成りはそのまま、差し色だけを入れ替える。 */
+html[data-store="shonandai"]{--bengara:#2E4558;--bengara-deep:#22344A}
+
+/* ── 文字の組み ── */
+.hero h1{font-weight:900;letter-spacing:.08em;line-height:1.3}
+.yu-big h2,.sec-head{line-height:1.45}
+.num{font-family:var(--disp)}
+.yen-s{font-size:.7em;margin-inline-end:.08em}
+p,dd,li{overflow-wrap:anywhere}
+.sec-note,.band-txt > p,.fl-lead,.jo-p,.yu-lead{max-width:36em}
+
+/* ── 上の帯とメニュー ── */
+.topbar .tel{color:var(--on-navy)}
+.topbar .tel:hover{color:var(--white)}
+.sitenav{gap:1.5rem;flex-wrap:nowrap}
+.sitenav .links{gap:.25rem 2.25rem;font-size:var(--s-small);font-weight:400;color:var(--ink);
+  justify-content:flex-end}
+.sitenav .links a,.sitenav .links .navtop{padding:.35rem 0;color:var(--ink)}
+.sitenav .links a::after,.sitenav .links .navtop::after{height:1px;background:var(--bengara);bottom:.15rem}
+.sitenav .links small{display:none}
+.sitenav .links .en{font-family:var(--font)}
+.navsub{border-radius:0}
+.sitenav .links .navsub a{border-radius:0}
+
+/* ハンバーガーはパソコンでも出す。開くと全ページの一覧 */
+.burger{display:flex;flex:0 0 auto;padding:.5rem .1rem .5rem .6rem}
+.burger .bl,.burger .bl::before,.burger .bl::after{width:24px;height:1.5px}
+.drawer{display:none;position:absolute;inset-inline-end:0;top:100%;z-index:60;
+  inline-size:min(100%,26rem);max-block-size:calc(100dvh - 7rem);overflow:auto;
+  background:var(--white);border:1px solid var(--line);border-block-start:0;
+  padding:1.25rem 1.75rem 1.75rem}
+.sitenav.open .drawer{display:block}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer > ul > li{border-block-end:1px solid var(--line)}
+.drawer > ul > li:last-child{border-block-end:0}
+.drawer a{display:block;padding:.85rem .1rem;text-decoration:none;font-family:var(--disp);
+  font-weight:700;letter-spacing:.08em;font-size:var(--s-body)}
+.drawer a:hover,.drawer a[aria-current]{color:var(--bengara)}
+.drawer .dr-grp{display:block;padding:.85rem .1rem 0;font-size:var(--s-micro);color:var(--muted);letter-spacing:.12em}
+.drawer li ul a{padding-inline-start:1rem;font-size:var(--s-small)}
+@media (max-width:1180px){ .sitenav .links{gap:.25rem 1.4rem} }
+@media (max-width:1060px){ .sitenav .links{display:none !important} .sitenav{justify-content:space-between} }
+@media (max-width:860px){
+  .drawer{inline-size:100%;border-inline:0}
 }
+/* 英語ページには一覧(.drawer)が無い。スマホだけ、今までどおり横並びを開く */
+.sitenav-en .burger{display:none}
+@media (max-width:860px){ .sitenav-en .burger{display:flex} .sitenav-en.open .links{display:flex !important} }
+@media (max-width:1060px) and (min-width:861px){ .sitenav-en .links{display:flex !important} }
+
+/* ── ボタンは2種類だけ ──
+   主ボタン(各節に1つまで)は朱の塗り・白字・角0。
+   それ以外の「〇〇を見る」は、ボタンにせず下線と矢印の文字リンク。 */
+.btn{border-radius:0;font-weight:700;letter-spacing:.08em}
+.btn-ghost,.btn-paper{background:none !important;outline:0;min-height:0;padding:0 0 .2rem;
+  color:inherit;border-bottom:1px solid currentColor;font-weight:700}
+.btn-ghost::after,.btn-paper::after,.lk::after{content:"→";margin-inline-start:.6em;
+  transition:transform var(--t);display:inline-block}
+.btn-ghost:hover::after,.btn-paper:hover::after,.lk:hover::after{transform:translateX(.25em)}
+.lk{display:inline-block;font-weight:700;letter-spacing:.06em;text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:.2rem;color:inherit}
+.hero .act{align-items:center;gap:1.75rem}
+
+/* ── 写真と完成予想図 ──
+   CG のつるっとした感じを消す。彩度を少し落とし、ごく薄い粒子を重ねる。 */
+.cg,img[src*="cg-"]{filter:saturate(.82) contrast(1.04) brightness(.98)}
+.ph,.band-fig,.photoband figure,.pair figure,.fl-fig figure,.cgfig,.lounge-fig{position:relative}
+.ph::after,.hero-bg::after,.band-fig::after,.photoband figure::after,.pair figure::after,.fl-fig figure:not(.flmap)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.1;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pair figure::after,.fl-fig figure::after{block-size:auto;inset-block-end:auto}
+/* 「イメージ」の但し書き。黒地のラベルはやめ、右下に小さく。下側にだけ薄い暗幕 */
+.img-note{position:absolute;inset-inline-end:.75rem;inset-block-end:.55rem;z-index:2;margin:0;
+  font-size:11px;line-height:1;letter-spacing:.12em;color:var(--white);opacity:.8;
+  font-family:var(--font);font-weight:400;text-shadow:none;pointer-events:none}
+.ph::before{content:"";position:absolute;inset-inline:0;inset-block-end:0;block-size:3.5rem;z-index:1;
+  background:linear-gradient(to top,rgb(20 17 14 / .35),transparent);pointer-events:none}
+.hero .img-note{inset-block-end:calc(-1 * clamp(2.5rem,5vw,4rem) + .7rem);inset-inline-end:0}
+.hero-big .img-note{inset-inline-end:auto;inset-inline-start:0}
+.hero-cap b,figcaption b{background:none !important;color:inherit !important;padding:0 !important;
+  font-weight:400;opacity:.85;margin-inline-end:.6em}
+.ph img{display:block;width:100%}
+
+/* 写真の帯は画面幅いっぱい。説明は写真の上ではなく、下に小さく */
+.photoband img{height:clamp(22rem,62svh,44rem)}
+.photoband figcaption{position:static;background:none;color:var(--muted);padding:.7rem var(--g) 0;
+  font-size:var(--s-micro);letter-spacing:.08em;max-width:none}
+.photoband figure::after{block-size:clamp(22rem,62svh,44rem);inset-block-end:auto}
+
+/* ── 節の間合い。山場(湯)の前後だけ大きく、情報(料金・行き方)は詰める ── */
+.yu-big{padding-block:clamp(7rem,14vw,14rem)}
+.iki,.bands,.ryokin,.news,.faq{padding-block:clamp(3.5rem,6vw,6rem)}
+.three{padding-block-start:clamp(5rem,9vw,9rem)}
+
+/* ── トップの湯の節。見出しだけ縦書き(パソコンのみ・1画面に1か所) ── */
+@media (min-width:768px){
+  .yu-in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(3rem,7vw,7rem);align-items:start}
+  .yu-in > h2{grid-column:2;grid-row:1 / span 5;writing-mode:vertical-rl;text-orientation:upright;
+    font-size:clamp(2.5rem,4.6vw,4.5rem);line-height:1.6;letter-spacing:.16em;
+    block-size:auto;max-block-size:none}
+  .yu-in > :not(h2){grid-column:1}
+  .yu-lead{margin-top:0}
+}
+.yu-bg img,.yu-bg video{opacity:.28}
+.yu3{gap:0;border-block-start:1px solid rgb(228 222 208 / .25)}
+.yu3i{background:none;padding:1.75rem 1.5rem 0 0;border-inline-end:1px solid rgb(228 222 208 / .18);margin-inline-end:1.5rem}
+.yu3i:last-child{border-inline-end:0}
+@media (max-width:1000px){ .yu3i{border-inline-end:0;margin:0;border-block-end:1px solid rgb(228 222 208 / .18);padding-block-end:1.5rem} }
+
+/* ── のれん(トップ画像の下) ──
+   弁柄一色。項目のあいだに細いすき間(布の割れ)。下端に細い白線で布の縁。
+   触れると少しだけ揺れる。英語は入れない。 */
+.noren-qb{background:var(--white);padding:0}
+.nq-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:3px;
+  background:var(--white)}
+.nq{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;
+  min-block-size:7.25rem;padding:1.1rem .5rem 1.4rem;background:var(--bengara);color:var(--white);
+  text-decoration:none;font-family:var(--disp);font-weight:700;letter-spacing:.2em;
+  font-size:var(--s-body);transform-origin:50% 0;transition:transform 240ms cubic-bezier(.2,.6,.2,1),background 240ms}
+/* 縫い目の白線 */
+.nq::after{content:"";position:absolute;inset-inline:0;inset-block-end:.45rem;block-size:1px;
+  background:rgb(251 248 241 / .55)}
+.nq:hover,.nq:focus-visible{transform:skewX(-2deg);background:var(--bengara-deep)}
+.nq[aria-current]{background:var(--bengara-deep)}
+.nq-mon{inline-size:1.9rem;block-size:1.9rem;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
+.nq-l{line-height:1.2;padding-inline-start:.2em}
+.nq .nr-s{display:none}
+@media (max-width:767px){
+  .nq-row{grid-template-columns:repeat(3,1fr);grid-auto-flow:row}
+  .nq{min-block-size:5.6rem;gap:.4rem;padding:.8rem .3rem 1.1rem;font-size:var(--s-small);letter-spacing:.14em}
+  .nq-mon{inline-size:1.6rem;block-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){ .nq{transition:background 240ms} .nq:hover,.nq:focus-visible{transform:none} }
+/* スマホではらくすけの足もとが、のれんに少しかかる。上だけ余白 */
+@media (max-width:860px){ .noren-qb{padding-block-start:.9rem} }
+
+/* 中のページの近道の帯も、弁柄と生成りに */
+.quickbar{background:var(--white);color:var(--ink);border-block-end:1px solid var(--line)}
+.quickbar a{border-inline-start:1px solid var(--line);font-family:var(--disp);letter-spacing:.12em;font-weight:700}
+.quickbar a:hover,.quickbar a[aria-current]{background:var(--bengara);color:var(--white)}
+@supports (container-type:scroll-state){
+  @container scroll-state(scrollable: right){ .quickbar a:last-child{background-image:none} }
+}
+
+/* ── 木札 ──
+   「料金｜¥3,300〜」のような名前と値の表を、縦長の札にする。
+   上に吊り穴、枠は弁柄の細線、字は縦書き。中身の文字は変えない。 */
+.fudas{display:flex;flex-wrap:wrap;gap:.9rem;margin:2rem 0 2.25rem;padding:0}
+.fuda{position:relative;display:block;writing-mode:vertical-rl;margin:0;
+  min-height:12rem;padding:2.1rem .8rem 1.1rem;background:var(--paper-2);border:1px solid var(--bengara);color:var(--ink)}
+.fuda::before{content:"";position:absolute;top:.75rem;left:50%;
+  width:.5rem;height:.5rem;margin-left:-.25rem;border-radius:50%;
+  background:var(--white);border:1px solid var(--bengara)}
+.fuda dt{margin:0 0 0 .35rem;font-size:var(--s-micro);color:var(--muted);letter-spacing:.2em;line-height:1.4}
+.fuda dd{margin:0;font-family:var(--disp);font-weight:700;font-size:var(--s-lead);letter-spacing:.06em;
+  line-height:1.3;color:var(--ink);text-orientation:upright;white-space:nowrap}
+.fuda .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+.fuda .yen-s{font-size:.7em}
+.fd-dash{display:inline-block;width:1px;height:.9em;margin:.25em 0;background:currentColor;vertical-align:middle}
+@media (max-width:640px){
+  .fudas{gap:.55rem}
+  .fuda{min-height:10.5rem;padding:1.9rem .55rem .9rem}
+  .fuda dd{font-size:var(--s-body)}
+}
+.lead2 .fudas{margin-top:0}
+
+/* ── トップの3つの使い方。交互の繰り返しをやめ、組み方を変える ──
+   1枚目: 写真7・文5の非対称(写真は 4:5 に切る)
+   2枚目: 21:9 の横長を画面幅いっぱい、その下に狭い本文カラム
+   3枚目: 文5・写真7、写真は湯面と木の縁だけを大きく切る */
+.three .band{width:min(100% - var(--g)*2,86rem);padding-inline:0;gap:clamp(2rem,5vw,5rem)}
+.three .band:nth-of-type(1){grid-template-columns:7fr 5fr;align-items:end}
+.three .band:nth-of-type(1) .band-fig img{aspect-ratio:4/5;object-position:50% 60%}
+.three .band:nth-of-type(2){display:block;width:100%;direction:ltr;padding-block:clamp(4rem,8vw,7rem)}
+.three .band:nth-of-type(2) .band-fig img{aspect-ratio:21/9;object-position:50% 55%}
+.three .band:nth-of-type(2) .band-txt{width:min(100% - var(--g)*2,640px);margin:clamp(2rem,4vw,3rem) auto 0}
+.three .band:nth-of-type(3){grid-template-columns:7fr 5fr;direction:rtl;align-items:start}
+.three .band:nth-of-type(3) > *{direction:ltr}
+.three .band:nth-of-type(3) .band-fig img{aspect-ratio:3/2;object-position:30% 70%}
+.band-fig img{aspect-ratio:auto}
+.band-txt h3{font-size:var(--s-sub);letter-spacing:.12em;margin-bottom:1.25rem}
+@media (max-width:1000px){
+  .three .band:nth-of-type(n){display:block}
+  .three .band .band-txt{margin-top:1.75rem}
+  .three .band:nth-of-type(1) .band-fig img{aspect-ratio:4/5;max-block-size:70svh;width:100%;object-fit:cover}
+}
+
+/* ── 番頭の吹き出し(らくすけ) ──
+   顔は切り抜かない。吹き出しは角0・弁柄の細線・三角のしっぽ。1ページに3つまで。 */
+.bantous{display:grid;gap:1rem;margin-top:clamp(1.8rem,3.5vw,2.6rem)}
+.bantou{display:flex;align-items:flex-start;gap:1rem;margin-top:1.25rem}
+.bantous .bantou{margin-top:0}
+.bt-face{inline-size:56px;block-size:auto;flex:0 0 56px}
+.bt-say{position:relative;margin:.35rem 0 0;padding:.75rem 1.1rem;background:var(--white);
+  border:1px solid var(--bengara);font-size:var(--s-small);line-height:1.85;max-inline-size:min(100%,40ch)}
+.bt-say::before,.bt-say::after{content:"";position:absolute;inset-block-start:1rem;inline-size:0;block-size:0;
+  border-block:7px solid transparent}
+.bt-say::before{inset-inline-start:-9px;border-inline-end:9px solid var(--bengara)}
+.bt-say::after{inset-inline-start:-7.6px;border-inline-end:9px solid var(--white)}
+
+/* ── らくすけの透かし。白黒・ごく薄く、節の隅に大きく(1ページに1か所) ── */
+.has-wm{position:relative;overflow:hidden}
+.has-wm > .wrap{position:relative;z-index:1}
+.wm{position:absolute;inset-inline-end:-4rem;inset-block-end:-3rem;block-size:clamp(22rem,48vw,40rem);inline-size:auto;
+  filter:grayscale(1);opacity:.08;mix-blend-mode:multiply;pointer-events:none;z-index:0}
+
+/* ── 影・角丸を使わない ── */
+.sitenav .links,.navsub{box-shadow:none}
+.tips-says li{border-radius:0}
+.newslist .tag,.now-flag{font-family:var(--font)}
+.now-flag,.newslist .tag-ev,.lounge-book b,.evreg-when{color:var(--white)}
+.film-sound{border-radius:0}

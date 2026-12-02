@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-store="shonandai">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
@@ -11,12 +11,12 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=45faabdf">
+<link rel="stylesheet" href="style.css?v=8370583d">
 <style>
 .draft-band{background:#8E3B26;color:#fff;margin:0;
   font:500 .82rem/1.55 "Noto Sans JP",system-ui,-apple-system,sans-serif;
@@ -39,10 +39,11 @@
 </div>
 <nav class="sitenav" aria-label="サイト">
   <a class="word word-logo" href="index.html"><img src="assets/logo-yoko.png" alt="湘南台温泉 らく" width="905" height="312"></a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="sitelinks">
+  <div class="links" id="sitelinks"><a href="onsen.html" aria-current="page">日帰り</a><a href="capsule.html">宿泊</a><a href="sauna.html">サウナ</a><a href="plans.html">料金</a><a href="michi.html">湯の道</a><a href="floors.html">館内</a><div class="navgrp"><button class="navtop" type="button" aria-expanded="false" aria-controls="navsub6">サービス</button><div class="navsub" id="navsub6" hidden><a href="p/dining.html">食事</a><a href="p/wamichi.html">ボディ＆フット 和路</a></div></div><a href="access.html">行き方</a><a href="en/index.html" class="en" lang="en">English</a></div>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="drawer">
     <span class="bl" aria-hidden="true"></span><span class="btx">メニュー</span>
   </button>
-  <div class="links" id="sitelinks"><a href="onsen.html" aria-current="page">日帰り<small>day bath</small></a><a href="capsule.html">宿泊<small>stay</small></a><a href="sauna.html">サウナ<small>sauna</small></a><a href="plans.html">料金<small>price</small></a><a href="michi.html">湯の道<small>water</small></a><a href="floors.html">館内<small>floors</small></a><div class="navgrp"><button class="navtop" type="button" aria-expanded="false" aria-controls="navsub6">サービス<small>service</small></button><div class="navsub" id="navsub6" hidden><a href="p/dining.html">食事<small>dining</small></a><a href="p/wamichi.html">ボディ＆フット 和路<small>relax</small></a></div></div><a href="access.html">行き方<small>access</small></a><a href="en/index.html" class="en">English<small>for visitors</small></a></div>
+  <div class="drawer" id="drawer"><ul><li><a href="onsen.html" aria-current="page">日帰り</a></li><li><a href="capsule.html">宿泊</a></li><li><a href="sauna.html">サウナ</a></li><li><a href="plans.html">料金</a></li><li><a href="michi.html">湯の道</a></li><li><a href="floors.html">館内</a></li><li><span class="dr-grp">サービス</span><ul><li><a href="p/dining.html">食事</a></li><li><a href="p/wamichi.html">ボディ＆フット 和路</a></li></ul></li><li><a href="access.html">行き方</a></li><li><a href="index.html#news">お知らせ</a></li><li><a href="en/index.html" lang="en">English</a></li></ul></div>
 </nav>
 <nav class="quickbar" aria-label="よく見られるページ">
   <div class="wrap qb-row"><a href="michi.html">お湯について</a><a href="capsule.html">宿泊</a><a href="sauna.html">サウナ</a><a href="plans.html">料金</a><a href="access.html">行き方</a></div>
@@ -62,8 +63,8 @@
   <div class="wrap grid">
     <div class="c1"><h2 class="sec-head" data-f="lead_h">10時から、<br class='pc'>翌10時まで。</h2></div>
     <div class="c2">
-      <dl class="facts facts-wide" data-f="lead_facts"><div><dt>平日</dt><dd class="num">¥880</dd></div><div><dt>土日祝</dt><dd class="num">¥980</dd></div><div><dt>3〜11歳</dt><dd class="num">¥330</dd></div><div><dt>朝だけ</dt><dd class="num">¥550</dd></div></dl>
-      <p class="sec-note" data-f="lead_note">中学生以上。10:00〜23:00。タオルは貸し出し（¥220）、サウナハットとポンチョは無料です。4階のラウンジを使うときは +¥700。</p>
+      <dl class="fudas" data-f="lead_facts"><div class="fuda"><dt>平日</dt><dd><span class="yen-s">¥</span>880</dd></div><div class="fuda"><dt>土日祝</dt><dd><span class="yen-s">¥</span>980</dd></div><div class="fuda"><dt>3〜11歳</dt><dd><span class="yen-s">¥</span>330</dd></div><div class="fuda"><dt>朝だけ</dt><dd><span class="yen-s">¥</span>550</dd></div></dl>
+      <p class="sec-note" data-f="lead_note">中学生以上。10:00〜23:00。タオルは貸し出し（<span class="yen-s">¥</span>220）、サウナハットとポンチョは無料です。4階のラウンジを使うときは +<span class="yen-s">¥</span>700。</p>
       <a class="btn btn-accent" href="plans.html" data-fh="lead_link" data-f="lead_cta">料金をぜんぶ見る</a>
     </div>
   </div>
@@ -76,10 +77,10 @@
         <div class="leader" data-f="inc"><span class="n">大浴場（3階）</span><span class="dots"></span><span class="v">込み</span></div><p class="d" data-f="inc">奥湯河原から運んだ湯を張ります。男女別です。</p><div class="leader" data-f="inc"><span class="n">露天風呂（屋上）</span><span class="dots"></span><span class="v">込み</span></div><div class="leader" data-f="inc"><span class="n">ドライサウナ</span><span class="dots"></span><span class="v">込み</span></div><div class="leader" data-f="inc"><span class="n">水風呂・外気浴</span><span class="dots"></span><span class="v">込み</span></div><div class="leader" data-f="inc"><span class="n">サウナハット・ポンチョ</span><span class="dots"></span><span class="v">無料</span></div>
       </div>
       <div class="floor"><h3 data-f="extra_h">別にいただくもの</h3>
-        <div class="leader" data-f="extra"><span class="n">タオルセット</span><span class="dots"></span><span class="v num">¥220</span></div><p class="d" data-f="extra">バスタオルとフェイスタオル。お持ちいただいてもかまいません。</p><div class="leader" data-f="extra"><span class="n">4階のラウンジ</span><span class="dots"></span><span class="v num">+¥700</span></div><p class="d" data-f="extra">館内着とタオルが付きます。畳の小上がり、リクライナー、マンガ。</p><div class="leader" data-f="extra"><span class="n">23:00 を過ぎるとき</span><span class="dots"></span><span class="v num">+¥2,000</span></div>
+        <div class="leader" data-f="extra"><span class="n">タオルセット</span><span class="dots"></span><span class="v num"><span class="yen-s">¥</span>220</span></div><p class="d" data-f="extra">バスタオルとフェイスタオル。お持ちいただいてもかまいません。</p><div class="leader" data-f="extra"><span class="n">4階のラウンジ</span><span class="dots"></span><span class="v num">+<span class="yen-s">¥</span>700</span></div><p class="d" data-f="extra">館内着とタオルが付きます。畳の小上がり、リクライナー、マンガ。</p><div class="leader" data-f="extra"><span class="n">23:00 を過ぎるとき</span><span class="dots"></span><span class="v num">+<span class="yen-s">¥</span>2,000</span></div>
       </div>
       <div class="floor"><h3 data-f="short_h">短い時間で入る</h3>
-        <div class="leader" data-f="short"><span class="n">夜だけ 70分</span><span class="dots"></span><span class="v num">¥700</span></div><p class="d" data-f="short">21:00〜翌5:00 のあいだの70分。日曜の男性と月曜の女性は翌2:00まで。4階はご利用いただけません。</p><div class="leader" data-f="short"><span class="n">早朝だけ</span><span class="dots"></span><span class="v num">¥550</span></div><p class="d" data-f="short">5:00〜8:30。月曜の男性と火曜の女性は6:00から。3階の脱衣室と浴室のみ、タオルは付きません。</p>
+        <div class="leader" data-f="short"><span class="n">夜だけ 70分</span><span class="dots"></span><span class="v num"><span class="yen-s">¥</span>700</span></div><p class="d" data-f="short">21:00〜翌5:00 のあいだの70分。日曜の男性と月曜の女性は翌2:00まで。4階はご利用いただけません。</p><div class="leader" data-f="short"><span class="n">早朝だけ</span><span class="dots"></span><span class="v num"><span class="yen-s">¥</span>550</span></div><p class="d" data-f="short">5:00〜8:30。月曜の男性と火曜の女性は6:00から。3階の脱衣室と浴室のみ、タオルは付きません。</p>
       </div>
     </div>
   </div>
@@ -101,9 +102,8 @@
     <div class="hajime-head">
       <div class="hajime-txt">
         <h2 class="sec-head" data-f="flow_h">入り方</h2>
-        <p class="sec-note" data-f="flow_note">はじめての方へ。入口から出口まで、12のことをするだけです。<b>館内のお支払いは、お帰りのときにまとめて精算します。</b></p>
+        <p class="sec-note" data-f="flow_note">はじめての方へ。入口から出口まで、12のことをするだけです。</p><div class="bantou"><img class="bt-face" src="assets/mascot-rakusuke-face.png" alt="らくすけ" loading="lazy" decoding="async"><p class="bt-say">館内のお支払いは、お帰りのときにまとめて精算します。</p></div>
       </div>
-      <figure class="hajime-mascot"><img class="hj-img" src="assets/mascot-rakusuke.png" alt="らくのキャラクター らくすけ" loading="lazy" decoding="async"><figcaption>らくすけがご案内します</figcaption></figure>
     </div>
     <ol class="flow"><li><span class="fno num">1</span><span class="fmark"><img src="assets/fig-bath-1.webp" alt="" width="520" height="347" loading="lazy"></span><div class="ftx"><b>靴を下足箱に入れる</b><span>鍵を抜くと、それがリストバンドになっています。館内のお支払いは、この鍵で記録されます。</span></div></li><li><span class="fno num">2</span><div class="ftx"><b>受付にバンドを見せる</b><span>使うコースを登録します。ここではまだお支払いはありません。</span></div></li><li><span class="fno num">3</span><span class="fmark"><img src="assets/fig-bath-2.webp" alt="" width="520" height="347" loading="lazy"></span><div class="ftx"><b>3階でロッカーを選ぶ</b><span>空いているところへ。<b>こちらは下足箱とは別の鍵です。</b>お風呂にはこの鍵だけ持って入ります。</span></div></li><li><span class="fno num">4</span><div class="ftx"><b>服を脱ぐ</b><span>タオルは持って入れます。</span></div></li><li><span class="fno num">5</span><span class="fmark"><img src="assets/fig-bath-3.webp" alt="" width="520" height="347" loading="lazy"></span><div class="ftx"><b>体を洗う</b><span>湯船に入る前に、腰掛けに座って洗います。</span></div></li><li><span class="fno num">6</span><span class="fmark"><img src="assets/fig-bath-4.webp" alt="" width="520" height="347" loading="lazy"></span><div class="ftx"><b>湯に浸かる</b><span>3階の大浴場。奥湯河原から運んだ湯です。</span></div></li><li><span class="fno num">7</span><div class="ftx"><b>サウナ・水風呂・外気浴</b><span>屋上へ。入り方はサウナのページに書いています。</span></div></li><li><span class="fno num">8</span><span class="fmark"><img src="assets/fig-bath-6.webp" alt="" width="520" height="347" loading="lazy"></span><div class="ftx"><b>体を拭く</b><span>脱衣所に戻る前に、しっかり拭き取ります。</span></div></li><li><span class="fno num">9</span><div class="ftx"><b>髪を乾かす</b><span>脱衣所にドライヤーがあります。</span></div></li><li><span class="fno num">10</span><div class="ftx"><b>1階へ戻る</b><span>食事処、リラクゼーション、4階のラウンジへ。そのままお帰りでも。</span></div></li><li><span class="fno num">11</span><div class="ftx"><b>精算機で精算する</b><span>下足箱の鍵（バンド）をかざすと、館内で使った分がまとめて出ます。</span></div></li><li><span class="fno num">12</span><div class="ftx"><b>靴を取って出る</b><span>精算のときに出たQRを、出口でかざします。</span></div></li></ol>
     <p class="sec-note" data-f="flow_foot">分からないときは、受付でお声がけください。</p>
@@ -114,7 +114,7 @@
   <div class="wrap grid">
     <div class="h"><h2 class="sec-head" data-f="faq_h">日帰りの<br class='pc'>よくある質問</h2></div>
     <dl class="body">
-      <div class="qa" data-f="faq"><dt>タオルは持っていくものですか？</dt><dd>お持ちいただいてもかまいません。貸し出しは ¥220 です。</dd></div><div class="qa" data-f="faq"><dt>シャンプーやボディソープはありますか？</dt><dd>洗い場に備え付けています。</dd></div><div class="qa" data-f="faq"><dt>サウナは別料金ですか？</dt><dd>入浴料に含まれています。サウナハットとポンチョも無料でお貸しします。</dd></div><div class="qa" data-f="faq"><dt>タトゥーがあっても入れますか？</dt><dd>入れます。隠していただく必要はありません。そのままご入浴ください。</dd></div><div class="qa" data-f="faq"><dt>子どもと一緒に入れますか？</dt><dd>3〜11歳のお子さまは ¥330。18歳以上の同性の保護者がご一緒ください。小学生以上の混浴はできません。</dd></div><div class="qa" data-f="faq"><dt>予約は要りますか？</dt><dd>日帰りのご入浴はご予約なしでお越しいただけます。</dd></div><div class="qa" data-f="faq"><dt>どのくらい混みますか？</dt><dd>夕方から夜にかけてが混みやすい時間帯です。深夜から朝はゆったりお過ごしいただけます。</dd></div><div class="qa" data-f="faq"><dt>車で行けますか？</dt><dd>湘南台ウエストプラザの駐車場を250台ご用意しています。館内のご利用に応じて最大8時間まで無料です。</dd></div>
+      <div class="qa" data-f="faq"><dt>タオルは持っていくものですか？</dt><dd>お持ちいただいてもかまいません。貸し出しは <span class="yen-s">¥</span>220 です。</dd></div><div class="qa" data-f="faq"><dt>シャンプーやボディソープはありますか？</dt><dd>洗い場に備え付けています。</dd></div><div class="qa" data-f="faq"><dt>サウナは別料金ですか？</dt><dd>入浴料に含まれています。サウナハットとポンチョも無料でお貸しします。</dd></div><div class="qa" data-f="faq"><dt>タトゥーがあっても入れますか？</dt><dd>入れます。隠していただく必要はありません。そのままご入浴ください。</dd></div><div class="qa" data-f="faq"><dt>子どもと一緒に入れますか？</dt><dd>3〜11歳のお子さまは <span class="yen-s">¥</span>330。18歳以上の同性の保護者がご一緒ください。小学生以上の混浴はできません。</dd></div><div class="qa" data-f="faq"><dt>予約は要りますか？</dt><dd>日帰りのご入浴はご予約なしでお越しいただけます。</dd></div><div class="qa" data-f="faq"><dt>どのくらい混みますか？</dt><dd>夕方から夜にかけてが混みやすい時間帯です。深夜から朝はゆったりお過ごしいただけます。</dd></div><div class="qa" data-f="faq"><dt>車で行けますか？</dt><dd>湘南台ウエストプラザの駐車場を250台ご用意しています。館内のご利用に応じて最大8時間まで無料です。</dd></div>
     </dl>
   </div>
 </section>
@@ -170,6 +170,6 @@
   <a href="https://rsv.temanasi.jp/382/room/search">泊まる予約</a>
 </nav>
 
-<script src="site.js?v=68624e42" defer></script>
+<script src="site.js?v=65b4d004" defer></script>
 </body>
 </html>

@@ -1257,9 +1257,8 @@ p,dd,li{overflow-wrap:anywhere}
   .drawer{inline-size:100%;border-inline:0}
 }
 /* 英語ページには一覧(.drawer)が無い。スマホだけ、今までどおり横並びを開く */
-.sitenav-en .burger{display:none}
-@media (max-width:860px){ .sitenav-en .burger{display:flex} .sitenav-en.open .links{display:flex !important} }
-@media (max-width:1060px) and (min-width:861px){ .sitenav-en .links{display:flex !important} }
+/* 2026-12-03: 英語にも一覧(.drawer)を付けたので、日本語と同じ振る舞いにした。
+   ここで `.sitenav-en` を別扱いしない(ハンバーガーは常に出て、開くと一覧)。 */
 
 /* ── ボタンは2種類だけ ──
    主ボタン(各節に1つまで)は朱の塗り・白字・角0。
@@ -1385,15 +1384,21 @@ p,dd,li{overflow-wrap:anywhere}
    組み方の違い(7:5 / 幅いっぱい / 5:7)は残す。 */
 .three .band:nth-of-type(1){grid-template-columns:7fr 5fr;align-items:center}
 .three .band:nth-of-type(1) .band-fig img{aspect-ratio:3/2;object-position:50% 62%}
-.three .band:nth-of-type(2){display:block;width:100%;direction:ltr;padding-block:clamp(2rem,4vw,3.5rem)}
-.three .band:nth-of-type(2) .band-fig img{aspect-ratio:21/9;object-position:50% 55%}
+/* 2枚目も、ほかと同じ 7:5 の組み方・同じ 3:2 の写真にする。
+   ここだけ 21:9 を幅いっぱいに敷いていて、3枚のうち1枚だけ横長だった
+   (2026-12-03 に今井が指摘)。写真の左右は 2枚目だけ入れ替える(.band-alt)。 */
+.three .band:nth-of-type(2){grid-template-columns:7fr 5fr;align-items:center;
+  width:min(100% - var(--g)*2,86rem);padding-block:clamp(2rem,4vw,3.5rem)}
+.three .band:nth-of-type(2) .band-fig img{aspect-ratio:3/2;object-position:50% 55%}
 /* 本文は真ん中に寄せず、**ほかの節と同じ左端**に置く。中央寄せの狭い段にすると、
    上の見出しや次の節と左端が食い違って見える(2026-12-03 に今井が指摘)。
    読みやすい字数は .band-txt > p の max-width が持っている。 */
 .three .band:nth-of-type(2) .band-txt{width:min(100% - var(--g)*2,86rem);
   margin:clamp(1.5rem,3vw,2.25rem) auto 0}
-.three .band:nth-of-type(3){grid-template-columns:7fr 5fr;direction:rtl;align-items:start}
-.three .band:nth-of-type(3) > *{direction:ltr}
+/* 3枚目は写真を左に戻す。2枚目を同じ組み方にしたことで、2枚目と3枚目が
+   どちらも「文=左・写真=右」になり、並びが崩れて見えた(2026-12-03)。
+   左右の入れ替えは2枚目だけ(.band-alt)にして、左→右→左 で交互にする。 */
+.three .band:nth-of-type(3){grid-template-columns:7fr 5fr;align-items:center}
 .three .band:nth-of-type(3) .band-fig img{aspect-ratio:3/2;object-position:30% 70%}
 .band-fig img{aspect-ratio:auto}
 .band-txt h3{font-size:var(--s-sub);letter-spacing:.12em;margin-bottom:1.25rem}

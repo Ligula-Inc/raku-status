@@ -179,7 +179,9 @@ main > section{padding-block:var(--gap)}
 .bandradio:nth-of-type(5):checked ~ .folders .folder:nth-child(5) .panel .note{color:var(--on-navy)}
 
 /* == 3つの帯 == */
-.three .sec-head{max-width:22ch;margin-bottom:clamp(2.5rem,5vw,4rem)}
+/* リードは見出しのすぐ下に置く。間を空けると、節の頭に大きな空きが1つできる
+   (2026-12-03 に今井が指摘)。節そのものの余白で間は足りている。 */
+.three .sec-head{max-width:22ch;margin-bottom:clamp(.5rem,1.2vw,1rem)}
 .band{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(1.5rem,4vw,4rem);
   padding:clamp(2rem,4vw,3.5rem) var(--g);width:min(100% ,92rem);margin-inline:auto}
 .band-alt{direction:rtl} .band-alt > *{direction:ltr}
@@ -613,6 +615,30 @@ footer{background:var(--navy);padding-block:var(--gap)}
 .dock a + a{background:var(--yu);color:var(--ink)}
 .dock{transition:transform var(--t);transform:translateY(100%)}
 .dock.show{transform:none}
+
+/* == 先頭に戻る、らくすけの下げ札 ==
+   どのページでも右下に出て、押すとそのページの頭に戻る(2026-12-03 今井の指定)。
+   木札に揃えてある。角丸と影は使わない(§12 の「やらないこと」)。
+   下に読み進めたら出し、頭に戻ったら消す。切り替えは site.js。 */
+.totop{position:fixed;inset-block-end:1.5rem;inset-inline-end:1.5rem;z-index:45;
+  display:grid;justify-items:center;gap:.1rem;inline-size:4.25rem;
+  padding:.45rem .3rem .5rem;background:var(--white);border:1px solid var(--bengara);
+  color:var(--ink);text-decoration:none;font-family:var(--disp);font-weight:700;
+  font-size:var(--s-micro);letter-spacing:.14em;
+  opacity:0;visibility:hidden;translate:0 .75rem;
+  transition:opacity .3s ease,translate .3s ease,visibility .3s}
+.totop.show{opacity:1;visibility:visible;translate:0}
+.totop img{inline-size:2.6rem;block-size:auto}
+.totop:hover,.totop:focus-visible{background:var(--paper-2)}
+/* スマホには下帯(.dock)があるので、その上に逃がす */
+@media (max-width:640px){
+  .totop{inset-block-end:calc(3.6rem + .75rem);inset-inline-end:.75rem;inline-size:3.4rem;
+    padding:.35rem .25rem .4rem}
+  .totop img{inline-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .totop{transition:opacity .3s ease,visibility .3s}
+}
 
 /* == 出現 == */
 .rise{opacity:0;transform:translateY(22px);transition:opacity var(--t-s),transform var(--t-s)}
@@ -1277,7 +1303,7 @@ p,dd,li{overflow-wrap:anywhere}
 /* ── 節の間合い。山場(湯)の前後だけ大きく、情報(料金・行き方)は詰める ── */
 .yu-big{padding-block:clamp(7rem,14vw,14rem)}
 .iki,.bands,.ryokin,.news,.faq{padding-block:clamp(3.5rem,6vw,6rem)}
-.three{padding-block-start:clamp(5rem,9vw,9rem)}
+.three{padding-block-start:clamp(3rem,5vw,5rem)}
 
 /* ── トップの湯の節。見出しだけ縦書き(パソコンのみ・1画面に1か所) ── */
 @media (min-width:768px){
@@ -1343,9 +1369,13 @@ p,dd,li{overflow-wrap:anywhere}
 .three .band{width:min(100% - var(--g)*2,86rem);padding-inline:0;gap:clamp(2rem,5vw,5rem)}
 .three .band:nth-of-type(1){grid-template-columns:7fr 5fr;align-items:end}
 .three .band:nth-of-type(1) .band-fig img{aspect-ratio:4/5;object-position:50% 60%}
-.three .band:nth-of-type(2){display:block;width:100%;direction:ltr;padding-block:clamp(4rem,8vw,7rem)}
+.three .band:nth-of-type(2){display:block;width:100%;direction:ltr;padding-block:clamp(2rem,4vw,3.5rem)}
 .three .band:nth-of-type(2) .band-fig img{aspect-ratio:21/9;object-position:50% 55%}
-.three .band:nth-of-type(2) .band-txt{width:min(100% - var(--g)*2,640px);margin:clamp(2rem,4vw,3rem) auto 0}
+/* 本文は真ん中に寄せず、**ほかの節と同じ左端**に置く。中央寄せの狭い段にすると、
+   上の見出しや次の節と左端が食い違って見える(2026-12-03 に今井が指摘)。
+   読みやすい字数は .band-txt > p の max-width が持っている。 */
+.three .band:nth-of-type(2) .band-txt{width:min(100% - var(--g)*2,86rem);
+  margin:clamp(1.5rem,3vw,2.25rem) auto 0}
 .three .band:nth-of-type(3){grid-template-columns:7fr 5fr;direction:rtl;align-items:start}
 .three .band:nth-of-type(3) > *{direction:ltr}
 .three .band:nth-of-type(3) .band-fig img{aspect-ratio:3/2;object-position:30% 70%}

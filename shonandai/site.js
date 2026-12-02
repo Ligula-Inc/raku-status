@@ -171,6 +171,20 @@ const SIGNUP_TO = "";
     }, { passive: true });
   }
 
+  /* ---------- 3-3. らくすけの札で、ページの先頭に戻る ----------
+     上の帯(.topbar)が画面から出たら出す。スクロールのたびに測らずに済む。
+     IntersectionObserver が無いブラウザでは、出したままにする
+     (押せば上に戻るので、消えないほうが困らない)。 */
+  const totop = document.querySelector(".totop");
+  const topMark = document.querySelector(".topbar");
+  if (totop && topMark && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { totop.classList.toggle("show", !e.isIntersecting); });
+    }).observe(topMark);
+  } else if (totop) {
+    totop.classList.add("show");
+  }
+
   /* ---------- 4. 開業のお知らせ ---------- */
   const form = document.getElementById("signup");
   if (form) {

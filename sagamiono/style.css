@@ -1033,9 +1033,29 @@ html{scroll-behavior:smooth}
 .nr-txt em{font-style:normal;font-size:.8em;line-height:1;opacity:.9}
 .noren .nr:hover .nr-txt,.noren .nr:focus-visible .nr-txt{transform:translate(6px,-2px)}
 
+/* ── 近道の暖簾(トップだけ) ─────────────────────
+   布・棹・めくれは上の「階を選ぶ暖簾」と同じものを使う。違うのは
+   字を小さくして、上に紋(アイコン)を染めるところだけ。
+   ヘッダーのすぐ下に下がるので、上の余白は付けない。 */
+.noren-qb{padding-block:0}
+.noren-qb .nr{min-block-size:7.5rem;letter-spacing:.08em;
+  font-size:clamp(.9375rem,1.6vw,1.125rem)}
+.noren-qb .nr-txt{gap:.45rem;padding-block-start:.6rem;text-align:center}
+/* 布が細いスマホでだけ、短い呼び方に差し替える */
+.nr-s{display:none}
+.nr-mon{inline-size:clamp(1.9rem,3.6vw,2.6rem);block-size:auto;
+  fill:none;stroke:currentColor;stroke-width:3.2;
+  stroke-linecap:round;stroke-linejoin:round}
+
 @media (max-width:640px){
   .noren-row{gap:5px}
   .noren .nr{min-block-size:4.5rem;letter-spacing:.06em}
+  /* 5枚が細くなるので、字は折り返させる(暖簾は細い布が並ぶもの) */
+  .noren-qb .nr{min-block-size:6.2rem;font-size:.8125rem;letter-spacing:0;line-height:1.35}
+  .nr-l{display:none}
+  .nr-s{display:inline}
+  .noren-qb .nr-txt{gap:.3rem;padding-block-start:.45rem;padding-inline:.15rem}
+  .nr-mon{inline-size:1.45rem;stroke-width:3.6}
 }
 /* 動きを減らしたい人には、形は変えずに濃さだけ */
 @media (prefers-reduced-motion:reduce){

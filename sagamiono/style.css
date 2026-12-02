@@ -1101,7 +1101,10 @@ html{scroll-behavior:smooth}
    布・棹・めくれは上の「階を選ぶ暖簾」と同じものを使う。違うのは
    字を小さくして、上に紋(アイコン)を染めるところだけ。
    ヘッダーのすぐ下に下がるので、上の余白は付けない。 */
-.noren-qb{padding-block:0}
+/* 地はトップ画像と同じ墨。白いままだと、写真と本文のあいだに白い帯が
+   1本だけ挟まって見える(2026-12-02 に今井が指摘)。暗い地にすると、
+   布が入口の暗がりに下がっているように見え、写真から続いた面になる。 */
+.noren-qb{padding-block:0;background:var(--navy)}
 .noren-qb .nr{min-block-size:7.5rem;letter-spacing:.08em;
   font-size:clamp(.9375rem,1.6vw,1.125rem)}
 .noren-qb .nr-txt{gap:.45rem;padding-block-start:.6rem;text-align:center}
@@ -1155,3 +1158,14 @@ html{scroll-behavior:smooth}
 
 .morephoto{padding-block:clamp(2rem,5vw,3.5rem)}
 .morephoto .sec-note{margin-bottom:1.25rem}
+
+/* ── 帯が詰まる幅では、英語のふりがなを落とす ───────────────
+   項目が11ある相模大野だと、1200px を切ったあたりで日本語と英語の2段が
+   詰まって、帯が壊れて見える。狭いうちは1段にする(2026-12-02 に今井が指摘)。
+   ハンバーガーに変わる 860px 以下では、縦に並ぶので英語を残す。
+   「サービス」だけは button で別の指定を持つので、名前を挙げて落とす。
+   この2つの指定より後に書かないと効かないので、ここに置いてある。 */
+@media (min-width:861px) and (max-width:1180px){
+  .sitenav .links small,
+  .sitenav .links .navtop small{display:none}
+}

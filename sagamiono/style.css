@@ -462,6 +462,25 @@ main > section{padding-block:var(--gap)}
 .setnote{margin-top:1.5rem;font-size:var(--s-lead)}
 .totonoe .shikumi-grid{margin-top:3rem}
 
+/* ── 入り方の実演動画(日帰り) ───────────────────────
+   動画が無いあいだは「準備中」の細い帯だけを出す。大きな空の箱を
+   置くと、ページに穴があいているように見えるため。 */
+.demo{margin:2rem 0 0}
+.demo .demo-v{inline-size:100%;block-size:auto;display:block;background:var(--navy)}
+.demo figcaption{margin-top:.6rem;font-size:var(--s-small);color:var(--muted)}
+.demo-soon{margin:2rem 0 0;display:flex;align-items:center;gap:.7rem;
+  background:var(--white);border:1px solid var(--line);
+  padding:.75rem 1.1rem;font-size:var(--s-small);color:var(--muted)}
+.dm-mark{inline-size:1.5rem;block-size:1.05rem;flex:0 0 auto;border:2px solid var(--yu-deep);
+  border-radius:3px;position:relative}
+.dm-mark::after{content:"";position:absolute;inset-block-start:50%;inset-inline-start:52%;
+  translate:-50% -50%;inline-size:0;block-size:0;
+  border-block:4px solid transparent;border-inline-start:6px solid var(--yu-deep)}
+
+/* ── ご予約(泊まる) ───────────────────────────── */
+.booksec{background:var(--paper-2)}
+.booksec .act{margin-top:1.6rem}
+
 /* ── らくすけのひとこと(サウナのととのえ方) ─────────────
    本文は決まりと仕組みを淡々と書く。ここはその横で、はじめての人が
    気にすること(やめていいのか、どう座るのか)をらくすけの声で足す。

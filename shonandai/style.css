@@ -1003,8 +1003,10 @@ html{scroll-behavior:smooth}
    ・文字とぶつからないよう、下の余白を広げて帯を作る */
 @media (max-width:860px){
   .hero{overflow:visible;padding-block-end:clamp(5rem,15vw,7rem)}
+  /* はみ出しは棹(13px)のぶんだけ。16% だと、すぐ下の近道の暖簾の布まで
+     かぶってしまう(2026-12-02、暖簾を画像の下に移したため) */
   .hero-mascot{inset-block-start:auto;inset-block-end:0;inset-inline-end:.75rem;
-    align-items:flex-end;translate:0 16%;z-index:2}
+    align-items:flex-end;translate:0 8%;z-index:2}
   .hero-mascot .hm-img{height:clamp(7rem,21svh,10rem)}
   /* 写真の但し書きがらくすけの下に潜らないよう、右を空ける。
      らくすけが居るのはトップ(.hero-big)だけなので、そこに限る。 */

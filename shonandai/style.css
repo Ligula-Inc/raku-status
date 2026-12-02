@@ -938,12 +938,19 @@ html{scroll-behavior:smooth}
   z-index:1;pointer-events:none;display:flex;align-items:flex-end}
 .hero-mascot .hm-img{height:clamp(15rem,44svh,32rem);width:auto;
   filter:drop-shadow(0 8px 22px rgba(20,17,14,.5))}
-/* 狭い画面では、下に文字とボタンが並ぶので上の空きに移す */
-/* 狭い画面では、下に見出し・説明・ボタンが縦に並ぶ。
-   そこに重ねると字が読めないので、上の空いているところに小さく置く。 */
+/* 狭い画面では、写真の下端に立たせる。足もとが次の節に少しかかるので、
+   宙に浮かず、地面に立って見える(2026-12-02 本人の選択)。
+   右上の隅に小さく貼る形はやめた。ナビのすぐ下で、貼り紙に見えたため。
+   ・.hero の overflow を外さないと、足もとが切り取られる
+   ・文字とぶつからないよう、下の余白を広げて帯を作る */
 @media (max-width:860px){
-  .hero-mascot{inset-block-end:auto;inset-block-start:.25rem;inset-inline-end:.5rem}
-  .hero-mascot .hm-img{height:clamp(5rem,14svh,7.5rem)}
+  .hero{overflow:visible;padding-block-end:clamp(5rem,15vw,7rem)}
+  .hero-mascot{inset-block-start:auto;inset-block-end:0;inset-inline-end:.75rem;
+    align-items:flex-end;translate:0 16%;z-index:2}
+  .hero-mascot .hm-img{height:clamp(7rem,21svh,10rem)}
+  /* 写真の但し書きがらくすけの下に潜らないよう、右を空ける。
+     らくすけが居るのはトップ(.hero-big)だけなので、そこに限る。 */
+  .hero-big .hero-cap{padding-inline-end:7.5rem}
 }
 
 /* 「入り方」の見出しの横。はじめての方にらくすけが付き添う形にする */

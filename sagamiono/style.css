@@ -461,6 +461,42 @@ main > section{padding-block:var(--gap)}
 .setlist p{margin-top:.5rem;color:var(--muted);font-size:var(--s-small);max-width:52ch}
 .setnote{margin-top:1.5rem;font-size:var(--s-lead)}
 .totonoe .shikumi-grid{margin-top:3rem}
+
+/* ── らくすけのひとこと(サウナのととのえ方) ─────────────
+   本文は決まりと仕組みを淡々と書く。ここはその横で、はじめての人が
+   気にすること(やめていいのか、どう座るのか)をらくすけの声で足す。
+   吹き出しの尻尾は三角を2枚重ねて作る(外側が枠の色、内側が地の色)。
+   枠線1本ぶんずらすので、どちらかを動かしたらもう片方も動かす。 */
+.tips{margin-top:clamp(1.8rem,3.5vw,2.6rem);display:grid;
+  grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,2.5vw,2rem);align-items:center}
+.tips-who{margin:0;text-align:center}
+.tips-who .tp-img{inline-size:clamp(6rem,10vw,9rem);block-size:auto;margin-inline:auto}
+.tips-who figcaption{margin-top:.4rem;font-size:var(--s-micro);color:var(--muted);letter-spacing:.1em}
+.tips-says{margin:0;padding:0;list-style:none;display:grid;gap:.7rem}
+/* 吹き出しは字の長さに合わせて縮める。幅いっぱいに伸ばすと、
+   短い一言が空の帯に見える */
+.tips-says li{position:relative;background:var(--white);border:1px solid var(--line);
+  border-radius:1.1rem;padding:.8rem 1.15rem;font-size:var(--s-small);line-height:1.8;
+  inline-size:fit-content;max-inline-size:min(100%,44ch)}
+.tips-says li::before,.tips-says li::after{content:"";position:absolute;
+  inset-block-start:1.35rem;inline-size:0;block-size:0;
+  border-block:7px solid transparent;border-inline-end:9px solid var(--line)}
+.tips-says li::before{inset-inline-start:-9px}
+.tips-says li::after{inset-inline-start:-7.6px;border-inline-end-color:var(--white)}
+
+@media (max-width:760px){
+  /* 狭い画面では、らくすけが上に立って、下のひとことを見下ろす形にする */
+  .tips{grid-template-columns:1fr;justify-items:center;gap:.9rem}
+  .tips-who .tp-img{inline-size:5.5rem}
+  .tips-says{inline-size:100%;justify-items:center}
+  .tips-says li{max-inline-size:100%}
+  .tips-says li::before,.tips-says li::after{inset-block-start:auto;inset-inline-start:2.2rem;
+    inset-block-end:auto;border-block:0;border-inline:7px solid transparent}
+  .tips-says li::before{inset-block-start:-9px;border-block-end:9px solid var(--line)}
+  .tips-says li::after{inset-block-start:-7.6px;border-block-end:9px solid var(--white)}
+  /* 尻尾は1つめの吹き出しにだけ付ける(全部に付くと、上を向いた矢印が並ぶ) */
+  .tips-says li:not(:first-child)::before,.tips-says li:not(:first-child)::after{content:none}
+}
 .flow-en li{grid-template-columns:3rem 1fr}
 .flow-en .ftx{grid-column:2/-1}
 

@@ -1305,13 +1305,15 @@ p,dd,li{overflow-wrap:anywhere}
 .iki,.bands,.ryokin,.news,.faq{padding-block:clamp(3.5rem,6vw,6rem)}
 .three{padding-block-start:clamp(3rem,5vw,5rem)}
 
-/* ── トップの湯の節。見出しだけ縦書き(パソコンのみ・1画面に1か所) ── */
+/* ── トップの湯の節。見出しだけ縦書き(パソコンのみ・1画面に1か所) ──
+   **日本語のページだけ。**英語に縦書きを掛けると、1文字ずつ縦に倒れて読めなくなる
+   (2026-12-03 に今井が指摘。英語トップで実際にそうなっていた)。 */
 @media (min-width:768px){
-  .yu-in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(3rem,7vw,7rem);align-items:start}
-  .yu-in > h2{grid-column:2;grid-row:1 / span 5;writing-mode:vertical-rl;text-orientation:upright;
+  body:not(.en) .yu-in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(3rem,7vw,7rem);align-items:start}
+  body:not(.en) .yu-in > h2{grid-column:2;grid-row:1 / span 5;writing-mode:vertical-rl;text-orientation:upright;
     font-size:clamp(2.5rem,4.6vw,4.5rem);line-height:1.6;letter-spacing:.16em;
     block-size:auto;max-block-size:none}
-  .yu-in > :not(h2){grid-column:1}
+  body:not(.en) .yu-in > :not(h2){grid-column:1}
   .yu-lead{margin-top:0}
 }
 .yu-bg img,.yu-bg video{opacity:.28}
@@ -1367,8 +1369,11 @@ p,dd,li{overflow-wrap:anywhere}
    2枚目: 21:9 の横長を画面幅いっぱい、その下に狭い本文カラム
    3枚目: 文5・写真7、写真は湯面と木の縁だけを大きく切る */
 .three .band{width:min(100% - var(--g)*2,86rem);padding-inline:0;gap:clamp(2rem,5vw,5rem)}
-.three .band:nth-of-type(1){grid-template-columns:7fr 5fr;align-items:end}
-.three .band:nth-of-type(1) .band-fig img{aspect-ratio:4/5;object-position:50% 60%}
+/* 写真の大きさは3枚そろえる。1枚目だけ 4:5 の縦長で、高さが他の倍ちかくあり、
+   並べたときに揃って見えなかった(2026-12-03 に今井が指摘)。
+   組み方の違い(7:5 / 幅いっぱい / 5:7)は残す。 */
+.three .band:nth-of-type(1){grid-template-columns:7fr 5fr;align-items:center}
+.three .band:nth-of-type(1) .band-fig img{aspect-ratio:3/2;object-position:50% 62%}
 .three .band:nth-of-type(2){display:block;width:100%;direction:ltr;padding-block:clamp(2rem,4vw,3.5rem)}
 .three .band:nth-of-type(2) .band-fig img{aspect-ratio:21/9;object-position:50% 55%}
 /* 本文は真ん中に寄せず、**ほかの節と同じ左端**に置く。中央寄せの狭い段にすると、

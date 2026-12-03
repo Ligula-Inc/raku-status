@@ -1361,6 +1361,11 @@ p,dd,li{overflow-wrap:anywhere}
 .noren-qb .nr[aria-current] .nr-body{filter:brightness(.88)}
 /* スマホではらくすけの足もとが、のれんに少しかかる。上だけ余白 */
 @media (max-width:860px){ .noren-qb{padding-block-start:.9rem} }
+/* トップの暖簾も、本文と同じ幅にそろえる(2026-12-03 今井の指摘)。
+   ここだけ画面いっぱいに下がっていて、ヘッダー・近道のボタン・本文と左右がずれていた。
+   暖簾の竿(.noren-row::before)は布より少し外に出る作りなので、
+   その分(12px)を余白で確保してから幅を決める。 */
+.noren-qb .noren-row{width:min(100% - var(--g)*2 - 24px,var(--w));margin-inline:auto}
 
 /* 中のページの近道。2026-12-03 に今井の指定で**ボタンの列**にした。
    それまでは画面幅いっぱいの帯を、細い線で6つに割っていた。帯のままだと

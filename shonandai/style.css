@@ -317,7 +317,7 @@ main > section{padding-block:var(--gap)}
 .receipt .leader{margin-bottom:.55rem}
 .receipt .leader .dots{border-bottom-color:var(--line)}
 .receipt .total{display:flex;justify-content:space-between;gap:1rem;background:var(--navy);color:var(--white);padding:.9rem 1rem;margin-top:1.25rem;font-weight:700}
-.receipt .total .v{font-family:var(--disp);font-size:var(--s-lead)}
+.receipt .total .v{font-family:var(--disp);font-size:var(--s-lead);white-space:nowrap;flex:0 0 auto}
 
 /* == 導入2段 == */
 .lead2 .c1{grid-column:1/span 5} .lead2 .c2{grid-column:7/span 6}
@@ -744,7 +744,11 @@ a.bn-in:hover .bn-cta{border-bottom-color:var(--white)}
 .bn-yu .bn-in{background:var(--navy-3)}
 @media(min-width:760px){
   .bn-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-  .bn-img img{height:100%;aspect-ratio:auto}
+  /* 2026-12-03: わくわくフェスタのポスターが縦長で、帯が 1100px 超に伸びた。
+     丈の上限だけを絵にかける。横長の絵は上限に届かないので今までどおり。
+     上を残すのは、催しのポスターは題と日付が上半分にあるため。
+     帯の箱(.bn-in)には上限をかけない。かけると文のほうが切れる。 */
+  .bn-img img{height:100%;aspect-ratio:auto;max-block-size:26rem;object-position:top center}
 }
 .bn-arw{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
   border:1px solid rgb(228 222 208 / .5);background:rgba(26,22,20,.55);cursor:pointer;z-index:2}

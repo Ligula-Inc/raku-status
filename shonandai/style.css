@@ -1133,11 +1133,14 @@ html{scroll-behavior:smooth}
    湘南台は差し色が藍(`--bengara`)なので、じか書きすると弁柄のまま出る。
    たわみの濃淡は、弁柄を少しだけ黒／白に寄せて作る(強くすると布が汚れて見える)。
    裏地は染めていない生成り。2店とも同じ。 */
+/* 濃淡は color-mix で作るが、**古い端末のために素の色を先に書く。**
+   color-mix を知らないブラウザ(iOS 16.2 より前の Safari)はその行を捨てるので、
+   先の行が残って布は無地の弁柄/藍になる。書かないと黒に落ちる。 */
 .nrg-0{stop-color:var(--bengara)}
-.nrg-d1{stop-color:color-mix(in srgb,var(--bengara) 95%,#000)}
-.nrg-d2{stop-color:color-mix(in srgb,var(--bengara) 97%,#000)}
-.nrg-d3{stop-color:color-mix(in srgb,var(--bengara) 90%,#000)}
-.nrg-l1{stop-color:color-mix(in srgb,var(--bengara) 96%,#fff)}
+.nrg-d1{stop-color:var(--bengara);stop-color:color-mix(in srgb,var(--bengara) 95%,#000)}
+.nrg-d2{stop-color:var(--bengara);stop-color:color-mix(in srgb,var(--bengara) 97%,#000)}
+.nrg-d3{stop-color:var(--bengara);stop-color:color-mix(in srgb,var(--bengara) 90%,#000)}
+.nrg-l1{stop-color:var(--bengara);stop-color:color-mix(in srgb,var(--bengara) 96%,#fff)}
 .nrb-0{stop-color:var(--bengara-deep)}
 .nrb-1{stop-color:var(--paper-2)}
 .nrb-2{stop-color:var(--paper)}

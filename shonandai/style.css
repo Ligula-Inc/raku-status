@@ -40,6 +40,11 @@
   --s-mon:clamp(2.75rem,7.4vw,7rem);                    /* 44-112 トップの頭だけ */
 
   --g:clamp(1.25rem,2.4vw,2.25rem);
+  /* 本文の横幅。2026-12-03 に今井が「PC で横幅が大きすぎる、余白があってよい」と
+     指摘したので 86rem(1376px)から詰めた。写真の帯と暖簾は幅いっぱいのまま。
+     ここを直せばサイト全体が一度に変わる(数字を散らかさないこと)。 */
+  --w:74rem;        /* 1184px。本文・表・見出しが乗る幅 */
+  --w-wide:80rem;   /* 1280px。写真と文を並べる帯だけ、少し広く取る */
   --gap:clamp(5rem,9vw,10rem);
   --t:240ms cubic-bezier(.2,.6,.2,1); --t-s:560ms cubic-bezier(.2,.6,.2,1);
 }
@@ -57,7 +62,7 @@ button,input,select{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--yu);outline-offset:3px}
 ::selection{background:var(--navy);color:var(--white)}
-.wrap{width:min(100% - var(--g)*2,86rem);margin-inline:auto}
+.wrap{width:min(100% - var(--g)*2,var(--w));margin-inline:auto}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
 main > section{padding-block:var(--gap)}
 
@@ -183,7 +188,7 @@ main > section{padding-block:var(--gap)}
    (2026-12-03 に今井が指摘)。節そのものの余白で間は足りている。 */
 .three .sec-head{max-width:22ch;margin-bottom:clamp(.5rem,1.2vw,1rem)}
 .band{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(1.5rem,4vw,4rem);
-  padding:clamp(2rem,4vw,3.5rem) var(--g);width:min(100% ,92rem);margin-inline:auto}
+  padding:clamp(2rem,4vw,3.5rem) var(--g);width:min(100% ,var(--w-wide));margin-inline:auto}
 .band-alt{direction:rtl} .band-alt > *{direction:ltr}
 .band-fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .bandfig{margin:0}
@@ -274,19 +279,30 @@ main > section{padding-block:var(--gap)}
 .ptable th,.ptable td{padding:.9rem .9rem;vertical-align:top;text-align:left;border-bottom:1px solid var(--paper-2)}
 .ptable thead th{background:var(--navy);color:var(--white);font-weight:700;white-space:nowrap;border-bottom:0;
   font-family:var(--font);font-size:var(--s-small)}
-.ptable tbody th{font-weight:700;white-space:nowrap;background:var(--paper)}
+/* 1列目に地色を敷くのはやめた(2026-12-03)。縞のある行と無い行で1列目だけ
+   色が残り、左端が段違いに見えていた。縞は行ぜんぶに掛ける。 */
+.ptable tbody th{font-weight:700;white-space:nowrap;background:transparent}
 .ptable .num{font-family:var(--disp);font-weight:700;font-size:var(--s-body);white-space:nowrap}
 .ptable tbody tr:hover th,.ptable tbody tr:hover td{background:var(--mizu-pale)}
 .subgrid{margin-top:3rem;display:grid;grid-template-columns:1fr 1.3fr;gap:var(--g)}
 .subbox h3{font-size:var(--s-lead);margin-bottom:1rem}
 .ptable-s tbody th{background:transparent}
-@media (max-width:860px){
+/* 「無料」「不可」の列。2文字なのに幅が足りず「無/料」と縦に割れていた
+   (2026-12-03 今井の指摘)。短い言い切りなので折らない。 */
+.ptable-s tbody td:first-of-type{white-space:nowrap}
+/* 料金表が札に変わる幅。2026-12-03 に 860px から 1100px へ広げた。
+   861〜1100px では6列の表が狭すぎて、「無料」が「無/料」、「中学生以上」が
+   2行に折れていた(今井の「料金表が見にくい」)。札なら折れない。 */
+@media (max-width:1100px){
   .subgrid{grid-template-columns:1fr}
   .ptable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .ptable tbody tr{display:block;background:var(--paper);margin-bottom:.6rem;padding:.4rem .2rem}
   .ptable tbody th{display:block;background:transparent;font-size:var(--s-body);padding-bottom:.3rem;border-bottom:0}
-  .ptable tbody td{display:flex;gap:.8rem;border-bottom:0;padding:.25rem .9rem}
-  .ptable tbody td::before{content:attr(data-l);flex:0 0 5.5rem;color:var(--muted)}
+  /* 札のときは行の「見出し : 中身」。gap を使うと ¥ が別の項目として扱われ、
+     「¥   880」と離れてしまうので、間は見出し側の margin で取る(2026-12-03)。 */
+  .ptable tbody td{display:flex;gap:0;border-bottom:0;padding:.25rem .9rem}
+  .ptable tbody td::before{content:attr(data-l);flex:0 0 5.5rem;color:var(--muted);
+    margin-inline-end:.8rem}
   .ptable-s tbody td::before{content:none}
 }
 
@@ -1002,15 +1018,20 @@ html{scroll-behavior:smooth}
 }
 
 /* ── 料金表。「いつ」でまとめ、値段を目立たせる ─────────────── */
-.ptable tbody tr.grp th{background:var(--paper-2);color:var(--ink);
-  font-family:var(--disp);font-size:var(--s-body);padding:.7rem .9rem;
-  border-bottom:1px solid var(--line);letter-spacing:.04em}
-.ptable tbody tr.grp:hover th{background:var(--paper-2)}
+/* 「昼に入る」「泊まる」などのまとまりの見出し。2026-12-03 まで地の色が
+   縞の行とほぼ同じで、中身の無い行のように見えていた(今井の「見にくい」)。
+   地で分けるのをやめ、**墨の罫と大きめの字**で見出しだと分かるようにした。
+   縞も薄くして、見出しと競わせない。 */
+.ptable tbody tr.grp th{background:var(--white);color:var(--ink);
+  font-family:var(--disp);font-size:var(--s-lead);padding:1.6rem .9rem .5rem;
+  border-bottom:1px solid var(--ink);letter-spacing:.08em}
+.ptable tbody tr.grp:first-child th{padding-top:1rem}
+.ptable tbody tr.grp:hover th{background:var(--white)}
 .ptable .yen{font-size:var(--s-lead);line-height:1.2;color:var(--ink)}
 .ptable tbody tr:not(.grp):nth-of-type(even) th,
-.ptable tbody tr:not(.grp):nth-of-type(even) td{background:rgb(245 240 230 / .5)}
+.ptable tbody tr:not(.grp):nth-of-type(even) td{background:rgb(236 228 211 / .4)}
 .ptable tbody tr:hover th,.ptable tbody tr:hover td{background:var(--mizu-pale)}
-@media (max-width:860px){
+@media (max-width:1100px){
   /* 1行＝1枚の札になる。まとまりの見出しは札の上の小見出しにする */
   .ptable tbody tr.grp{display:block;background:transparent;margin:1.75rem 0 .5rem;padding:0}
   .ptable tbody tr.grp th{display:block;background:transparent;border-bottom:2px solid var(--ink);
@@ -1378,7 +1399,7 @@ p,dd,li{overflow-wrap:anywhere}
    1枚目: 写真7・文5の非対称(写真は 4:5 に切る)
    2枚目: 21:9 の横長を画面幅いっぱい、その下に狭い本文カラム
    3枚目: 文5・写真7、写真は湯面と木の縁だけを大きく切る */
-.three .band{width:min(100% - var(--g)*2,86rem);padding-inline:0;gap:clamp(2rem,5vw,5rem)}
+.three .band{width:min(100% - var(--g)*2,var(--w-wide));padding-inline:0;gap:clamp(2rem,5vw,5rem)}
 /* 写真の大きさは3枚そろえる。1枚目だけ 4:5 の縦長で、高さが他の倍ちかくあり、
    並べたときに揃って見えなかった(2026-12-03 に今井が指摘)。
    組み方の違い(7:5 / 幅いっぱい / 5:7)は残す。 */
@@ -1388,12 +1409,12 @@ p,dd,li{overflow-wrap:anywhere}
    ここだけ 21:9 を幅いっぱいに敷いていて、3枚のうち1枚だけ横長だった
    (2026-12-03 に今井が指摘)。写真の左右は 2枚目だけ入れ替える(.band-alt)。 */
 .three .band:nth-of-type(2){grid-template-columns:7fr 5fr;align-items:center;
-  width:min(100% - var(--g)*2,86rem);padding-block:clamp(2rem,4vw,3.5rem)}
+  width:min(100% - var(--g)*2,var(--w-wide));padding-block:clamp(2rem,4vw,3.5rem)}
 .three .band:nth-of-type(2) .band-fig img{aspect-ratio:3/2;object-position:50% 55%}
 /* 本文は真ん中に寄せず、**ほかの節と同じ左端**に置く。中央寄せの狭い段にすると、
    上の見出しや次の節と左端が食い違って見える(2026-12-03 に今井が指摘)。
    読みやすい字数は .band-txt > p の max-width が持っている。 */
-.three .band:nth-of-type(2) .band-txt{width:min(100% - var(--g)*2,86rem);
+.three .band:nth-of-type(2) .band-txt{width:min(100% - var(--g)*2,var(--w-wide));
   margin:clamp(1.5rem,3vw,2.25rem) auto 0}
 /* 3枚目は写真を左に戻す。2枚目を同じ組み方にしたことで、2枚目と3枚目が
    どちらも「文=左・写真=右」になり、並びが崩れて見えた(2026-12-03)。

@@ -1246,7 +1246,11 @@ p,dd,li{overflow-wrap:anywhere}
 /* ── 上の帯とメニュー ── */
 .topbar .tel{color:var(--on-navy)}
 .topbar .tel:hover{color:var(--white)}
-.sitenav{gap:1.5rem;flex-wrap:nowrap}
+/* ヘッダーの中身も、本文と同じ幅にそろえる(2026-12-03 今井の指摘)。
+   帯の地は画面いっぱいのまま、ロゴとメニューだけ本文の列に乗せる。
+   HTML を変えずに済むよう、左右の余白で寄せている。 */
+.sitenav{gap:1.5rem;flex-wrap:nowrap;
+  padding-inline:max(var(--g),(100% - var(--w))/2)}
 .sitenav .links{gap:.25rem 2.25rem;font-size:var(--s-small);font-weight:400;color:var(--ink);
   justify-content:flex-end}
 .sitenav .links a,.sitenav .links .navtop{padding:.35rem 0;color:var(--ink)}
@@ -1256,8 +1260,11 @@ p,dd,li{overflow-wrap:anywhere}
 .navsub{border-radius:0}
 .sitenav .links .navsub a{border-radius:0}
 
-/* ハンバーガーはパソコンでも出す。開くと全ページの一覧 */
-.burger{display:flex;flex:0 0 auto;padding:.5rem .1rem .5rem .6rem}
+/* ハンバーガーは**横並びのメニューが隠れたときだけ**出す(2026-12-03)。
+   それまではパソコンでも出していたが、横並び・ハンバーガー・トップ画像の下、と
+   同じ行き先のメニューが3つ並び、今井から「キモい」と指摘された。
+   横並びが消えるのは 1060px 以下(下の media query)。そこから下だけ出す。 */
+.burger{display:none;flex:0 0 auto;padding:.5rem .1rem .5rem .6rem}
 .burger .bl,.burger .bl::before,.burger .bl::after{width:24px;height:1.5px}
 .drawer{display:none;position:absolute;inset-inline-end:0;top:100%;z-index:60;
   inline-size:min(100%,26rem);max-block-size:calc(100dvh - 7rem);overflow:auto;
@@ -1273,7 +1280,8 @@ p,dd,li{overflow-wrap:anywhere}
 .drawer .dr-grp{display:block;padding:.85rem .1rem 0;font-size:var(--s-micro);color:var(--muted);letter-spacing:.12em}
 .drawer li ul a{padding-inline-start:1rem;font-size:var(--s-small)}
 @media (max-width:1180px){ .sitenav .links{gap:.25rem 1.4rem} }
-@media (max-width:1060px){ .sitenav .links{display:none !important} .sitenav{justify-content:space-between} }
+@media (max-width:1060px){ .sitenav .links{display:none !important} .sitenav{justify-content:space-between}
+  .burger{display:flex} }
 @media (max-width:860px){
   .drawer{inline-size:100%;border-inline:0}
 }
@@ -1354,10 +1362,25 @@ p,dd,li{overflow-wrap:anywhere}
 /* スマホではらくすけの足もとが、のれんに少しかかる。上だけ余白 */
 @media (max-width:860px){ .noren-qb{padding-block-start:.9rem} }
 
-/* 中のページの近道の帯も、弁柄と生成りに */
-.quickbar{background:var(--white);color:var(--ink);border-block-end:1px solid var(--line)}
-.quickbar a{border-inline-start:1px solid var(--line);font-family:var(--disp);letter-spacing:.12em;font-weight:700}
-.quickbar a:hover,.quickbar a[aria-current]{background:var(--bengara);color:var(--white)}
+/* 中のページの近道。2026-12-03 に今井の指定で**ボタンの列**にした。
+   それまでは画面幅いっぱいの帯を、細い線で6つに割っていた。帯のままだと
+   「もう一本のメニュー」に見えるので、**暖簾はトップだけ、下の階層はボタン**に分ける。
+   枠は1px、角は立てたまま(改修の決めごと)。 */
+.quickbar{background:var(--white);color:var(--ink);border-block-end:0;
+  padding-block:clamp(1rem,2vw,1.6rem)}
+.qb-row{display:flex;flex-wrap:wrap;gap:.6rem;grid-auto-flow:unset}
+.quickbar a{flex:1 1 0;min-inline-size:6.5rem;min-height:3.1rem;
+  border:1px solid var(--line);border-inline-start:1px solid var(--line);
+  background:var(--paper);font-family:var(--disp);letter-spacing:.12em;font-weight:700}
+.quickbar a:first-child{border-inline-start:1px solid var(--line)}
+.quickbar a:hover,.quickbar a[aria-current]{background:var(--bengara);color:var(--white);
+  border-color:var(--bengara)}
+/* 狭い画面では横に流す。ボタンの形は変えない */
+@media (max-width:860px){
+  .quickbar{padding-block:.9rem}
+  .qb-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .quickbar a{flex:0 0 auto;padding-inline:1.15rem}
+}
 @supports (container-type:scroll-state){
   @container scroll-state(scrollable: right){ .quickbar a:last-child{background-image:none} }
 }
@@ -1454,3 +1477,20 @@ p,dd,li{overflow-wrap:anywhere}
 .newslist .tag,.now-flag{font-family:var(--font)}
 .now-flag,.newslist .tag-ev,.lounge-book b,.evreg-when{color:var(--white)}
 .film-sound{border-radius:0}
+
+
+/* ── 泊まるページの「ご予約」。画面の左端に立てる(2026-12-03 今井の指定) ──
+   niko and ... BASE のやり方。スマホには下帯(.dock)があるので、パソコンだけ。
+   **左端に置いたらトップ画像の文に重なった**ので、右端の高さ半分に移した。
+   らくすけの札は右下なので、縦には離れている。 */
+/* 縦書きだと inset-inline-* が90度回ってしまうので、ここは物理の left/top で置く。 */
+.booktab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:46;
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  writing-mode:vertical-rl;text-orientation:mixed;
+  padding:1.5rem .75rem;background:var(--bengara);color:var(--white);text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:var(--s-small);letter-spacing:.18em;
+  border:0;transition:background var(--t)}
+.booktab:hover{background:var(--bengara-deep)}
+.booktab .bt-ar{writing-mode:horizontal-tb;font-size:var(--s-micro)}
+@media (max-width:860px){ .booktab{display:none} }
+@media (prefers-reduced-motion:reduce){ .booktab{transition:none} }

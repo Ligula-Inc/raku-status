@@ -1514,3 +1514,32 @@ p,dd,li{overflow-wrap:anywhere}
 .booktab .bt-ar{writing-mode:horizontal-tb;font-size:var(--s-micro)}
 @media (max-width:860px){ .booktab{display:none} }
 @media (prefers-reduced-motion:reduce){ .booktab{transition:none} }
+
+/* ── 今月のこよみ(月替わりのイベントカレンダー) ───────────────
+   2026-12-03。先方から月ごとのカレンダー1枚をもらう運用になった。
+   **絵だけ出さない。**1240px のポスターはスマホで読めず、検索にも読み上げにも
+   乗らない。絵は左、要点の文字は右。狭い画面では文字が先に来る。
+   絵は切らない(縦長のまま)。押すと元の大きさで開く。 */
+.koyomi{padding-block:clamp(2.5rem,5vw,4rem);background:var(--white);
+  border-block-start:1px solid var(--line)}
+.ky-in{display:grid;gap:clamp(1.5rem,3vw,2.5rem);margin-block-start:1.5rem}
+.ky-fig{margin:0}
+.ky-fig img{display:block;inline-size:100%;block-size:auto;border:1px solid var(--line)}
+.ky-fig figcaption{margin-block-start:.5rem;font-size:var(--s-micro);color:var(--muted)}
+.ky-list{margin:0;display:grid;gap:0}
+.ky-list>div{display:grid;grid-template-columns:11rem 1fr;gap:.9rem;
+  padding-block:.7rem;border-block-end:1px solid var(--line)}
+.ky-list>div:first-child{border-block-start:1px solid var(--ink)}
+.ky-list dt{margin:0;font-weight:700;font-family:var(--disp);letter-spacing:.04em}
+.ky-list dd{margin:0;line-height:1.8}
+.ky-note{margin-block-start:1rem}
+@media (max-width:760px){
+  .ky-in{display:flex;flex-direction:column}
+  .ky-tx{order:0}
+  .ky-fig{order:1}
+  .ky-list>div{grid-template-columns:1fr;gap:.15rem}
+  .ky-list dt{font-size:var(--s-small);color:var(--bengara)}
+}
+@media (min-width:761px){
+  .ky-in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
+}

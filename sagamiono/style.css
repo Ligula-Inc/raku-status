@@ -1355,12 +1355,18 @@ p,dd,li{overflow-wrap:anywhere}
    2026-12-02 に今井の指定で、平らな布(`.nq`)から戻した。触れたときに
    「少し傾く」だけでは館内の暖簾と動きが食い違って見えるため。
    違うのは、幅いっぱいに下げることと、字を小さくして紋を染めることだけ。 */
-.noren-qb{background:var(--white);padding-block:0}
+/* 暖簾の帯。地はページと同じクリーム(--white #FBF8F1)。
+   2026-12-03: 上下の余白がゼロで、暗いトップ画像と暗い次の節にはさまれ、
+   細い白い筋のように見えていた(今井の指摘)。**竿がトップ画像にくっつく**のも
+   気になるとのことだったので、上を厚めに、下もとる。
+   余白が増えると地のクリームが広く見えるので、筋に見えなくなる。 */
+.noren-qb{background:var(--white);
+  padding-block:clamp(2.25rem,4.5vw,4rem) clamp(1.75rem,3.5vw,3rem)}
 /* 紋は 24 の枠で描いてあるので、線の太さは館内の布(48 の枠)の半分 */
 .noren-qb .nr-mon{inline-size:clamp(1.6rem,3vw,2.1rem);stroke-width:1.6}
 .noren-qb .nr[aria-current] .nr-body{filter:brightness(.88)}
 /* スマホではらくすけの足もとが、のれんに少しかかる。上だけ余白 */
-@media (max-width:860px){ .noren-qb{padding-block-start:.9rem} }
+@media (max-width:860px){ .noren-qb{padding-block:1.6rem 1.2rem} }
 /* トップの暖簾も、本文と同じ幅にそろえる(2026-12-03 今井の指摘)。
    ここだけ画面いっぱいに下がっていて、ヘッダー・近道のボタン・本文と左右がずれていた。
    暖簾の竿(.noren-row::before)は布より少し外に出る作りなので、

@@ -1359,14 +1359,16 @@ p,dd,li{overflow-wrap:anywhere}
    2026-12-03: 上下の余白がゼロで、暗いトップ画像と暗い次の節にはさまれ、
    細い白い筋のように見えていた(今井の指摘)。**竿がトップ画像にくっつく**のも
    気になるとのことだったので、上を厚めに、下もとる。
-   余白が増えると地のクリームが広く見えるので、筋に見えなくなる。 */
+   余白が増えると地のクリームが広く見えるので、筋に見えなくなる。
+   2026-12-03(その2): 一度 上4rem/下3rem まで取ったら「作りすぎ」だったので、
+   おおよそ半分に戻した。 */
 .noren-qb{background:var(--white);
-  padding-block:clamp(2.25rem,4.5vw,4rem) clamp(1.75rem,3.5vw,3rem)}
+  padding-block:clamp(1.25rem,2.4vw,2rem) clamp(1rem,1.8vw,1.5rem)}
 /* 紋は 24 の枠で描いてあるので、線の太さは館内の布(48 の枠)の半分 */
 .noren-qb .nr-mon{inline-size:clamp(1.6rem,3vw,2.1rem);stroke-width:1.6}
 .noren-qb .nr[aria-current] .nr-body{filter:brightness(.88)}
 /* スマホではらくすけの足もとが、のれんに少しかかる。上だけ余白 */
-@media (max-width:860px){ .noren-qb{padding-block:1.6rem 1.2rem} }
+@media (max-width:860px){ .noren-qb{padding-block:1rem .8rem} }
 /* トップの暖簾も、本文と同じ幅にそろえる(2026-12-03 今井の指摘)。
    ここだけ画面いっぱいに下がっていて、ヘッダー・近道のボタン・本文と左右がずれていた。
    暖簾の竿(.noren-row::before)は布より少し外に出る作りなので、

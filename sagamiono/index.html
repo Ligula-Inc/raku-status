@@ -92,11 +92,13 @@
            ブラウザ側の遅延読み込みが資源の選択ごと止めてしまい、画面に入っても
            readyState が 0 のまま動かなくなる(2026-11-30 に本番で確認)。
            初動の重さは preload="metadata" で抑える。 -->
-      <video class="film-v" controls playsinline preload="metadata"
+      <!-- muted は必ず付ける。開いた瞬間に音を出さないため。
+           音は figure の中の「音を出す」ボタンだけが出す(shared/site.js)。 -->
+      <video class="film-v" controls playsinline muted preload="metadata"
              poster="assets/vid-yunomichi.jpg" width="1600" height="900" data-autoplay>
         <source src="assets/vid-yunomichi.mp4" type="video/mp4">
       </video>
-      <button type="button" class="film-sound" hidden aria-pressed="true">音を消す</button>
+      <button type="button" class="film-sound" hidden aria-pressed="false">音を出す</button>
       <figcaption data-f="film_credit">撮影：神谷温泉（湯河原温泉地所株式会社）ご提供の素材より編集。</figcaption>
     </figure>
   </div>
@@ -264,6 +266,6 @@
   <a href="index.html#shirase">開業のお知らせ</a>
 </nav>
 
-<script src="site.js?v=e9503dfb" defer></script>
+<script src="site.js?v=e60420b4" defer></script>
 </body>
 </html>

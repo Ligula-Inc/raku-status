@@ -308,53 +308,33 @@ const SIGNUP_TO = "";
   });
 })();
 
-/* 動画を、画面に入ったら「音つきで」再生する。
+/* 動画を、画面に入ったら「消音で」流す。音は本人が押したときだけ出す。
 
-   ただしブラウザは、本人がまだ何も触っていないページで音を出すのを止める。
-   止められたかどうかは play() が返す約束が破られたかで分かるので、
-   破られたら消音で流し直し、ボタンを「音を出す」にして本人に委ねる。
-   いちど画面のどこかを触れば、ふつうは音を出せるようになるので、そこでもう一度試す。
+   **開いた瞬間に音を出さない。** これが決め(2026-12-04)。
+   いちど音を許したブラウザ(Chrome の Media Engagement Index など)では、
+   こちらが muted を外すと、本人が何も押していないのに本当に鳴ってしまう。
+   だから自動では外さない。画面を触ったら鳴らし直す、という手だても置かない。
 
-   本人が自分で消したときは、その意思をこのタブのあいだ覚えておく(勝手に鳴らし直さない)。
-   動きを減らす設定の人には、自動で始めない。
-   音が3秒を超えて自動で鳴るので、止める手だては必ず見えるところに置く(WCAG 1.4.2)。 */
+   音を出すのは figure の中のボタンだけ。押した選択は覚えない(覚えると、
+   次に開いたページで開いた瞬間に鳴ってしまうため)。
+   動きを減らす設定の人には、自動で始めない。 */
 (function () {
   var vs = document.querySelectorAll('video[data-autoplay]');
   if (!vs.length) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var KEY = 'raku-film-sound';
-
-  function remembered() {
-    try { return sessionStorage.getItem(KEY); } catch (e) { return null; }
-  }
-  function remember(v) {
-    try { sessionStorage.setItem(KEY, v); } catch (e) {}
-  }
 
   Array.prototype.forEach.call(vs, function (v) {
     var fig = v.closest('figure') || v.parentNode;
     var btn = fig.querySelector('.film-sound');
     var touched = false;   // 本人が触ったら、こちらで勝手に操作しない
-    var hushed = remembered() === 'off';   // 本人が自分で消したか
+
+    v.muted = true;   // 書き出しにも muted を付けてあるが、念のためここでも
 
     function paint() {
       if (!btn) return;
       btn.hidden = false;
       btn.setAttribute('aria-pressed', String(!v.muted));
       btn.textContent = v.muted ? '音を出す' : '音を消す';
-    }
-
-    // 音つきで流す。止められたら消音で流し直す。
-    function run() {
-      if (hushed) { v.muted = true; paint(); v.play().catch(function () {}); return; }
-      v.muted = false;
-      var p = v.play();
-      if (!p || !p.catch) { paint(); return; }
-      p.then(paint).catch(function () {
-        v.muted = true;           // ブラウザに止められた
-        paint();
-        v.play().catch(function () {});
-      });
     }
 
     ['play', 'pause', 'seeking'].forEach(function (ev) {
@@ -366,24 +346,10 @@ const SIGNUP_TO = "";
       paint();
       btn.addEventListener('click', function () {
         v.muted = !v.muted;
-        hushed = v.muted;
-        remember(v.muted ? 'off' : 'on');
         paint();
         if (v.paused) v.play().catch(function () {});
       });
     }
-
-    // 画面をいちど触れば音を出せるようになる。そこでもう一度だけ試す。
-    function retry() {
-      if (hushed || touched || !v.muted || v.paused) return;
-      v.muted = false;
-      var p = v.play();
-      if (p && p.catch) p.catch(function () { v.muted = true; });
-      paint();
-    }
-    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
-      document.addEventListener(ev, retry, { once: true, passive: true });
-    });
 
     if (calm || !('IntersectionObserver' in window)) return;
 
@@ -391,7 +357,7 @@ const SIGNUP_TO = "";
       entries.forEach(function (en) {
         if (touched) return;
         if (en.isIntersecting) {
-          run();
+          v.play().catch(function () {});   // muted のまま流す
         } else if (!v.paused) {
           v.pause();
         }

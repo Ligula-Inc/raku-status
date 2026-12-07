@@ -1879,42 +1879,6 @@ p,dd,li{overflow-wrap:anywhere}
   .use-rev .use-fig{order:0}
 }
 
-/* ── 節ごとに、スクロールがちょっと止まる ────────────────
-   2026-12-07 今井。参考に見せてもらったページは **1回の操作で1画面ずつ送る**
-   作り(wheel を横取りして JS で滑らせる)だった。ここではそこまでやらず、
-   **ブラウザの scroll-snap を proximity(近ければ寄る)で使う。**
-   理由:
-     ・らくの節は高さがばらばらで、全部を 100svh にすると縦に伸びる
-       (12/07 に「縦に長い」と言われて短くしたばかり)
-     ・mandatory だと、画面より高い節の途中が飛ばされて読めなくなる
-     ・wheel の横取りは、トラックパッドとスマホで挙動が割れる
-   proximity なら、節の切れ目の近くで指を離したときだけ吸い付く。
-   節の途中で止めたいときは、そのまま止まる。
-
-   **相模大野のトップだけ**に効かせる。目印は分割した頭(.hero-split)。
-   動きを減らす設定の人には効かせない。 */
-/* **触る画面だけ。**マウスのある画面は site.js が受け持つ。
-   両方を効かせると、JS が滑らせた先を CSS の吸い付きが引き戻して、上に戻れなくなる
-   (2026-12-07 に実測。ホイールを上に回しても同じ位置から動かなくなった)。 */
-@media (prefers-reduced-motion:no-preference) and (hover:none) and (pointer:coarse){
-  html:has(.hero-split){scroll-snap-type:y proximity;
-    /* 貼り付くナビ(.sitenav 約 75px)のぶんだけ手前で止める */
-    scroll-padding-block-start:5rem}
-  html:has(.hero-split) .hero-split,
-  html:has(.hero-split) .yusec,
-  html:has(.hero-split) .use,
-  html:has(.hero-split) #news,
-  html:has(.hero-split) .iki,
-  html:has(.hero-split) .sister,
-  html:has(.hero-split) .shirase{scroll-snap-align:start}
-  /* ナビが貼り付かない幅(640px 以下)では、手前で止める必要がない */
-  @media (max-width:640px){ html:has(.hero-split){scroll-padding-block-start:0} }
-}
-/* 吸い付きを切った画面でも、この値は使う。site.js が読んで、
-   滑らせる先をナビのぶんだけ手前にずらす。 */
-html:has(.hero-split){scroll-padding-block-start:5rem}
-@media (max-width:640px){ html:has(.hero-split){scroll-padding-block-start:0} }
-
 /* ── 字だけのお知らせ。**小さく。**(2026-12-07 今井「お知らせは基本文字情報だけでOK」)
    写真が無いのに写真ありの寸法(最低 320px・左右2段)のままだと、
    右半分が空いた大きな箱になる。 */

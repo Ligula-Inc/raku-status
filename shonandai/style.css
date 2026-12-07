@@ -1913,3 +1913,8 @@ body:has(.fcta) .totop{inset-inline-end:10.5rem}
 .bnrs:not(:has(.bn-img)) .bn-prev::before{margin-left:11px}
 .bnrs:not(:has(.bn-img)) .bn-next{right:auto;left:50%;margin-inline-start:3.6rem}
 .bnrs:not(:has(.bn-img)) .bn-next::before{margin-right:11px}
+
+/* アプリのストアは2つ(App Store と Google Play)。札を横に並べる */
+.sh-stores{margin:0;display:flex;flex-wrap:wrap;gap:.75rem}
+.sh-stores .btn{min-height:3.6rem;display:inline-flex;align-items:center}
+.sh-appnote{margin:0;font-size:var(--s-small);color:var(--on-navy);line-height:1.9}

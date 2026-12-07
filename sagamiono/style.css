@@ -109,7 +109,9 @@ main > section{padding-block:var(--gap)}
   min-height:62svh;display:flex;align-items:flex-end;padding-block:clamp(4rem,12vw,9rem) clamp(2.5rem,5vw,4rem)}
 .hero-big{min-height:84svh}
 .hero-s{min-height:46svh}
-.hero-bg{position:absolute;inset:0}
+/* 中の写真は animation:slow でゆっくり拡大する(402px まで)。**枠で切らないと
+   スマホで横に 6px はみ出す**(2026-12-07 今井「スマホUIが少しずれている」)。 */
+.hero-bg{position:absolute;inset:0;overflow:hidden}
 .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
   transition:opacity 1.4s ease-in-out;animation:slow 26s ease-in-out infinite alternate}
 .hero-bg img.on{opacity:1}
@@ -212,7 +214,11 @@ main > section{padding-block:var(--gap)}
 .facts dt{font-size:var(--s-small);color:var(--muted);min-width:7rem;flex:0 0 auto}
 .facts dd{margin:0;font-family:var(--disp);font-weight:var(--w-disp);font-size:var(--s-lead);line-height:1.4;
   word-break:keep-all;overflow-wrap:normal;white-space:nowrap}
-.facts-wide{grid-template-columns:repeat(auto-fit,minmax(23rem,1fr));gap:.3rem 3rem}
+/* 2本並びの表。**23rem をそのまま下限にすると、画面がそれより狭いときに
+   列が枠からはみ出す**(390px の画面で列が 368px になり、左右の余白を足すと
+   収まらない。2026-12-07 今井「スマホUIが少しずれている」)。
+   min(23rem,100%) で「狭いときは枠の幅まで」と書く。 */
+.facts-wide{grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr));gap:.3rem 3rem}
 
 /* == 湯の道の予告 == */
 .teaser{background:var(--navy);color:var(--white)}
@@ -1872,7 +1878,7 @@ p,dd,li{overflow-wrap:anywhere}
   .hero-split .hero-mascot{position:static;justify-self:end;margin:-1rem 1rem 0 0}
   .hero-split .hero-mascot .hm-img{height:7rem}
   .yusec{gap:2rem;justify-items:start}
-  .yusec-body{grid-template-columns:1fr;gap:1.5rem}
+  .yusec-body{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .yusec-h{font-size:var(--s-head)}
   .use-in{grid-template-columns:1fr;gap:1.75rem}
   .use-rev .use-in{grid-template-columns:1fr}
@@ -1894,7 +1900,9 @@ p,dd,li{overflow-wrap:anywhere}
 .fc-face{inline-size:5.2rem;margin-block-end:-.6rem}
 .fc-i{padding:.95rem .5rem;font-size:var(--s-small);letter-spacing:.12em}
 .fc-n{font-size:11px}
-body:has(.fcta) .totop{inset-inline-end:10.5rem}
+/* 柱が太くなったぶん「上へ」も左にずらす。**スマホは別**(柱が下の帯になるので、
+   ここでずらすと「上へ」が画面の真ん中に浮いてしまう。2026-12-07) */
+@media (min-width:641px){ body:has(.fcta) .totop{inset-inline-end:10.5rem} }
 @media (max-width:640px){
   .fcta{inline-size:auto}
   .fc-face{inline-size:3.4rem}
@@ -1918,3 +1926,20 @@ body:has(.fcta) .totop{inset-inline-end:10.5rem}
 .sh-stores{margin:0;display:flex;flex-wrap:wrap;gap:.75rem}
 .sh-stores .btn{min-height:3.6rem;display:inline-flex;align-items:center}
 .sh-appnote{margin:0;font-size:var(--s-small);color:var(--on-navy);line-height:1.9}
+
+/* ── 湯の節が、スマホで横に 26px はみ出していた ──────────────
+   2026-12-07 今井「スマホUIが少しずれている。おそらく動画の部分」。
+   元の原因は上の `.facts-wide` の 23rem だが、`.yusec` と `.yusec-body` は
+   display:grid なのに列を書いていなかったので、**はみ出しがそのまま
+   列の幅として扱われ、動画まで一緒に外へ押し出されていた。**
+   グリッドの子は既定で min-width:auto(=中身より小さくならない)なので、
+   列も子も「0 まで縮めてよい」と書いて、はみ出しを外に伝えない。 */
+.yusec{grid-template-columns:minmax(0,1fr)}
+.yusec > *,.yusec-body > *{min-inline-size:0}
+
+/* ── 姉妹店のすぐ下にお知らせが続くところ ─────────────────
+   2026-12-07 今井「ここの間、少し余白が大きいかも」。
+   上の節の下の余白(88px)と、下の節の上の余白(130px)が重なって、
+   クリーム色だけの帯が 218px できていた。隣り合うときだけ詰める。 */
+.sister:has(+ .shirase){padding-block-end:clamp(2.25rem,4vw,3.25rem)}
+.sister + .shirase{padding-block-start:clamp(2.25rem,4vw,3.25rem)}

@@ -609,8 +609,90 @@ main > section{padding-block:var(--gap)}
 .coupon .submit:hover{background:var(--yu-deep)}
 .coupon .wired{font-size:var(--s-small);color:var(--on-navy);margin-top:.3rem}
 
+/* == 開業のお知らせ。2026-12-07 にメールの登録フォームをやめ、
+      アプリのボタンと電話の2つにした(今井の指示)。札の形は踏襲し、
+      右側にらくすけを立てる。 == */
+.coupon{position:relative}
+.sh-act{display:grid;gap:1rem;align-content:start}
+.sh-act .btn{justify-self:start;min-height:3.6rem;display:inline-flex;align-items:center}
+.sh-app{font-size:var(--s-lead)}
+.sh-soon{margin:0;color:var(--on-navy);line-height:1.9;border:1px dashed rgb(228 222 208 / .5);
+  padding:1rem 1.15rem}
+.sh-soon b{color:var(--white)}
+.sh-tel{margin:0;display:grid;gap:.4rem;justify-items:start}
+.sh-tel .btn-ghost{color:var(--white);border-color:var(--on-navy);gap:.9rem}
+.sh-tel .btn-ghost:hover,.sh-tel .btn-ghost:focus-visible{background:var(--navy-3)}
+.sh-num{font-family:var(--disp);font-weight:700;font-size:var(--s-lead);letter-spacing:.06em}
+.sh-telnote{font-size:var(--s-small);color:var(--on-navy)}
+.sh-mascot{position:absolute;inset-block-end:0;inset-inline-end:1.25rem;
+  inline-size:clamp(5rem,9vw,7.5rem);block-size:auto;pointer-events:none}
+@media (max-width:900px){
+  .sh-mascot{position:static;justify-self:end;inline-size:5rem;margin-block-start:.5rem}
+}
+
+/* == いつでも押せる呼び出し(電話・アプリ、あとで予約)。2026-12-07 ==
+   パソコンは右下の縦の柱、スマホは画面の下の帯。
+   下帯(.dock)と場所がぶつかるので、この柱を出す店では .dock を出していない。
+   消えないのが肝心(今井「フローティングで常にページに表示させる認識で」)。 */
+.fcta{position:fixed;z-index:48;inset-block-end:1.5rem;inset-inline-end:1.5rem;
+  display:grid;gap:.4rem;justify-items:stretch;inline-size:7rem}
+.fc-face{inline-size:4rem;block-size:auto;justify-self:center;margin-block-end:-.5rem}
+.fc-i{display:grid;justify-items:center;gap:.15rem;padding:.7rem .4rem;
+  text-decoration:none;font-family:var(--disp);font-weight:700;
+  font-size:var(--s-micro);letter-spacing:.14em;line-height:1.35;
+  border:1px solid var(--bengara);background:var(--white);color:var(--ink);
+  transition:background var(--t)}
+.fc-i:hover,.fc-i:focus-visible{background:var(--paper-2)}
+.fc-tel{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.fc-tel:hover,.fc-tel:focus-visible{background:var(--navy-3)}
+.fc-app{background:var(--yu);border-color:var(--yu);color:var(--white)}
+.fc-app:hover,.fc-app:focus-visible{background:var(--yu-deep)}
+.fc-book{background:var(--bengara);border-color:var(--bengara);color:var(--white)}
+.fc-n{font-family:var(--font);font-weight:400;font-size:10px;letter-spacing:.02em;
+  color:var(--on-navy);white-space:nowrap}
+/* らくすけは柱の頭に1人だけ。「上へ」にも顔があると2人になって散らかるので、
+   柱を出すページでは「上へ」を字だけの小さな札にして、柱の左に逃がす。 */
+body:has(.fcta) .totop{inset-inline-end:9rem;inline-size:3.2rem;padding:.55rem .3rem}
+body:has(.fcta) .totop img{display:none}
+@media (max-width:640px){
+  /* スマホは下の帯にする。電話とアプリを半分ずつ、予約が増えたら三等分 */
+  .fcta{inset:auto 0 0 0;inline-size:auto;gap:0;
+    grid-auto-flow:column;grid-auto-columns:1fr;align-items:stretch}
+  .fc-face{position:absolute;inset-block-end:calc(100% - .4rem);inset-inline-start:.6rem;
+    inline-size:2.9rem;margin:0}
+  .fc-i{padding:.8rem .4rem calc(.8rem + env(safe-area-inset-bottom,0px));
+    border-inline-width:0;border-block-end-width:0;font-size:var(--s-small)}
+  .fc-n{font-size:11px}
+  body:has(.fcta) .totop{inset-inline-end:.75rem;inline-size:3rem;
+    inset-block-end:calc(4.8rem + env(safe-area-inset-bottom,0px) + .6rem)}
+  body:has(.fcta){padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+}
+
 /* == フッター == */
 footer{background:var(--navy);padding-block:var(--gap)}
+/* ── ふつうのフッター(2026-12-07 作り直し)。
+   今井「通常のフッターメニューで良いよ。電話番号とか、利用規約、プライバシーポリシー
+   あたりが書いてあれば良い。余計なものはいらない。無駄にでかいし」。
+   前は紙色の1枚板に見出し・写真・らくすけ・ボタンが乗っていて、1画面ぶんあった。
+   いまは濃い地に、メニュー・住所と電話・規約・著作権表示だけ。 */
+footer.foot-s{padding-block:clamp(2.5rem,5vw,3.5rem) clamp(2rem,4vw,2.75rem);
+  color:var(--on-navy);font-size:var(--s-small)}
+.foot-s .wrap{display:grid;gap:1.4rem}
+.foot-nav{display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;
+  padding-block-end:1.4rem;border-block-end:1px solid rgb(228 222 208 / .18)}
+.foot-nav a{color:var(--white);text-decoration:none;font-weight:700;letter-spacing:.08em}
+.foot-nav a:hover,.foot-nav a:focus-visible{text-decoration:underline}
+.foot-info{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline}
+.foot-info p{margin:0}
+.foot-addr .sep{opacity:.5;margin-inline:.7rem}
+.foot-tel a{color:var(--white);font-family:var(--disp);font-weight:700;
+  font-size:var(--s-lead);letter-spacing:.06em;text-decoration:none}
+.foot-tel a:hover,.foot-tel a:focus-visible{text-decoration:underline}
+.foot-legal{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.foot-legal a{color:var(--on-navy)}
+.foot-s .imprint{grid-column:auto;margin:0;color:var(--on-navy);opacity:.75;
+  font-size:var(--s-micro);line-height:1.8}
+.foot-s .foot-cr{margin:0}
 .card{background:var(--paper);color:var(--ink);width:100%;
   padding:clamp(2rem,4vw,3.5rem);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem)}
 .card h2{font-size:var(--s-sub);margin-bottom:1rem}
@@ -1338,7 +1420,10 @@ p,dd,li{overflow-wrap:anywhere}
 /* ── 節の間合い。山場(湯)の前後だけ大きく、情報(料金・行き方)は詰める ── */
 .yu-big{padding-block:clamp(7rem,14vw,14rem)}
 .iki,.bands,.ryokin,.news,.faq{padding-block:clamp(3.5rem,6vw,6rem)}
-.three{padding-block-start:clamp(3rem,5vw,5rem)}
+.osum-intro{padding-block:clamp(3rem,5vw,5rem) clamp(1rem,2vw,2rem)}
+/* トップの質問の節。「質問をぜんぶ見る」は答えの列の下に置く(2026-12-07 先方要望#17) */
+.qa-more{grid-column:6/span 7;margin-block-start:1.75rem}
+@media (max-width:900px){ .qa-more{grid-column:1/-1} }
 
 /* ── トップの湯の節。見出しだけ縦書き(パソコンのみ・1画面に1か所) ──
    **日本語のページだけ。**英語に縦書きを掛けると、1文字ずつ縦に倒れて読めなくなる
@@ -1350,6 +1435,8 @@ p,dd,li{overflow-wrap:anywhere}
     block-size:auto;max-block-size:none}
   body:not(.en) .yu-in > :not(h2){grid-column:1}
   .yu-lead{margin-top:0}
+  /* 通し番号を置いた節だけ、リードとのあいだを少し空ける */
+  .yu-in .osum-no + h2 + .yu-lead,.yu-in .osum-no ~ .yu-lead{margin-top:.25rem}
 }
 .yu-bg img,.yu-bg video{opacity:.28}
 .yu3{gap:0;border-block-start:1px solid rgb(228 222 208 / .25)}
@@ -1426,6 +1513,19 @@ p,dd,li{overflow-wrap:anywhere}
   .fuda dd{font-size:var(--s-body)}
 }
 .lead2 .fudas{margin-top:0}
+/* ── 横書きの札(日本語)。2026-12-07 ──
+   縦書きだと「¥880〜」「10:00 – 23:00」が1字ずつ倒れて読めなかった。
+   札の形(生成りの地・弁柄の枠・上の吊り穴)は残し、中身だけ横に寝かせる。
+   幅は中身で決める(時刻は折らない)。 */
+.fudas-yoko .fuda{writing-mode:horizontal-tb;min-height:0;
+  min-inline-size:7.5rem;padding:1.85rem 1.1rem 1rem;text-align:center}
+.fudas-yoko .fuda dt{margin:0 0 .4rem;letter-spacing:.18em}
+.fudas-yoko .fuda dd{text-orientation:mixed;white-space:nowrap;letter-spacing:.02em;
+  font-size:var(--s-lead);line-height:1.25}
+@media (max-width:640px){
+  .fudas-yoko .fuda{min-inline-size:6rem;padding:1.6rem .8rem .85rem}
+  .fudas-yoko .fuda dd{font-size:var(--s-body)}
+}
 /* 英語の木札は横書き。縦書きにすると "Weekdays" が1文字ずつ縦に倒れて読めない
    (2026-12-03)。札の作り(生成りの地・弁柄の枠・吊り穴)はそのまま。 */
 .fudas-h .fuda{writing-mode:horizontal-tb;min-height:0;min-inline-size:8.5rem;
@@ -1438,38 +1538,50 @@ p,dd,li{overflow-wrap:anywhere}
 
 
 
-/* ── トップの3つの使い方。交互の繰り返しをやめ、組み方を変える ──
-   1枚目: 写真7・文5の非対称(写真は 4:5 に切る)
-   2枚目: 21:9 の横長を画面幅いっぱい、その下に狭い本文カラム
-   3枚目: 文5・写真7、写真は湯面と木の縁だけを大きく切る */
-.three .band{width:min(100% - var(--g)*2,var(--w-wide));padding-inline:0;gap:clamp(2rem,5vw,5rem)}
-/* 写真の大きさは3枚そろえる。1枚目だけ 4:5 の縦長で、高さが他の倍ちかくあり、
-   並べたときに揃って見えなかった(2026-12-03 に今井が指摘)。
-   組み方の違い(7:5 / 幅いっぱい / 5:7)は残す。 */
-.three .band:nth-of-type(1){grid-template-columns:7fr 5fr;align-items:center}
-.three .band:nth-of-type(1) .band-fig img{aspect-ratio:3/2;object-position:50% 62%}
-/* 2枚目も、ほかと同じ 7:5 の組み方・同じ 3:2 の写真にする。
-   ここだけ 21:9 を幅いっぱいに敷いていて、3枚のうち1枚だけ横長だった
-   (2026-12-03 に今井が指摘)。写真の左右は 2枚目だけ入れ替える(.band-alt)。 */
-.three .band:nth-of-type(2){grid-template-columns:7fr 5fr;align-items:center;
-  width:min(100% - var(--g)*2,var(--w-wide));padding-block:clamp(2rem,4vw,3.5rem)}
-.three .band:nth-of-type(2) .band-fig img{aspect-ratio:3/2;object-position:50% 55%}
-/* 本文は真ん中に寄せず、**ほかの節と同じ左端**に置く。中央寄せの狭い段にすると、
-   上の見出しや次の節と左端が食い違って見える(2026-12-03 に今井が指摘)。
-   読みやすい字数は .band-txt > p の max-width が持っている。 */
-.three .band:nth-of-type(2) .band-txt{width:min(100% - var(--g)*2,var(--w-wide));
-  margin:clamp(1.5rem,3vw,2.25rem) auto 0}
-/* 3枚目は写真を左に戻す。2枚目を同じ組み方にしたことで、2枚目と3枚目が
-   どちらも「文=左・写真=右」になり、並びが崩れて見えた(2026-12-03)。
-   左右の入れ替えは2枚目だけ(.band-alt)にして、左→右→左 で交互にする。 */
-.three .band:nth-of-type(3){grid-template-columns:7fr 5fr;align-items:center}
-.three .band:nth-of-type(3) .band-fig img{aspect-ratio:3/2;object-position:30% 70%}
-.band-fig img{aspect-ratio:auto}
-.band-txt h3{font-size:var(--s-sub);letter-spacing:.12em;margin-bottom:1.25rem}
+/* ── トップのおすすめ。3本を1つの節に詰めていたのを、節そのものを3つに分けた
+   (2026-12-07、今井の指示「1つのセクションじゃなくて3セクションに分けても良い」)。
+   1つの節に見出しが3つ並ぶと、どこまでが1つの話か分からなかった。
+   いまは 其の一／其の二／其の三 が節の頭に立ち、地の色が一段おきに替わる。 */
+/* ── おすすめを、湯の節と同じ大きさで見せる(2026-12-07 今井の指示
+      「お湯セクションは、こんなセクションと動画が既にあるからそれで良くて、
+        そのクオリティでくつろぎとサービスもある感じ」)。
+   其の一=湯の節(動画つき)、其の二=くつろぎ(カプセル+4階ラウンジ)、
+   其の三=サービス(お食事処+あかすり)。帯のほう(.osum)は湘南台が使い続ける。 */
+.osum-big{border-block-start:1px solid rgb(228 222 208 / .16)}
+/* 暗い地の上の通し番号。弁柄のままだと沈んで読めない(2026-12-07)。
+   .osum-no より後に書くこと(あとの指定が勝つ)。 */
+.yu-in .osum-no,.osum-no.osum-no-d{color:var(--on-navy);display:flex;
+  align-items:baseline;flex-wrap:wrap;margin-block-end:1.25rem}
+.yu-in .osum-no span::after,.osum-no.osum-no-d span::after{background:var(--on-navy)}
+.yu-in .osum-no em,.osum-no.osum-no-d em{font-style:normal;color:var(--white);
+  font-family:var(--disp);font-size:var(--s-lead);letter-spacing:.26em;
+  margin-inline-start:1.25rem}
+.yu2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1000px){ .yu2{grid-template-columns:1fr} }
+/* 暗い地の上の木札。生成りのままでよい(暗がりに木札が下がって見える) */
+.yu-big .fudas{margin-block:2.5rem 1rem}
+/* 「正式な料金は開業前に」の一行 */
+.price-soon{margin:0 0 1.25rem;font-size:var(--s-small);line-height:1.9;color:var(--muted)}
+.yu-big .price-soon{color:var(--on-navy)}
+/* 「正式な料金は開業前に」は短い一行なので、語の途中で折らない。
+   auto-phrase は対応していないブラウザでは無視されるだけで、害はない。 */
+.price-soon-s{max-width:46ch;word-break:auto-phrase;line-break:strict}
+
+.osum{padding-block:clamp(3rem,6vw,5.5rem)}
+.osum-2{background:var(--white)}
+.osum-head{margin-block-end:clamp(1.5rem,3vw,2.5rem)}
+/* 通し番号。弁柄の細い横線を右に引いて、見出しの前置きだと分かるようにする */
+.osum-no{margin:0 0 .6rem;font-family:var(--disp);font-size:var(--s-small);
+  letter-spacing:.34em;color:var(--bengara)}
+.osum-no span::after{content:"";display:inline-block;inline-size:3rem;block-size:1px;
+  background:var(--bengara);margin-inline-start:1rem;vertical-align:.35em}
+.osum .band{width:min(100% - var(--g)*2,var(--w-wide));padding-inline:0;padding-block:0;
+  grid-template-columns:7fr 5fr;align-items:center;gap:clamp(2rem,5vw,5rem)}
+.osum .band-fig img{aspect-ratio:3/2}
+.osum #os-1 .band-fig img,.osum .band-fig img{object-position:50% 60%}
 @media (max-width:1000px){
-  .three .band:nth-of-type(n){display:block}
-  .three .band .band-txt{margin-top:1.75rem}
-  .three .band:nth-of-type(1) .band-fig img{aspect-ratio:4/5;max-block-size:70svh;width:100%;object-fit:cover}
+  .osum .band{display:block}
+  .osum .band-txt{margin-block-start:1.75rem}
 }
 
 /* ── 番頭の吹き出し(らくすけ) ──

@@ -375,7 +375,8 @@ main > section{padding-block:var(--gap)}
 .yu3i h3{font-size:var(--s-lead);margin-bottom:.9rem}
 .yu3i p{color:var(--on-navy);font-size:var(--s-small);line-height:1.9}
 .yu3i b{color:var(--white)}
-.yu-act{margin-top:2.5rem}
+.yu-act{margin-top:2.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 2.5rem}
+@media (max-width:560px){ .yu-act{gap:.9rem 1.5rem} }
 
 .ysec-jo{background:var(--white)}
 .jo{font-family:var(--disp);font-weight:700;font-size:clamp(1.75rem,4.4vw,3.4rem);line-height:1.5;letter-spacing:.04em}
@@ -1552,22 +1553,29 @@ p,dd,li{overflow-wrap:anywhere}
    「料金｜¥3,300〜」のような名前と値の表を、縦長の札にする。
    上に吊り穴、枠は弁柄の細線、字は縦書き。中身の文字は変えない。 */
 /* == 値段と、時刻や場所を、同じ見た目にしない(2026-12-07) ==
-   今井「値段と時間が同じ UI だから見づらい。トップページとそれぞれのページ」。
-   木札が横に4枚並び、¥880 も 15:00 も「4階」も同じ札だったので、
-   どれが値段なのか一目で分からなかった。
-   **お金だけを札にする。**時刻・階・名前は札をやめ、札の下に小さく敷く。
+   今井「値段と時間が同じ UI だから見づらい」→ お金だけを木札にした。
+   そのあと「値段だけ浮いてない？ チェックアウトとかの文字も小さいし」。
+   **札を下に置くのではなく、同じ1列に並べる。**札が1枚だけのときに、
+   まわりが空いて取り残されて見えていた。時刻や階は、枠と地を持たないだけで
+   **札と同じ高さ・同じ組み方**(上に小さな名前、下に明朝の中身)にして、
+   1本の帯として読めるようにする。枠があるかどうかだけが、お金とそれ以外の差。
    振り分けは build.py の facts_dl が「¥ か 円 が入っているか」で見る。 */
-.fudawrap{margin:2rem 0 2.25rem}
+.fudawrap{display:flex;flex-wrap:wrap;align-items:stretch;gap:.9rem;
+  margin:2rem 0 2.25rem}
 .fudawrap .fudas{margin:0}
-.finfo{display:flex;flex-wrap:wrap;gap:.35rem 2rem;margin:1.1rem 0 0;padding:0}
-.finfo > div{display:flex;align-items:baseline;gap:.6rem}
-.finfo dt{margin:0;font-size:var(--s-micro);color:var(--muted);letter-spacing:.14em}
-.finfo dd{margin:0;font-size:var(--s-small);letter-spacing:.04em}
+.finfo{display:flex;flex-wrap:wrap;align-items:stretch;gap:.9rem;margin:0;padding:0}
+.finfo > div{display:grid;align-content:center;justify-items:center;gap:.5rem;
+  min-inline-size:7.5rem;padding:1.1rem .9rem}
+.finfo dt{margin:0;font-size:var(--s-micro);color:var(--muted);letter-spacing:.2em;line-height:1.4}
+.finfo dd{margin:0;font-family:var(--disp);font-weight:700;font-size:var(--s-body);
+  letter-spacing:.06em;line-height:1.3}
 /* 暗い節(湯・くつろぎ・サービス)の上では、字の色を起こす */
-.yu-in .finfo dt,.ysec-dark .finfo dt{color:var(--on-navy);opacity:.7}
+.yu-in .finfo dt,.ysec-dark .finfo dt{color:var(--on-navy);opacity:.72}
 .yu-in .finfo dd,.ysec-dark .finfo dd{color:var(--on-navy)}
-.fudawrap + .price-soon-s{margin-top:1rem}
-@media (max-width:560px){ .finfo{gap:.3rem 1.25rem} }
+@media (max-width:640px){
+  .fudawrap,.finfo{gap:.55rem}
+  .finfo > div{min-inline-size:6.5rem;padding:.9rem .6rem}
+}
 
 .fudas{display:flex;flex-wrap:wrap;gap:.9rem;margin:2rem 0 2.25rem;padding:0}
 .fuda{position:relative;display:block;writing-mode:vertical-rl;margin:0;

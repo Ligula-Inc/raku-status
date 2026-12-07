@@ -1785,16 +1785,16 @@ p,dd,li{overflow-wrap:anywhere}
 /* ── 頭。左に文、右に写真 ───────────────────────────────── */
 .hero.hero-split{position:relative;display:grid;align-items:stretch;
   grid-template-columns:var(--hero-split) 1fr;background:var(--white);color:var(--ink);
-  min-block-size:100svh;padding:0}
+  min-block-size:calc(100svh - 7.5rem);padding:0}
 /* 頭の写真は入れ替わる(3枚)。重ねて置かないと縦に並んでしまう */
 .hs-ph img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease-in-out;
   animation:slow 26s ease-in-out infinite alternate}
 .hs-ph img.on,.hs-ph img:only-of-type{opacity:1}
 .hero.hero-split h1,.hero.hero-split .hs-lede{text-shadow:none}
 .hs-left{display:flex;flex-direction:column;justify-content:center;align-items:center;
-  gap:clamp(1.75rem,3vw,2.5rem);padding:clamp(6rem,10vh,8rem) clamp(1.5rem,3vw,2.5rem) 3rem;text-align:center}
+  gap:clamp(1.25rem,2.2vw,2rem);padding:clamp(2.5rem,5vh,4rem) clamp(1.5rem,3vw,2.5rem) clamp(2rem,4vh,3rem);text-align:center}
 .hero-split .hs-copy{writing-mode:vertical-rl;font-family:var(--disp);font-weight:var(--w-disp);
-  font-size:clamp(1.5rem,2.6vw,2.4rem);letter-spacing:.3em;line-height:1.7;margin:0}
+  font-size:clamp(1.4rem,2.2vw,2.1rem);letter-spacing:.2em;line-height:1.55;margin:0}
 .hero-split .hs-lede{font-family:var(--disp);font-size:var(--s-small);line-height:2.2;letter-spacing:.08em;margin:0}
 .hero-split .hs-left .act{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin:0}
 .hero-split .hs-meta{font-size:var(--s-micro);color:var(--muted);line-height:2;
@@ -1845,7 +1845,7 @@ p,dd,li{overflow-wrap:anywhere}
 .usewrap{padding-block:var(--gap)}
 .use-head{text-align:center}
 .use-head .sec-note{margin-top:1.1rem;color:var(--muted)}
-.use{display:block;margin-block-start:clamp(4rem,8vw,6.5rem)}
+.use{display:block;margin-block-start:clamp(3rem,5.5vw,4.5rem)}
 .use-in{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
 .use-rev .use-fig{order:2}
 .use-rev .use-in{grid-template-columns:1fr 1.25fr}
@@ -1878,3 +1878,74 @@ p,dd,li{overflow-wrap:anywhere}
   .use-rev .use-in{grid-template-columns:1fr}
   .use-rev .use-fig{order:0}
 }
+
+/* ── 節ごとに、スクロールがちょっと止まる ────────────────
+   2026-12-07 今井。参考に見せてもらったページは **1回の操作で1画面ずつ送る**
+   作り(wheel を横取りして JS で滑らせる)だった。ここではそこまでやらず、
+   **ブラウザの scroll-snap を proximity(近ければ寄る)で使う。**
+   理由:
+     ・らくの節は高さがばらばらで、全部を 100svh にすると縦に伸びる
+       (12/07 に「縦に長い」と言われて短くしたばかり)
+     ・mandatory だと、画面より高い節の途中が飛ばされて読めなくなる
+     ・wheel の横取りは、トラックパッドとスマホで挙動が割れる
+   proximity なら、節の切れ目の近くで指を離したときだけ吸い付く。
+   節の途中で止めたいときは、そのまま止まる。
+
+   **相模大野のトップだけ**に効かせる。目印は分割した頭(.hero-split)。
+   動きを減らす設定の人には効かせない。 */
+/* **触る画面だけ。**マウスのある画面は site.js が受け持つ。
+   両方を効かせると、JS が滑らせた先を CSS の吸い付きが引き戻して、上に戻れなくなる
+   (2026-12-07 に実測。ホイールを上に回しても同じ位置から動かなくなった)。 */
+@media (prefers-reduced-motion:no-preference) and (hover:none) and (pointer:coarse){
+  html:has(.hero-split){scroll-snap-type:y proximity;
+    /* 貼り付くナビ(.sitenav 約 75px)のぶんだけ手前で止める */
+    scroll-padding-block-start:5rem}
+  html:has(.hero-split) .hero-split,
+  html:has(.hero-split) .yusec,
+  html:has(.hero-split) .use,
+  html:has(.hero-split) #news,
+  html:has(.hero-split) .iki,
+  html:has(.hero-split) .sister,
+  html:has(.hero-split) .shirase{scroll-snap-align:start}
+  /* ナビが貼り付かない幅(640px 以下)では、手前で止める必要がない */
+  @media (max-width:640px){ html:has(.hero-split){scroll-padding-block-start:0} }
+}
+/* 吸い付きを切った画面でも、この値は使う。site.js が読んで、
+   滑らせる先をナビのぶんだけ手前にずらす。 */
+html:has(.hero-split){scroll-padding-block-start:5rem}
+@media (max-width:640px){ html:has(.hero-split){scroll-padding-block-start:0} }
+
+/* ── 字だけのお知らせ。**小さく。**(2026-12-07 今井「お知らせは基本文字情報だけでOK」)
+   写真が無いのに写真ありの寸法(最低 320px・左右2段)のままだと、
+   右半分が空いた大きな箱になる。 */
+.bnrs:not(:has(.bn-img)){padding-block:clamp(1.1rem,2vw,1.75rem)}
+.bn-in:not(:has(.bn-img)){grid-template-columns:1fr;min-height:0}
+.bn-in:not(:has(.bn-img)) .bn-tx{padding:clamp(1rem,1.8vw,1.5rem) clamp(1.1rem,2.2vw,1.9rem);gap:.45rem}
+.bn-in:not(:has(.bn-img)) .bn-tx h3{font-size:clamp(1rem,1.7vw,1.3rem)}
+.bn-in:not(:has(.bn-img)) .bn-lead{font-size:var(--s-small);line-height:1.9}
+.bn-in:not(:has(.bn-img)) .bn-foot{margin-top:.2rem}
+
+/* ── 右下の柱。**もう少し大きく**(2026-12-07 今井) ──────────── */
+.fcta{inline-size:8.5rem;gap:.5rem}
+.fc-face{inline-size:5.2rem;margin-block-end:-.6rem}
+.fc-i{padding:.95rem .5rem;font-size:var(--s-small);letter-spacing:.12em}
+.fc-n{font-size:11px}
+body:has(.fcta) .totop{inset-inline-end:10.5rem}
+@media (max-width:640px){
+  .fcta{inline-size:auto}
+  .fc-face{inline-size:3.4rem}
+  .fc-i{padding:1rem .4rem calc(1rem + env(safe-area-inset-bottom,0px));font-size:var(--s-body)}
+  .fc-n{font-size:12px}
+}
+
+/* 字だけの帯では、矢印が文の上にかぶる(写真が無いので逃げ場が無い)。
+   下の点の行に、小さくして逃がす。 */
+.bnrs:not(:has(.bn-img)) .bn-arw{width:28px;height:28px;top:auto;bottom:-2px;transform:none;
+  background:transparent;border-color:var(--line)}
+.bnrs:not(:has(.bn-img)) .bn-arw::before{width:7px;height:7px;
+  border-top-color:var(--muted);border-right-color:var(--muted)}
+.bnrs:not(:has(.bn-img)) .bn-arw:hover{background:var(--paper-2)}
+.bnrs:not(:has(.bn-img)) .bn-prev{left:auto;right:50%;margin-inline-end:3.6rem}
+.bnrs:not(:has(.bn-img)) .bn-prev::before{margin-left:11px}
+.bnrs:not(:has(.bn-img)) .bn-next{right:auto;left:50%;margin-inline-start:3.6rem}
+.bnrs:not(:has(.bn-img)) .bn-next::before{margin-right:11px}

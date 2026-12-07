@@ -415,3 +415,124 @@ const SIGNUP_TO = "";
     if (btn) { btn.focus(); }
   });
 })();
+
+/* ── 節ごとに、スクロールがちょっと止まる ─────────────────
+   2026-12-07 今井が見せてくれたページと同じ作り。
+   マウスホイールと矢印キーを受けて、**次の節の頭まで滑らせる。**
+
+   なぜ CSS の scroll-snap だけにしなかったか:
+     proximity は「近ければ寄る」なので、効く節と効かない節が出た(実測)。
+     mandatory は、画面より高い節(湯の節は 1700px ある)の途中が読めなくなる。
+   ここでは **節と節のあいだを「区間」として扱い、区間の中はふつうに流す。**
+   区間を読み終えたところで、次の節の頭へ滑る。暖簾やお知らせの帯のような
+   短い塊も、1つの区間として数える(飛ばさない)。
+
+   触る画面(スマホ・タブレット)ではホイールが無いので、何もしない。
+   CSS 側の scroll-snap(proximity)がゆるく受け持つ。 */
+(function () {
+  /* **相模大野のトップだけ。**目印は左右に分けた頭(.hero-split)。
+     湘南台のトップや、ほかのページでは動かない。 */
+  if (!document.querySelector('.hero-split')) { return; }
+  var stops = [].slice.call(document.querySelectorAll(
+    '.hero-split, main > section, main > nav, main > article, .usewrap .use'
+  )).filter(function (el) {
+    var r = el.getBoundingClientRect();
+    return r.height > 60 && r.width > 0;
+  }).sort(function (a, b) {
+    return (a.getBoundingClientRect().top) - (b.getBoundingClientRect().top);
+  });
+  if (stops.length < 2) { return; }
+
+  var touch = window.matchMedia('(hover: none) and (pointer: coarse)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var vh = function () { return window.innerHeight; };
+
+  /* 貼り付くナビのぶんだけ手前で止める。CSS の scroll-padding と合わせる */
+  function chrome() {
+    var v = getComputedStyle(document.documentElement).scrollPaddingTop;
+    var n = parseFloat(v);
+    return isNaN(n) ? 0 : n;
+  }
+  function topOf(el) {
+    return Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - chrome()));
+  }
+  /* いまの区間。stops[i] の頭から stops[i+1] の頭の手前まで */
+  function index() {
+    var y = window.scrollY + 2, i = 0;
+    for (var k = 0; k < stops.length; k++) { if (topOf(stops[k]) <= y) { i = k; } }
+    return i;
+  }
+  function regionBottom(i) {
+    return i + 1 < stops.length ? topOf(stops[i + 1]) : document.documentElement.scrollHeight;
+  }
+
+  var animating = false, quietUntil = 0, innerUntil = 0, lastWheel = 0;
+
+  function glide(y) {
+    var max = document.documentElement.scrollHeight - vh();
+    y = Math.max(0, Math.min(max, Math.round(y)));
+    if (reduce.matches) { window.scrollTo(0, y); return; }
+    var from = window.scrollY, dist = y - from;
+    if (!dist) { return; }
+    var dur = Math.min(900, 520 + Math.abs(dist) * 0.2);
+    var t0 = performance.now();
+    animating = true;
+    var step = function (now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      window.scrollTo(0, from + dist * e);
+      if (t < 1) { requestAnimationFrame(step); }
+      else { animating = false; quietUntil = performance.now() + 140; }
+    };
+    requestAnimationFrame(step);
+  }
+
+  function go(i) {
+    if (i < 0 || i >= stops.length) { return; }
+    glide(topOf(stops[i]));
+  }
+
+  window.addEventListener('wheel', function (e) {
+    if (touch.matches || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { return; }
+    var now = performance.now();
+    var gap = now - lastWheel; lastWheel = now;
+    if (animating) { e.preventDefault(); return; }
+    /* トラックパッドは指を離したあとも流れ続ける。止まるまで食べる */
+    if (now < quietUntil) { e.preventDefault(); if (gap < 140) { quietUntil = now + 140; } return; }
+    var dir = e.deltaY > 0 ? 1 : (e.deltaY < 0 ? -1 : 0);
+    if (!dir) { return; }
+    var delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh() : 1);
+    var i = index();
+    /* この区間にまだ読んでいないところが残っていれば、ふつうに流す */
+    var rest = dir > 0 ? (regionBottom(i) + chrome() - vh()) - window.scrollY
+                       : window.scrollY - topOf(stops[i]);
+    if (rest > 2) {
+      if (Math.abs(delta) > rest) { e.preventDefault(); window.scrollBy(0, dir * rest); }
+      innerUntil = now + 160;
+      return;
+    }
+    var next = i + dir;
+    if (next < 0 || next >= stops.length) { return; }
+    e.preventDefault();
+    /* 同じひと振りで区間の端に着いたときは、次のひと振りを待つ */
+    if (now < innerUntil) { innerUntil = now + 160; return; }
+    go(next);
+  }, { passive: false });
+
+  window.addEventListener('keydown', function (e) {
+    if (touch.matches || e.altKey || e.ctrlKey || e.metaKey) { return; }
+    if (e.target.closest && e.target.closest('input, textarea, select, summary, button, [contenteditable]')) { return; }
+    var dir = 0;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { dir = 1; }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { dir = -1; }
+    else { return; }
+    if (animating) { e.preventDefault(); return; }
+    var i = index();
+    var rest = dir > 0 ? (regionBottom(i) + chrome() - vh()) - window.scrollY
+                       : window.scrollY - topOf(stops[i]);
+    if (rest > 2) { return; }
+    if (i + dir < 0 || i + dir >= stops.length) { return; }
+    e.preventDefault();
+    go(i + dir);
+  });
+})();

@@ -1906,8 +1906,15 @@ p,dd,li{overflow-wrap:anywhere}
 @media (max-width:640px){
   .fcta{inline-size:auto}
   .fc-face{inline-size:3.4rem}
-  .fc-i{padding:1rem .4rem calc(1rem + env(safe-area-inset-bottom,0px));font-size:var(--s-body)}
-  .fc-n{font-size:12px}
+  /* 下の帯。**字は大きいまま、上下の詰めだけ薄くする**(2026-12-07 今井
+     「ちょっと縦に長いかも」。73px → 58px)。親指で押す帯なので、
+     押せる高さ(48px 以上)は残す。 */
+  .fc-i{padding:.6rem .4rem calc(.6rem + env(safe-area-inset-bottom,0px));
+    font-size:var(--s-body);line-height:1.4;gap:.1rem}
+  .fc-n{font-size:11px;line-height:1.35}
+  /* 帯が低くなったぶん、ページの下の逃げと「上へ」も上げすぎない */
+  body:has(.fcta){padding-bottom:calc(3.8rem + env(safe-area-inset-bottom,0px))}
+  body:has(.fcta) .totop{inset-block-end:calc(3.8rem + env(safe-area-inset-bottom,0px) + .6rem)}
 }
 
 /* 字だけの帯では、矢印が文の上にかぶる(写真が無いので逃げ場が無い)。

@@ -1421,6 +1421,29 @@ p,dd,li{overflow-wrap:anywhere}
 .yu-big{padding-block:clamp(7rem,14vw,14rem)}
 .iki,.bands,.ryokin,.news,.faq{padding-block:clamp(3.5rem,6vw,6rem)}
 .osum-intro{padding-block:clamp(3rem,5vw,5rem) clamp(1rem,2vw,2rem)}
+/* おすすめの前置きの3つのボタン(2026-12-07)。
+   今井「お湯、くつろぎ、サービスの3つをボタンにして、それぞれのセクションに
+   移動できるようにしてほしい」。飛び先は同じページの #yu / #os-2 / #os-3。
+   ページの上に貼りつくヘッダーのぶんは [id]{scroll-margin-top} が既に見ているので、
+   節の頭がヘッダーに隠れることはない。 */
+.osum-pick{margin-block-start:clamp(1.5rem,3vw,2.5rem);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,1.2vw,1rem)}
+.opk{display:grid;justify-items:center;align-content:center;gap:.5rem;
+  padding:clamp(1.1rem,2.2vw,1.7rem) .5rem;text-decoration:none;
+  border:1px solid var(--bengara);background:var(--white);color:var(--ink);
+  transition:background var(--t),color var(--t)}
+.opk-no{font-family:var(--disp);font-size:var(--s-micro);letter-spacing:.2em;color:var(--bengara);
+  transition:color var(--t)}
+.opk-l{font-family:var(--disp);font-weight:700;letter-spacing:.1em;
+  font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.3}
+.opk:hover,.opk:focus-visible{background:var(--bengara);color:var(--white)}
+.opk:hover .opk-no,.opk:focus-visible .opk-no{color:var(--white)}
+@media (max-width:560px){
+  /* 細い画面では3つ横に並べると字が潰れるので、縦に積む */
+  .osum-pick{grid-template-columns:1fr}
+  .opk{grid-template-columns:auto 1fr;justify-items:start;align-items:baseline;
+    gap:.9rem;padding:.95rem 1.1rem}
+}
 /* トップの質問の節。「質問をぜんぶ見る」は答えの列の下に置く(2026-12-07 先方要望#17) */
 .qa-more{grid-column:6/span 7;margin-block-start:1.75rem}
 @media (max-width:900px){ .qa-more{grid-column:1/-1} }

@@ -1758,3 +1758,114 @@ p,dd,li{overflow-wrap:anywhere}
 @media (min-width:761px){
   .ky-in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   A案「静けさ」の組み方(2026-12-07 今井「トップの構成も静けさに寄せて」)
+   **相模大野だけ**。湘南台は これまでの組み(.hero-big / .yu-big / .osum)のまま。
+   色は一切変えていない。変えたのは「どこに何をどの大きさで置くか」だけ。
+
+   **写真の大きさはこの3つで決まる。ここを直せば全部動く。**
+     --hero-split  頭の左(文)の幅。残りが写真
+     --yu-mov      湯の節の動画の縦横比
+     --use-fig     01/02/03 の写真の縦横比
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --hero-split:38%;
+  --yu-mov:3/4;
+  --use-fig:3/2;
+}
+
+/* ── ラテンの小さな札。頭に短い横線を引く(A案の .label) ── */
+.en-label{display:flex;align-items:center;gap:.9rem;margin:0 0 1.6rem;
+  font-family:var(--en);font-weight:500;font-size:var(--s-small);
+  letter-spacing:var(--ls-en);color:var(--bengara)}
+.en-label span{inline-size:2.5rem;block-size:1px;background:currentColor;flex:none}
+.use-head .en-label{justify-content:center}
+
+/* ── 頭。左に文、右に写真 ───────────────────────────────── */
+.hero.hero-split{position:relative;display:grid;align-items:stretch;
+  grid-template-columns:var(--hero-split) 1fr;background:var(--white);color:var(--ink);
+  min-block-size:100svh;padding:0}
+/* 頭の写真は入れ替わる(3枚)。重ねて置かないと縦に並んでしまう */
+.hs-ph img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease-in-out;
+  animation:slow 26s ease-in-out infinite alternate}
+.hs-ph img.on,.hs-ph img:only-of-type{opacity:1}
+.hero.hero-split h1,.hero.hero-split .hs-lede{text-shadow:none}
+.hs-left{display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(1.75rem,3vw,2.5rem);padding:clamp(6rem,10vh,8rem) clamp(1.5rem,3vw,2.5rem) 3rem;text-align:center}
+.hero-split .hs-copy{writing-mode:vertical-rl;font-family:var(--disp);font-weight:var(--w-disp);
+  font-size:clamp(1.5rem,2.6vw,2.4rem);letter-spacing:.3em;line-height:1.7;margin:0}
+.hero-split .hs-lede{font-family:var(--disp);font-size:var(--s-small);line-height:2.2;letter-spacing:.08em;margin:0}
+.hero-split .hs-left .act{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin:0}
+.hero-split .hs-meta{font-size:var(--s-micro);color:var(--muted);line-height:2;
+  border-block-start:1px solid var(--line);padding-block-start:1rem;inline-size:100%;margin:0}
+.hs-meta b{font-family:var(--en);font-weight:500;font-size:var(--s-small);color:var(--ink);letter-spacing:.1em}
+.hs-ph{position:relative;overflow:hidden;margin:0;min-block-size:100%}
+.hs-ph img,.hs-ph video{inline-size:100%;block-size:100%;object-fit:cover}
+.hs-ph .sr{position:absolute}
+.hero-split .hs-ph .hero-cap,.hero-split .hs-ph .img-note{position:absolute;inset-inline-end:1rem;inset-block-end:.8rem;
+  margin:0;font-size:var(--s-micro);color:var(--white);text-shadow:0 0 6px rgba(0,0,0,.6)}
+.hs-scroll{position:absolute;inset-inline-start:1.25rem;inset-block-end:2.5rem;writing-mode:vertical-rl;
+  font-family:var(--en);font-size:var(--s-micro);letter-spacing:var(--ls-en);color:var(--muted)}
+.hero-split .hero-mascot{position:absolute;inset-inline-start:var(--hero-split);inset-block-end:0;z-index:2;
+  inline-size:clamp(6rem,10vw,9rem);margin-inline-start:1.5rem}
+
+/* ── 湯の節。暗い帯をやめて、明るい地に3つ並べる ────────── */
+.yusec{background:var(--paper-2);display:grid;grid-template-columns:1fr auto 1fr;
+  gap:clamp(2rem,5vw,4.5rem);align-items:center;
+  padding:var(--gap) clamp(1.5rem,5vw,4rem)}
+.yusec-mov{aspect-ratio:var(--yu-mov);overflow:hidden;justify-self:end;inline-size:min(100%,26rem)}
+.yusec-mov video{inline-size:100%;block-size:100%;object-fit:cover;display:block}
+.yusec-vt{writing-mode:vertical-rl;font-family:var(--disp);font-weight:var(--w-disp);
+  font-size:clamp(1.6rem,2.8vw,2.6rem);letter-spacing:.28em;line-height:2;white-space:nowrap;margin:0}
+.yusec-vt br{display:none}
+.yusec-body{max-inline-size:34rem}
+.yusec-lead{font-family:var(--disp);font-size:var(--s-lead);line-height:2.1;margin:0}
+.yusec-facts{margin:2.5rem 0;padding-block:1.4rem;
+  border-block:1px solid var(--line)}
+.yusec .yu3{display:grid;grid-template-columns:1fr;gap:1.6rem;margin-block:2rem}
+.yusec .yu3i{background:none;padding:0}
+.yusec .yu3i h3{font-size:var(--s-body);color:var(--bengara);margin-bottom:.4rem}
+.yusec .yu3i p{color:var(--muted);font-size:var(--s-small);line-height:2}
+.yusec .yu3i b{color:var(--ink);font-weight:700}
+.yusec .yu-act{margin-top:2rem}
+
+/* ── 3つの使い方。写真と文を左右交互に ──────────────────── */
+.usewrap{padding-block:var(--gap)}
+.use-head{text-align:center}
+.use-head .sec-note{margin-top:1.1rem;color:var(--muted)}
+.use{display:block;margin-block-start:clamp(4rem,8vw,6.5rem)}
+.use-in{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.use-rev .use-fig{order:2}
+.use-rev .use-in{grid-template-columns:1fr 1.25fr}
+.use-fig{margin:0}
+.use-fig figure,.use-fig img{margin:0}
+.use-fig .bandfig{aspect-ratio:var(--use-fig);overflow:hidden}
+.use-fig img{inline-size:100%;block-size:100%;object-fit:cover}
+/* Cormorant は既定が古い数字(0 と 1 が字に見える)。並びの数字に切り替える */
+.use-no{font-family:var(--en);font-weight:400;font-size:clamp(2.75rem,5vw,4rem);
+  line-height:1;color:var(--line);margin:0;
+  font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+.use-label{font-size:var(--s-micro);letter-spacing:.24em;color:var(--bengara);margin:.6rem 0 .2rem}
+.use-txt h3{font-size:var(--s-sub);letter-spacing:.2em;margin:.2rem 0 1.1rem}
+.use-body{color:var(--muted);font-size:var(--s-small);line-height:2.1;margin:0}
+.use-txt .fudawrap{margin-block:1.75rem 1.25rem}
+.use-act{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center}
+
+@media (max-width:900px){
+  .hero.hero-split{grid-template-columns:1fr;min-block-size:0}
+  .hs-ph{order:-1;aspect-ratio:4/3;min-block-size:0}
+  .hs-left{padding:clamp(2.5rem,7vw,4rem) var(--g) clamp(2.5rem,6vw,3.5rem)}
+  .hs-scroll{display:none}
+  /* 細い画面では、らくすけは文に重ねず、文の下にちょこんと座らせる */
+  .hero-split .hero-mascot{position:static;justify-self:end;inline-size:6rem;
+    margin:-1rem 1rem 0 0}
+  .yusec{grid-template-columns:1fr;gap:2rem;justify-items:start}
+  .yusec-mov{justify-self:stretch;inline-size:100%;aspect-ratio:4/3}
+  .yusec-vt{writing-mode:horizontal-tb;letter-spacing:var(--ls-disp);white-space:normal;
+    font-size:var(--s-head)}
+  .yusec-vt br{display:inline}
+  .use-in{grid-template-columns:1fr;gap:1.75rem}
+  .use-rev .use-in{grid-template-columns:1fr}
+  .use-rev .use-fig{order:0}
+}

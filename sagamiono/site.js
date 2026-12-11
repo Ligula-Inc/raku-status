@@ -415,3 +415,52 @@ const SIGNUP_TO = "";
     if (btn) { btn.focus(); }
   });
 })();
+
+/* ── 館内のお知らせの帯(2026-12-08) ───────────────────────────
+   **流すのは、入りきらないときだけ。**1件しかない日に延々と流れるのはうるさい。
+   幅に収まるなら止まったまま出す(CSS の既定が「止まっている」側)。
+   流す帯にだけ、止めるボタンを出す(WCAG 2.2.2。自動で動き続けるものには、
+   見えて、キーボードでも押せる止め方が要る。OS の「動きを減らす」は代わりにならない)。 */
+(function () {
+  var bands = [].slice.call(document.querySelectorAll('[data-tick]'));
+  if (!bands.length) return;
+
+  function measure(band) {
+    var win = band.querySelector('.tk-win');
+    var run = band.querySelector('.tk-run');
+    if (!win || !run) return;
+    // いったん止まった形に戻し、**折り返しだけ止めて**測る。
+    // 折り返したままだと scrollWidth が窓の幅と同じになり、永遠に「収まっている」になる。
+    band.classList.remove('go');
+    band.classList.add('tk-measure');
+    var over = run.scrollWidth > win.clientWidth + 1;
+    band.classList.remove('tk-measure');
+    band.classList.toggle('go', over);
+    var stop = band.querySelector('[data-tick-stop]');
+    if (stop) { stop.hidden = !over; }
+    if (!over) { band.classList.remove('hold'); }
+  }
+
+  bands.forEach(function (band) {
+    var stop = band.querySelector('[data-tick-stop]');
+    if (stop) {
+      // 文字が「とめる」と「うごかす」で入れ替わるので aria-pressed は付けない
+      // (付けると「押されている うごかす」と読み上げられて逆の意味になる)
+      stop.addEventListener('click', function () {
+        var held = band.classList.toggle('hold');
+        stop.textContent = held ? 'うごかす' : 'とめる';
+      });
+    }
+    measure(band);
+  });
+
+  var t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(function () { bands.forEach(measure); }, 150);
+  });
+  // 字が後から届くと幅が変わる
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { bands.forEach(measure); });
+  }
+})();

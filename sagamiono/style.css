@@ -15,7 +15,8 @@
   --navy-2:#1E1A18;
   --navy-3:#3D3733;
   --on-navy:#E4DED0;     /* 暗い面の上の文字（旧 #DCD9C8 を生成り寄りに） */
-  --muted:#6A615A;       /* 薄墨。本文の補足（旧 #5A534E） */
+  --muted:#574F49;       /* 薄墨。本文の補足。2026-12-11 に #6A615A から濃くした
+                            (年配の方に読みにくいという先方の指摘。葛西の本文は #222222) */
 
   /* 紙（黄緑のクリーム → 生成り） */
   --white:#FBF8F1;       /* 紙（旧 #FDFEEE） */
@@ -42,8 +43,8 @@
   /* 字の段。隣どうしが見分けられる間隔で、上から下まで6段にしてある。
      ここを変えると全ページに効く。個別のページで大きさを書き足さないこと。 */
   --s-micro:clamp(.75rem,.72rem + .12vw,.8125rem);      /* 12-13 上の帯・ふりがな・但し書き */
-  --s-small:clamp(.8125rem,.78rem + .18vw,.9375rem);    /* 13-15 注記・補足 */
-  --s-body:clamp(1rem,.97rem + .14vw,1.0625rem);        /* 16-17 本文 */
+  --s-small:clamp(.875rem,.84rem + .18vw,1rem);         /* 14-16 注記・補足（2026-12-11 に1段上げた） */
+  --s-body:clamp(1.0625rem,1.03rem + .14vw,1.125rem);   /* 17-18 本文（2026-12-11 に1段上げた） */
   --s-lead:clamp(1.1875rem,1.1rem + .4vw,1.4375rem);    /* 19-23 リード・表の値 */
   --s-sub:clamp(1.5rem,1.2rem + 1.2vw,2.125rem);        /* 24-34 小見出し */
   --s-head:clamp(1.875rem,1.3rem + 2.4vw,3rem);         /* 30-48 節の見出し */
@@ -1292,11 +1293,23 @@ html{scroll-behavior:smooth}
 .nr-body{
   d:path("M0 0 L200 0 L200 104 C168 112 140 100 110 108 C80 116 48 101 0 107 Z");
   transition:d .6s cubic-bezier(.22,1,.36,1),filter .35s ease}
-/* 触れたとき。左下の角が曲線を描いてめくれ、裾がその分だけ上がる */
-.noren .nr:hover .nr-body,
+/* 触れたとき。左下の角が曲線を描いてめくれ、裾がその分だけ上がる。
+
+   **マウスのある端末だけに限る(`@media (hover:hover)`)。**
+   スマホには hover が無い。にもかかわらず :hover を素で書くと、**指で押した瞬間に
+   hover が入り、そのまま貼り付く。**布の形(d)が 0.6 秒かけて変わり、裏地(.nr-curl)が
+   跳ね返る曲線で飛び出すので、押すたびに絵が揺れて見える
+   (2026-12-10 に先方から「スマホ版のみ、のれんの日帰り・宿泊等をクリックすると
+   画像が揺れる」と指摘。原因はこれ)。
+   キーボードの :focus-visible は端末を問わず要るので、外に出したまま残す。 */
 .noren .nr:focus-visible .nr-body{
   d:path("M0 0 L200 0 L200 106 C168 114 140 101 110 110 C92 115 74 112 56 108 C38 98 16 84 0 56 Z");
   filter:brightness(.88) saturate(1.05)}
+@media (hover:hover){
+  .noren .nr:hover .nr-body{
+    d:path("M0 0 L200 0 L200 106 C168 114 140 101 110 110 C92 115 74 112 56 108 C38 98 16 84 0 56 Z");
+    filter:brightness(.88) saturate(1.05)}
+}
 
 /* めくれて見えている裏地。木の葉のような形で、角が丸い。
    形は固定。大きさと濃さだけを動かす */
@@ -1306,13 +1319,15 @@ html{scroll-behavior:smooth}
   transform:scale(.3);
   transition:opacity .28s ease,transform .5s cubic-bezier(.3,1.4,.5,1);
   filter:drop-shadow(3px -3px 4px rgb(50 43 41 / .45));will-change:transform,opacity}
-.noren .nr:hover .nr-curl,.noren .nr:focus-visible .nr-curl{opacity:1;transform:scale(1)}
+.noren .nr:focus-visible .nr-curl{opacity:1;transform:scale(1)}
+@media (hover:hover){ .noren .nr:hover .nr-curl{opacity:1;transform:scale(1)} }
 
 /* 文字。布よりわずかに遅れて、少しだけ連れていかれる */
 .nr-txt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;
   gap:.2rem;transition:transform .6s cubic-bezier(.22,1,.36,1) 60ms;will-change:transform}
 .nr-txt em{font-style:normal;font-size:.8em;line-height:1;opacity:.9}
-.noren .nr:hover .nr-txt,.noren .nr:focus-visible .nr-txt{transform:translate(6px,-2px)}
+.noren .nr:focus-visible .nr-txt{transform:translate(6px,-2px)}
+@media (hover:hover){ .noren .nr:hover .nr-txt{transform:translate(6px,-2px)} }
 
 /* ── 近道の暖簾(トップだけ) ─────────────────────
    布・棹・めくれは上の「階を選ぶ暖簾」と同じものを使う。違うのは
@@ -1869,6 +1884,50 @@ p,dd,li{overflow-wrap:anywhere}
 .use-txt .fudawrap{margin-block:1.75rem 1.25rem}
 .use-act{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center}
 
+
+/* ── スマホの頭は、写真の上に題字を重ねる(2026-12-10 → 2026-12-11)。
+   今井「スマホUIのトップにも写真入れてあげて」「湯処葛西みたいな感じで、写真の上に
+   文字とかできる?」+ 参考 https://yudokoro-kasai.com/
+
+   葛西の電話版は、露天風呂の写真で1画面を埋め、その上に**白い札**を重ねて文字を置く。
+   同じ置き方にする。写真を背の高い1枚にして、**題字(縦書き)だけ**を生成りの札に乗せ、
+   写真の右上へ重ねる。一文・ボタン・営業時間は写真の下の札に残す。
+   **札は透かさない(不透明)。**写真に字を直接重ねると、湯気の明るいところで字が沈む。
+   生成りの地に濃い字という組み合わせを崩さないのが、先方の「年配の方に見にくい」への答え。
+
+   一度、文もボタンも全部ひとつの札に入れて写真へ重ねたが、札が画面をほぼ覆って
+   写真が左右の細い帯しか見えなくなった(2026-12-11)。重ねるのは題字だけにする。 */
+@media (max-width:640px){
+  /* **display は触らないこと。**900px の指定で grid のまま 1 列にしてあり、
+     写真を文より上へ出しているのは .hs-ph の order:-1。block にすると order が
+     効かなくなり、写真が文の下へ落ちる(2026-12-10 に一度やった) */
+  .hero.hero-split{min-block-size:0;background:var(--paper)}
+  .hero-split .hs-ph{aspect-ratio:auto;block-size:60svh;min-block-size:19rem;max-block-size:32rem}
+  /* 題字の札。写真の右上に乗せる。
+     **top / right と書くこと。**題字は writing-mode:vertical-rl なので、
+     inset-block-start は「右」、inset-inline-end は「下」に化ける。
+     論理プロパティは要素自身の書字方向で向きが決まる(2026-12-11 に札が右下へ飛んだ)。
+     基準は .hero.hero-split(position:relative)。下の札は position を持たせない。 */
+  .hero-split .hs-copy{position:absolute;z-index:3;
+    top:1.3rem;right:1.1rem;
+    padding:1.1rem .8rem 1.25rem;
+    background:var(--white);border:1px solid var(--line);
+    box-shadow:0 3px 22px rgb(50 43 41 / .28);
+    max-height:calc(60svh - 4.5rem)}
+  /* 題字が抜けた分、下の札は一文から始まる。
+     position は付けない(付けると題字の札がこの中を基準にしてしまう)。
+     grid の子なので position なしでも z-index は効く */
+  .hero-split .hs-left{position:static;z-index:2;
+    margin:-2.6rem var(--g) 0;padding:1.7rem 1.2rem 1.5rem;
+    background:var(--white);border:1px solid var(--line);
+    box-shadow:0 -2px 20px rgb(50 43 41 / .10)}
+  .hero-split .hs-meta{margin-block-start:.25rem}
+  /* 「イメージ」の注記は、題字の札とぶつかるので写真の左上へ */
+  .hero-split .hs-ph .img-note{inset-block-end:auto;inset-block-start:.7rem;
+    inset-inline-end:auto;inset-inline-start:1rem}
+  .hero-split .hs-scroll{display:none}
+}
+
 @media (max-width:900px){
   .hero.hero-split{grid-template-columns:1fr;min-block-size:0}
   .hs-ph{order:-1;aspect-ratio:4/3;min-block-size:0}
@@ -1950,3 +2009,77 @@ p,dd,li{overflow-wrap:anywhere}
    クリーム色だけの帯が 218px できていた。隣り合うときだけ詰める。 */
 .sister:has(+ .shirase){padding-block-end:clamp(2.25rem,4vw,3.25rem)}
 .sister + .shirase{padding-block-start:clamp(2.25rem,4vw,3.25rem)}
+
+/* ── 街との接点(2026-12-08。2026-12-07 [経営層]の指示) ─────────────
+   「自分でイベントを作って発信するのではなく、**街のイベントに、うちが参加する。**
+     街のイベントを2〜3件。館内のお知らせは、その上に文字のバナー(流れる形)くらいに控えめに。」
+   **節の主役が、お知らせ → 街の催し に入れ替わる。**.news-machi が付いた店だけ。 */
+.news-machi .wrap{grid-template-columns:1fr}
+.news-machi .chiiki-lead{max-width:52ch}
+
+/* 館内のお知らせ。細い帯。**流れるのは、入りきらないときだけ**(site.js が測る) */
+.tick{width:min(100% - var(--g)*2,var(--w));margin:0 auto clamp(2.5rem,5vw,4rem);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;
+  gap:clamp(.7rem,1.6vw,1.2rem);
+  padding-block:.7rem;border-block:1px solid var(--line)}
+.tk-lb{margin:0;font-family:var(--disp);font-weight:var(--w-disp);font-size:var(--s-micro);
+  letter-spacing:var(--ls-disp);color:var(--bengara);white-space:nowrap}
+.tk-win{min-width:0;font-size:var(--s-small);color:var(--muted)}
+.tk-mv{display:flex}
+.tk-run{display:flex;gap:2.5rem;align-items:baseline}
+.tk-i{display:inline-flex;gap:.7rem;align-items:baseline}
+.tk-i b{font-weight:400;color:var(--ink)}
+.tk-i time{color:var(--muted)}
+/* 止まっているとき(既定)。**折り返して全部読める。**2本目の写しは出さない */
+.tk-mv > [aria-hidden]{display:none}
+.tk-run{flex-wrap:wrap}
+/* 測るとき(site.js が一瞬だけ付ける)。**折り返しを止めないと、はみ出しを測れない。**
+   折り返したままだと scrollWidth が窓の幅と同じになり、いつまでも「収まっている」判定になる */
+.tick.tk-measure .tk-win{overflow:hidden}
+.tick.tk-measure .tk-run{flex-wrap:nowrap;white-space:nowrap}
+/* 流すとき。site.js が入りきらないと判断した帯にだけ .go が付く */
+.tick.go .tk-win{overflow:hidden}
+.tick.go .tk-run{flex-wrap:nowrap;white-space:nowrap;padding-inline-end:2.5rem}
+.tick.go .tk-mv > [aria-hidden]{display:flex}
+@media (prefers-reduced-motion:no-preference){
+  .tick.go .tk-mv{animation:tk-slide 32s linear infinite}
+}
+@keyframes tk-slide{from{translate:0}to{translate:-50%}}
+/* **止めたら、折り返した形に戻す。**途中で止めるだけだと、端の字が切れたまま読めなくなる。
+   「動きを減らす」設定の人も同じで、流れないのに一行に伸びていると字が隠れる(2026-12-08) */
+.tick.go.hold .tk-win,
+.tick.go .tk-win{overflow:hidden}
+.tick.go.hold .tk-win{overflow:visible}
+.tick.go.hold .tk-run{flex-wrap:wrap;white-space:normal;padding-inline-end:0}
+.tick.go.hold .tk-mv > [aria-hidden]{display:none}
+@media (prefers-reduced-motion:reduce){
+  .tick.go .tk-win{overflow:visible}
+  .tick.go .tk-run{flex-wrap:wrap;white-space:normal;padding-inline-end:0}
+  .tick.go .tk-mv > [aria-hidden]{display:none}
+  .tick.go .tk-stop{display:none}   /* 動いていないので、止めるボタンは要らない */
+}
+/* 止めるボタン。**動くものには、見えて押せる止め方が要る**(WCAG 2.2.2)。
+   site.js が、本当に流れる帯にだけ hidden を外す */
+.tk-stop{font:inherit;font-size:var(--s-micro);letter-spacing:.08em;color:var(--muted);
+  background:none;border:1px solid var(--line);padding:.3rem .8rem;cursor:pointer;
+  white-space:nowrap;transition:color var(--t),border-color var(--t)}
+.tk-stop:hover,.tk-stop:focus-visible{color:var(--ink);border-color:var(--muted)}
+
+/* 街の催しの札。2〜3枚を横に並べる */
+.machi{list-style:none;margin:0 0 clamp(2.5rem,5vw,4rem);padding:0;
+  display:grid;gap:clamp(1rem,2vw,1.6rem);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.mc{background:var(--white);padding:clamp(1.5rem,2.6vw,2.1rem);
+  display:grid;gap:.9rem;align-content:start;
+  border-block-start:3px solid var(--bengara)}
+.mc h3{margin:0;font-family:var(--disp);font-weight:var(--w-disp);
+  font-size:clamp(1.125rem,1.6vw,1.375rem);letter-spacing:.06em;line-height:1.5}
+.mc-f{margin:0;display:grid;gap:.25rem;font-size:var(--s-small)}
+.mc-f > div{display:flex;gap:.9rem;align-items:baseline}
+.mc-f dt{color:var(--muted);white-space:nowrap;min-width:3.2em}
+.mc-f dd{margin:0;color:var(--ink)}
+.mc-say{margin:0;font-size:var(--s-small);line-height:1.95;color:var(--muted)}
+.mc-cta{margin:0}
+/* Instagram は主役ではないので、札の下に小さく敷く */
+.news-machi .ig-col{border-block-start:1px solid var(--line);padding-block-start:clamp(1.6rem,3vw,2.4rem)}
+@media (max-width:860px){ .news-machi .ig-col{margin-top:0} }

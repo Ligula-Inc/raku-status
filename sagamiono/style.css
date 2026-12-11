@@ -717,7 +717,13 @@ body:has(.fcta) .totop img{display:none}
     inline-size:2.9rem;margin:0}
   .fc-i{padding:.8rem .4rem calc(.8rem + env(safe-area-inset-bottom,0px));
     border-inline-width:0;border-block-end-width:0;font-size:var(--s-small)}
-  .fc-n{font-size:11px}
+  /* 2026-12-11 今井「お電話の下の電話番号はいらない。ボタン押したら電話に
+     繋がる感じかな。そうしないと縦幅広くなってしまうから」。
+     **画面から消すだけで、字そのものは残す。**tel: のリンクなので、押すと
+     端末が「この番号に発信しますか」と一度聞く(＝確認のワンクッション)。
+     読み上げには番号が要るので display:none ではなく読み上げ専用にする。 */
+  .fc-n{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap}
   body:has(.fcta) .totop{inset-inline-end:.75rem;inline-size:3rem;
     inset-block-end:calc(4.8rem + env(safe-area-inset-bottom,0px) + .6rem)}
   body:has(.fcta){padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
@@ -1846,10 +1852,11 @@ p,dd,li{overflow-wrap:anywhere}
 .hero.hero-split h1,.hero.hero-split .hs-lede{text-shadow:none}
 .hs-left{display:flex;flex-direction:column;justify-content:center;align-items:center;
   gap:clamp(1.25rem,2.2vw,2rem);padding:clamp(2.5rem,5vh,4rem) clamp(1.5rem,3vw,2.5rem) clamp(2rem,4vh,3rem);text-align:center}
-/* 題字と、その脇に添える一行。**縦書きは右から左へ読む**ので、
-   row-reverse にして脇書きを題字の左へ置く(掛け軸の脇書きと同じ置き方)。
-   2026-12-11 今井「トップの縦文字部分に、相模大野駅北口徒歩5歩を入れてほしい」 */
-.hs-ttl{display:flex;flex-direction:row-reverse;align-items:flex-start;
+/* 題字と、その脇に添える一行。
+   2026-12-11 今井「トップの縦文字部分に、相模大野駅北口徒歩5歩を入れてほしい」
+   → 同日「泊まれる天然温泉 らくの右側かな」で**題字の右**に置き直した。
+   **row のままにすること。**row-reverse にすると脇書きが左へ戻る。 */
+.hs-ttl{display:flex;flex-direction:row;align-items:flex-start;
   justify-content:center;gap:clamp(.9rem,1.6vw,1.6rem)}
 .hero-split .hs-copy{writing-mode:vertical-rl;font-family:var(--disp);font-weight:var(--w-disp);
   font-size:clamp(1.4rem,2.2vw,2.1rem);letter-spacing:.2em;line-height:1.55;margin:0}

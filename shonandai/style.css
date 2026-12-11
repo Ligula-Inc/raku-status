@@ -298,6 +298,27 @@ main > section{padding-block:var(--gap)}
 .leader .dots{flex:1 1 1rem;min-width:1rem;border-bottom:3px dotted var(--paper-2);transform:translateY(-.3rem)}
 .leader .v{font-family:var(--disp);font-weight:var(--w-disp);white-space:nowrap}
 .leader + .d{color:var(--muted);font-size:var(--s-body);max-width:40ch;margin-bottom:1.1rem;line-height:1.65}
+/* 押すと開く行(2026-12-11 先方「アメニティ … クリック？ 詳細」)。
+   <details> なので script が止まっていても開く。既定の三角は消して、
+   行の右端に自前の「＋」を置く(開くと「−」)。 */
+.leader-det{margin-bottom:.3rem}
+.leader-det > summary{cursor:pointer;list-style:none;margin-bottom:0;
+  padding-block:.15rem;border-radius:2px}
+.leader-det > summary::-webkit-details-marker{display:none}
+.leader-det > summary:hover .n,.leader-det > summary:focus-visible .n{color:var(--accent)}
+.leader-sum .v::after{content:"＋";display:inline-block;margin-inline-start:.5em;
+  font-family:var(--en);font-weight:600;color:var(--accent);transform:translateY(-.05em)}
+.leader-det[open] .leader-sum .v::after{content:"−"}
+.leader-det > .d{color:var(--muted);font-size:var(--s-small);max-width:40ch;
+  margin:.35rem 0 .9rem;line-height:1.75;padding-inline-start:.2rem;
+  border-inline-start:2px solid var(--line);padding-inline-start:.8rem}
+/* 「お湯のこと」など、ボタンを横に並べる行 */
+.act-l{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:0}
+/* 「会員」が何かを言う一行。札のすぐ下に、小さく */
+.member-note{font-size:var(--s-small);color:var(--muted);line-height:1.9;
+  margin:.1rem 0 .9rem;max-width:44ch}
+.member-note .lk-s{margin-inline-start:.4em;white-space:nowrap}
+
 .floor > .d{color:var(--muted);max-width:46ch}
 
 /* == 料金 == */
@@ -915,7 +936,7 @@ a.bn-in:hover .bn-cta{border-bottom-color:var(--white)}
 .freepage .wrap{display:flex;flex-direction:column;gap:1.1rem}
 .freepage .sec-head{margin:2.4rem 0 .4rem}
 .freepage .sec-head:first-child{margin-top:0}
-.freepage>.wrap>p{max-width:64ch;line-height:1.95;margin:0}
+.freepage>.wrap>p{max-width:none;line-height:1.95;margin:0}
 .freepage .body{columns:1;max-width:72ch;margin:0}
 .freepage .qa{max-width:72ch}
 .freepage .sheet{margin-inline:0;width:min(100%,40rem)}
@@ -933,10 +954,14 @@ a.bn-in:hover .bn-cta{border-bottom-color:var(--white)}
 .freepage .fp-b{background:var(--white)}
 .freepage .fp .wrap{display:flex;flex-direction:column;gap:1.1rem;align-items:stretch}
 .freepage .fp .sec-head{margin:0}
-.freepage .fp p{max-width:64ch;margin:0}
+/* プライバシーポリシー・利用規約は**紙の幅いっぱい**に組む(2026-12-11)。
+   今井「プラポリ系も、全部左詰めになって真ん中で改行されているが、全幅表示で」。
+   64ch で切っていたので、広い画面では右半分が空いたまま文だけが折り返していた。
+   読みやすさのための字数制限より、約款らしく幅いっぱいに流すほうを採る。 */
+.freepage .fp p{max-width:none;margin:0}
 .freepage .fp .body{columns:1;margin:0}
-.freepage .fp .qa{max-width:64ch}
-.freepage .fp .qa dd{max-width:64ch}
+.freepage .fp .qa{max-width:none}
+.freepage .fp .qa dd{max-width:none}
 .freepage .fp .sheet{margin-inline:0;width:100%}
 .freepage .fp .shot{margin:0;width:100%}
 .freepage .fp .shot img{display:block;inline-size:auto;max-inline-size:100%;
@@ -1476,8 +1501,12 @@ p,dd,li{overflow-wrap:anywhere}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .pair figure::after,.fl-fig figure::after{block-size:auto;inset-block-end:auto}
 /* 「イメージ」の但し書き。黒地のラベルはやめ、右下に小さく。下側にだけ薄い暗幕 */
+/* 2026-12-11: 「イメージ」の3文字から「イメージ写真です。実際の写真とは
+   異なります。」の一文に変えた。長くなったぶん、字を少し大きく・濃くし、
+   折り返しても形が崩れないよう行間と最大幅を持たせる。 */
 .img-note{position:absolute;inset-inline-end:.75rem;inset-block-end:.55rem;z-index:2;margin:0;
-  font-size:11px;line-height:1;letter-spacing:.12em;color:var(--white);opacity:.8;
+  font-size:12px;line-height:1.5;letter-spacing:.06em;color:var(--white);opacity:.92;
+  max-inline-size:min(100% - 1.5rem,28em);text-align:end;
   font-family:var(--font);font-weight:400;text-shadow:none;pointer-events:none}
 .ph::before{content:"";position:absolute;inset-inline:0;inset-block-end:0;block-size:3.5rem;z-index:1;
   background:linear-gradient(to top,rgb(20 17 14 / .35),transparent);pointer-events:none}
@@ -1690,6 +1719,9 @@ p,dd,li{overflow-wrap:anywhere}
 /* 「正式な料金は開業前に」は短い一行なので、語の途中で折らない。
    auto-phrase は対応していないブラウザでは無視されるだけで、害はない。 */
 .price-soon-s{max-width:46ch;word-break:auto-phrase;line-break:strict}
+/* 一文をひとかたまりにして、**文の途中で折り返させない**(2026-12-11)。
+   「正式な／料金は」で割れていた。入りきらない文は、その文だけが下へ落ちる。 */
+.nb{display:inline-block}
 
 .osum{padding-block:clamp(3rem,6vw,5.5rem)}
 .osum-2{background:var(--white)}
@@ -1814,9 +1846,21 @@ p,dd,li{overflow-wrap:anywhere}
 .hero.hero-split h1,.hero.hero-split .hs-lede{text-shadow:none}
 .hs-left{display:flex;flex-direction:column;justify-content:center;align-items:center;
   gap:clamp(1.25rem,2.2vw,2rem);padding:clamp(2.5rem,5vh,4rem) clamp(1.5rem,3vw,2.5rem) clamp(2rem,4vh,3rem);text-align:center}
+/* 題字と、その脇に添える一行。**縦書きは右から左へ読む**ので、
+   row-reverse にして脇書きを題字の左へ置く(掛け軸の脇書きと同じ置き方)。
+   2026-12-11 今井「トップの縦文字部分に、相模大野駅北口徒歩5歩を入れてほしい」 */
+.hs-ttl{display:flex;flex-direction:row-reverse;align-items:flex-start;
+  justify-content:center;gap:clamp(.9rem,1.6vw,1.6rem)}
 .hero-split .hs-copy{writing-mode:vertical-rl;font-family:var(--disp);font-weight:var(--w-disp);
   font-size:clamp(1.4rem,2.2vw,2.1rem);letter-spacing:.2em;line-height:1.55;margin:0}
-.hero-split .hs-lede{font-family:var(--disp);font-size:var(--s-small);line-height:2.2;letter-spacing:.08em;margin:0}
+/* 脇書き。題字より一回り小さく、薄墨で。題字の肩から下げる */
+.hs-waki{writing-mode:vertical-rl;font-family:var(--disp);font-weight:400;
+  font-size:var(--s-small);letter-spacing:.16em;line-height:1.7;color:var(--muted);
+  margin:0;padding-block-start:1.6em}
+/* 「…運んでいま／す。」のように、最後の1字だけが next 行に落ちないように。
+   auto-phrase は文節で折り、balance は行の長さをそろえる(2026-12-11) */
+.hero-split .hs-lede{font-family:var(--disp);font-size:var(--s-small);line-height:2.2;letter-spacing:.08em;margin:0;
+  word-break:auto-phrase;text-wrap:balance}
 .hero-split .hs-left .act{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin:0}
 .hero-split .hs-meta{font-size:var(--s-micro);color:var(--muted);line-height:2;
   border-block-start:1px solid var(--line);padding-block-start:1rem;inline-size:100%;margin:0}
@@ -1865,7 +1909,10 @@ p,dd,li{overflow-wrap:anywhere}
 /* ── 3つの使い方。写真と文を左右交互に ──────────────────── */
 .usewrap{padding-block:var(--gap)}
 .use-head{text-align:center}
-.use-head .sec-note{margin-top:1.1rem;color:var(--muted)}
+/* **margin-inline:auto を書くこと。**.use-head は text-align:center だが、
+   .sec-note は max-width:34rem の箱なので、auto が無いと箱が左に寄ったまま
+   その中で字だけが中央に来る(2026-12-11 今井「中央よせでお願いします」)。 */
+.use-head .sec-note{margin-top:1.1rem;margin-inline:auto;color:var(--muted)}
 .use{display:block;margin-block-start:clamp(3rem,5.5vw,4.5rem)}
 .use-in{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
 .use-rev .use-fig{order:2}
@@ -1908,12 +1955,14 @@ p,dd,li{overflow-wrap:anywhere}
      inset-block-start は「右」、inset-inline-end は「下」に化ける。
      論理プロパティは要素自身の書字方向で向きが決まる(2026-12-11 に札が右下へ飛んだ)。
      基準は .hero.hero-split(position:relative)。下の札は position を持たせない。 */
-  .hero-split .hs-copy{position:absolute;z-index:3;
+  .hero-split .hs-ttl{position:absolute;z-index:3;
     top:1.3rem;right:1.1rem;
     padding:1.1rem .8rem 1.25rem;
     background:var(--white);border:1px solid var(--line);
     box-shadow:0 3px 22px rgb(50 43 41 / .28);
-    max-height:calc(60svh - 4.5rem)}
+    max-height:calc(60svh - 4.5rem);gap:.7rem}
+  /* 脇書きは、細い画面では題字より一段小さく。札が写真を覆わないように */
+  .hero-split .hs-waki{font-size:var(--s-micro);padding-block-start:.9em}
   /* 題字が抜けた分、下の札は一文から始まる。
      position は付けない(付けると題字の札がこの中を基準にしてしまう)。
      grid の子なので position なしでも z-index は効く */
@@ -1922,9 +1971,12 @@ p,dd,li{overflow-wrap:anywhere}
     background:var(--white);border:1px solid var(--line);
     box-shadow:0 -2px 20px rgb(50 43 41 / .10)}
   .hero-split .hs-meta{margin-block-start:.25rem}
-  /* 「イメージ」の注記は、題字の札とぶつかるので写真の左上へ */
+  /* イメージ写真の但し書きは、題字の札とぶつかるので写真の左上へ。
+     **幅を半分までに抑えること。**一文に長くした(2026-12-11)ので、
+     放っておくと札の下へもぐって「異なります。」が読めなくなる。 */
   .hero-split .hs-ph .img-note{inset-block-end:auto;inset-block-start:.7rem;
-    inset-inline-end:auto;inset-inline-start:1rem}
+    inset-inline-end:auto;inset-inline-start:1rem;
+    max-inline-size:min(54%,13em);text-align:start;font-size:11px}
   .hero-split .hs-scroll{display:none}
 }
 

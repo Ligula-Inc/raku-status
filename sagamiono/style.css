@@ -19,6 +19,10 @@
                             (年配の方に読みにくいという先方の指摘。葛西の本文は #222222) */
 
   /* 紙（黄緑のクリーム → 生成り） */
+  /* 角の丸み(2026-12-12 今井「もうちょっと角が丸いところとかがあっても良いんじゃないかな」)。
+     **値はここだけ。**札や写真は --r、押すところは --r-s。0 にすれば全部が角のままに戻る */
+  --r:10px;
+  --r-s:6px;
   --white:#FBF8F1;       /* 紙（旧 #FDFEEE） */
   --paper:#F5F0E6;       /* 地（旧 #F9FADF） */
   --paper-2:#ECE4D3;     /* 地の一段下（旧 #EEEFCB） */
@@ -1488,7 +1492,10 @@ p,dd,li{overflow-wrap:anywhere}
 /* ── ボタンは2種類だけ ──
    主ボタン(各節に1つまで)は朱の塗り・白字・角0。
    それ以外の「〇〇を見る」は、ボタンにせず下線と矢印の文字リンク。 */
-.btn{border-radius:0;font-weight:700;letter-spacing:.08em}
+.btn{border-radius:var(--r-s);font-weight:700;letter-spacing:.08em;
+  /* 「開業のお知らせを受け／取る」のように語の途中で割れないように(2026-12-12)。
+     auto-phrase は文節で折る */
+  word-break:auto-phrase}
 .btn-ghost,.btn-paper{background:none !important;outline:0;min-height:0;padding:0 0 .2rem;
   color:inherit;border-bottom:1px solid currentColor;font-weight:700}
 .btn-ghost::after,.btn-paper::after,.lk::after{content:"→";margin-inline-start:.6em;
@@ -1858,8 +1865,14 @@ p,dd,li{overflow-wrap:anywhere}
    **row のままにすること。**row-reverse にすると脇書きが左へ戻る。 */
 .hs-ttl{display:flex;flex-direction:row;align-items:flex-start;
   justify-content:center;gap:clamp(.9rem,1.6vw,1.6rem)}
+/* 題字。**柱ごとに span に割ってある**(build.py の hero_split)。
+   2026-12-12: flex を**どの幅でも**効かせること。スマホだけに書いていたら、
+   パソコンで「泊まれる天然温泉らく」が1本につながり、幅しだいで語の途中で
+   折り返して不格好になった(今井「真ん中が改行されちゃって、不格好」)。
+   縦書きの中では flex-direction:column が**右から左**の並び。 */
 .hero-split .hs-copy{writing-mode:vertical-rl;font-family:var(--disp);font-weight:var(--w-disp);
-  font-size:clamp(1.4rem,2.2vw,2.1rem);letter-spacing:.2em;line-height:1.55;margin:0}
+  font-size:clamp(1.4rem,2.2vw,2.1rem);letter-spacing:.2em;line-height:1.55;margin:0;
+  display:flex;flex-direction:column;align-items:flex-start;gap:clamp(.5rem,1.2vw,1.1rem)}
 /* 脇書き。題字より一回り小さく、薄墨で。題字の肩から下げる */
 .hs-waki{writing-mode:vertical-rl;font-family:var(--disp);font-weight:400;
   font-size:var(--s-small);letter-spacing:.16em;line-height:1.7;color:var(--muted);
@@ -1974,22 +1987,21 @@ p,dd,li{overflow-wrap:anywhere}
      縦書きの行（＝柱）ごとに背景と余白が1枚ずつ付く。だから「泊まれる天然温泉」と
      「らく」が別々の短冊になり、短い柱の下に白い空きが残らない。
      -webkit- も書くこと（Safari はこちらしか見ない）。 */
-  /* 白い短冊。**柱ごとに1枚、頭をそろえて、余白をそろえる。**
-     2026-12-12 今井「トップの字がチープだねー。間隔もバラバラだし」。
-     参考の湯処葛西も、短冊の**上端はそろっていて、下端だけが字数で変わる**。
-     ずらしをやめ、余白と間隔を1つの値で揃えた。 */
-  .hero-split .hs-mark{display:block;background:var(--white);
-    padding:1.15rem .5rem 1.3rem;
-    box-shadow:0 2px 14px rgb(50 43 41 / .2)}
-  /* 縦書きの中では、ブロックは**右から左へ**積まれる。だから最初の span が右。
-     柱の間は margin-left（＝左隣との間）で取る。論理方向で書くと向きを間違える。 */
-  /* **flex にすること。**ただの block だと、短冊が親の高さいっぱいに伸びて、
-     字の下に白い空きが残る（＝今井の言う「四角」に戻る）。
-     縦書きの中では flex-direction:column が**右から左**の並び。
-     だから1つ目の span が右、align-items:flex-start で頭がそろう。 */
-  .hero-split .hs-copy{background:none;box-shadow:none;padding:0;line-height:1.5;
-    display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
-  .hero-split .hs-waki{font-size:var(--s-micro);margin:0;padding:0;line-height:1.6}
+  /* 題字は**白い字**を写真に直に置く(2026-12-12 今井が4案から選択)。
+     白い短冊をやめたぶん写真が広く見えるが、**明るい写真に差し替えると字が消える。**
+     そのため hs-ph に薄い暗がり(::after)を敷いて、字の下だけ必ず沈ませている。
+     写真を変えるときは、ここで字が読めるかを必ず見ること。
+     短冊に戻したくなったら、この塊を git の履歴から戻せる（2026-12-12 の版）。 */
+  .hero-split .hs-mark{display:block;background:none;box-shadow:none;padding:0;
+    color:var(--white);text-shadow:0 2px 18px rgb(20 16 12 / .55)}
+  .hero-split .hs-copy{background:none;box-shadow:none;padding:0;line-height:1.5}
+  .hero-split .hs-waki{font-size:var(--s-micro);margin:0;padding:0;line-height:1.6;
+    color:var(--white);opacity:.92}
+  /* 字の下の暗がり。**題字は右上にあるので、右上を濃く**して左下へ抜く */
+  .hero-split .hs-ph::after{content:"";position:absolute;inset:0;z-index:1;
+    pointer-events:none;
+    background:linear-gradient(200deg,rgb(20 16 12 / .46),rgb(20 16 12 / 0) 62%)}
+  .hero-split .hs-ttl{z-index:3}
   /* 題字が抜けた分、下の札は一文から始まる。
      position は付けない(付けると題字の札がこの中を基準にしてしまう)。
      grid の子なので position なしでも z-index は効く */
@@ -2194,7 +2206,8 @@ p,dd,li{overflow-wrap:anywhere}
    文字が書いてあるポップが開く感じで」。おもては写真と名前だけ、中身はポップへ。 */
 .mc{list-style:none;margin:0;padding:0}
 .mc-btn{display:block;inline-size:100%;text-align:start;cursor:pointer;
-  background:var(--white);border:1px solid var(--line);padding:0 0 1.25rem;
+  background:var(--white);border:1px solid var(--line);padding:0 0 1.1rem;
+  border-radius:var(--r);overflow:hidden;
   box-shadow:0 2px 14px rgb(50 43 41 / .07);
   transition:box-shadow var(--t),transform var(--t)}
 .mc-btn:hover{box-shadow:0 6px 24px rgb(50 43 41 / .13);transform:translateY(-2px)}
@@ -2219,24 +2232,25 @@ p,dd,li{overflow-wrap:anywhere}
     var(--paper-2)}
 .mc-mon{display:block;color:var(--bengara);opacity:.5}
 .mc-mon svg{inline-size:clamp(3rem,9vw,4.2rem);block-size:auto}
-.mc-ttl{display:block;margin:1.15rem clamp(1.2rem,2.4vw,1.9rem) 0;
+/* おもては写真と名前だけ。「＋」が、押すと開く印(2026-12-12) */
+.mc-ttl{display:flex;gap:.7rem;align-items:baseline;justify-content:space-between;
+  margin:1.05rem clamp(1.1rem,2.4vw,1.6rem) 0;
   font-family:var(--disp);font-weight:var(--w-disp);
-  font-size:clamp(1.125rem,1.7vw,1.4rem);letter-spacing:.06em;line-height:1.5;color:var(--ink)}
-.mc-when{display:block;margin:.5rem clamp(1.2rem,2.4vw,1.9rem) 0;
-  font-size:var(--s-small);color:var(--muted)}
-.mc-more{display:inline-block;margin:.95rem clamp(1.2rem,2.4vw,1.9rem) 0;
-  font-size:var(--s-small);font-weight:700;color:var(--bengara);
-  border-bottom:1px solid currentColor;padding-bottom:.15rem}
-.mc-more::after{content:"＋";margin-inline-start:.5em;border:0}
+  font-size:clamp(1.05rem,1.6vw,1.3rem);letter-spacing:.06em;line-height:1.5;color:var(--ink)}
+.mc-plus{flex:none;color:var(--bengara);font-size:var(--s-small);
+  inline-size:1.6em;block-size:1.6em;border:1px solid var(--line);border-radius:50%;
+  display:grid;place-items:center;transition:background var(--t),color var(--t)}
+.mc-btn:hover .mc-plus{background:var(--bengara);color:var(--white);border-color:var(--bengara)}
 /* ── 押すと開くポップ ──
    closedby="any" で、外を押しても Esc でも閉じる。Safari はまだこの札を知らないので
    shared/site.js に外押しの受け(フォールバック)を書いてある。**両方を保つこと。** */
-.mc-dlg{border:0;padding:1.3rem 1.25rem 1.4rem;max-inline-size:min(32rem,calc(100% - 1.6rem));
+.mc-dlg{border:0;border-radius:var(--r);padding:1.3rem 1.25rem 1.4rem;max-inline-size:min(32rem,calc(100% - 1.6rem));
   background:var(--white);color:var(--ink);box-shadow:0 18px 60px rgb(30 24 20 / .3)}
 .mc-dlg::backdrop{background:rgb(30 24 20 / .55)}
 .mc-dlg h3{margin:0 0 1rem;font-family:var(--disp);font-weight:var(--w-disp);
   font-size:clamp(1.25rem,2.4vw,1.6rem);letter-spacing:.06em;line-height:1.5}
 .mc-x{margin-block-start:1.6rem;background:none;border:1px solid var(--line);
+  border-radius:var(--r-s);
   padding:.6rem 1.4rem;cursor:pointer;font-size:var(--s-small);color:var(--muted)}
 .mc-x:hover{border-color:var(--bengara);color:var(--bengara)}
 .mc-f{margin:0;display:grid;gap:.3rem;font-size:var(--s-small);

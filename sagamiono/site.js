@@ -226,10 +226,12 @@ const SIGNUP_TO = "";
 })();
 
 /* ── トップのバナー。自動で送る・点で選ぶ・指でなぞる ───────────── */
-(function () {
-  var root = document.querySelector('[data-carousel]');
-  if (!root) return;
-  var slides = [].slice.call(root.querySelectorAll('.bn'));
+/* 2026-12-12: バナー専用だったものを、**どの帯にも使えるように**した。
+   [data-carousel] を持つ箱すべてに付く。送るものの印は data-slide
+   (既定は 'bn')。街の催しは data-slide="machi" で、3枚ずつの組を送る。 */
+document.querySelectorAll('[data-carousel]').forEach(function (root) {
+  var sc = root.getAttribute('data-slide') || 'bn';
+  var slides = [].slice.call(root.querySelectorAll('.' + sc));
   if (slides.length < 2) return;
   var dots = [].slice.call(root.querySelectorAll('.bn-dot'));
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -278,7 +280,7 @@ const SIGNUP_TO = "";
 
   document.addEventListener('visibilitychange', function () { if (!document.hidden) hold(); });
   show(0); hold();
-})();
+});
 
 /* ── メニュー(ハンバーガー)。開いて、押したら閉じる ─────────────
    2026-12-02 デザイン改修: パソコンでも出す。開くのは全ページの一覧(.drawer)。 */

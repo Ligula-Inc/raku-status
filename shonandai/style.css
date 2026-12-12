@@ -1962,14 +1962,28 @@ p,dd,li{overflow-wrap:anywhere}
      inset-block-start は「右」、inset-inline-end は「下」に化ける。
      論理プロパティは要素自身の書字方向で向きが決まる(2026-12-11 に札が右下へ飛んだ)。
      基準は .hero.hero-split(position:relative)。下の札は position を持たせない。 */
+  /* 2026-12-12 今井「トップ画面の文章、今四角だけど、文字に沿って白背景に」。
+     参考は湯処葛西（縦書きの一行ずつに、その行のぶんだけの白い短冊）。
+     **札は1枚ではなく、柱ごとに1枚。**題字と脇書きで別々の短冊にし、
+     高さをずらす。1枚の箱にすると、短い柱の下に白い空きが残る。 */
   .hero-split .hs-ttl{position:absolute;z-index:3;
     top:1.3rem;right:1.1rem;
-    padding:1.1rem .8rem 1.25rem;
-    background:var(--white);border:1px solid var(--line);
-    box-shadow:0 3px 22px rgb(50 43 41 / .28);
-    max-height:calc(60svh - 4.5rem);gap:.7rem}
-  /* 脇書きは、細い画面では題字より一段小さく。札が写真を覆わないように */
-  .hero-split .hs-waki{font-size:var(--s-micro);padding-block-start:.9em}
+    background:none;border:0;box-shadow:none;padding:0;
+    max-height:calc(62svh - 4.5rem);gap:.5rem;align-items:flex-start}
+  /* **白地は箱ではなく字に敷く。**box-decoration-break:clone を付けると、
+     縦書きの行（＝柱）ごとに背景と余白が1枚ずつ付く。だから「泊まれる天然温泉」と
+     「らく」が別々の短冊になり、短い柱の下に白い空きが残らない。
+     -webkit- も書くこと（Safari はこちらしか見ない）。 */
+  .hero-split .hs-mark{background:var(--white);
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    padding:1.05rem .6rem 1.2rem;
+    box-shadow:0 3px 20px rgb(50 43 41 / .26)}
+  .hero-split .hs-copy{background:none;box-shadow:none;padding:0}
+  /* 脇書きは、細い画面では題字より一段小さく。短冊も一段下げて始める。
+     **margin-top と書くこと。**縦書きの要素では margin-block-start が「右」になる */
+  .hero-split .hs-waki{font-size:var(--s-micro);margin-top:2.1rem;padding:0}
+  .hero-split .hs-waki .hs-mark{padding:1.1rem .48rem 1.1rem;
+    box-shadow:0 3px 20px rgb(50 43 41 / .22)}
   /* 題字が抜けた分、下の札は一文から始まる。
      position は付けない(付けると題字の札がこの中を基準にしてしまう)。
      grid の子なので position なしでも z-index は効く */
@@ -2110,6 +2124,25 @@ p,dd,li{overflow-wrap:anywhere}
 .tick.go .tk-win{overflow:hidden}
 .tick.go.hold .tk-win{overflow:visible}
 .tick.go.hold .tk-run{flex-wrap:wrap;white-space:normal;padding-inline-end:0}
+
+/* 細い画面では、お知らせを**流さない**(2026-12-12)。
+   今井「スマホページちょっと変すぎるかも」。幅 390px では窓が 200px ほどしかなく、
+   字が途中で切れて壊れて見えていた。流すのをやめ、1件1行の短い一覧にする。
+   「とめる」も要らなくなるので消す(script は走るが、見えないだけ)。 */
+@media (max-width:640px){
+  .tick{grid-template-columns:auto minmax(0,1fr);align-items:start;row-gap:.3rem}
+  .tick .tk-win,.tick.go .tk-win{overflow:visible}
+  .tick .tk-run,.tick.go .tk-run{flex-direction:column;flex-wrap:nowrap;
+    align-items:flex-start;white-space:normal;gap:.45rem;padding-inline-end:0}
+  .tick .tk-i{flex-wrap:wrap;inline-size:100%}
+  .tick.go .tk-mv{animation:none}
+  /* **影武者（読み上げ除けの写し）を必ず消すこと。**
+     .tick.go .tk-mv > [aria-hidden]{display:flex} より強く書かないと、
+     同じお知らせが2つ並ぶ(2026-12-12 に実際そうなった) */
+  .tick.go .tk-mv > [aria-hidden],
+  .tick .tk-mv > [aria-hidden]{display:none}
+  .tk-stop{display:none}
+}
 .tick.go.hold .tk-mv > [aria-hidden]{display:none}
 @media (prefers-reduced-motion:reduce){
   .tick.go .tk-win{overflow:visible}
@@ -2128,16 +2161,31 @@ p,dd,li{overflow-wrap:anywhere}
 .machi{list-style:none;margin:0 0 clamp(2.5rem,5vw,4rem);padding:0;
   display:grid;gap:clamp(1rem,2vw,1.6rem);
   grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
-.mc{background:var(--white);padding:clamp(1.5rem,2.6vw,2.1rem);
-  display:grid;gap:.9rem;align-content:start;
-  border-block-start:3px solid var(--bengara)}
+/* 2026-12-12 今井「イベントのページもチープすぎる」。
+   紙(--white #FBF8F1)と地(--paper #F5F0E6)はほとんど同じ明るさなので、
+   背景を変えただけでは札に見えなかった。**影と細い線で浮かせる。** */
+.mc{background:var(--white);padding:clamp(1.3rem,2.6vw,2.1rem);
+  display:grid;gap:.75rem;align-content:start;
+  border:1px solid var(--line);border-block-start:3px solid var(--bengara);
+  box-shadow:0 2px 14px rgb(50 43 41 / .07)}
 .mc h3{margin:0;font-family:var(--disp);font-weight:var(--w-disp);
   font-size:clamp(1.125rem,1.6vw,1.375rem);letter-spacing:.06em;line-height:1.5}
-.mc-f{margin:0;display:grid;gap:.25rem;font-size:var(--s-small)}
-.mc-f > div{display:flex;gap:.9rem;align-items:baseline}
-.mc-f dt{color:var(--muted);white-space:nowrap;min-width:3.2em}
-.mc-f dd{margin:0;color:var(--ink)}
-.mc-say{margin:0;font-size:var(--s-small);line-height:1.95;color:var(--muted)}
+/* 時期・ところは、見出しのすぐ下に**ひとかたまり**で置く。
+   dt を小さな朱の札にして、本文(dd)と役目を分ける */
+.mc-f{margin:0;display:grid;gap:.3rem;font-size:var(--s-small);
+  padding-block:.6rem;border-block:1px solid var(--line)}
+.mc-f > div{display:flex;gap:.7rem;align-items:baseline}
+.mc-f dt{color:var(--bengara);white-space:nowrap;min-width:3.4em;
+  font-size:var(--s-micro);letter-spacing:.14em}
+.mc-f dd{margin:0;color:var(--ink);font-weight:600}
+.mc-say{margin:0;font-size:var(--s-small);line-height:1.9;color:var(--muted)}
+/* 細い画面では、札がひとつずつ縦に積まれる。間を少し詰めて、
+   1枚に収まる情報量を増やす(2026-12-12) */
+@media (max-width:640px){
+  .machi{gap:1.1rem}
+  .mc{padding:1.2rem 1.15rem 1.35rem;gap:.65rem}
+  .mc h3{font-size:1.125rem}
+}
 .mc-cta{margin:0}
 /* Instagram は主役ではないので、札の下に小さく敷く */
 .news-machi .ig-col{border-block-start:1px solid var(--line);padding-block-start:clamp(1.6rem,3vw,2.4rem)}

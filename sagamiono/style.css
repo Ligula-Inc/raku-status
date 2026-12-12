@@ -1974,22 +1974,22 @@ p,dd,li{overflow-wrap:anywhere}
      縦書きの行（＝柱）ごとに背景と余白が1枚ずつ付く。だから「泊まれる天然温泉」と
      「らく」が別々の短冊になり、短い柱の下に白い空きが残らない。
      -webkit- も書くこと（Safari はこちらしか見ない）。 */
-  .hero-split .hs-mark{background:var(--white);
-    -webkit-box-decoration-break:clone;box-decoration-break:clone;
-    padding:1.05rem .42rem 1.2rem;
-    box-shadow:0 2px 14px rgb(50 43 41 / .22)}
-  /* **柱の間隔（縦書きでは line-height）を、短冊の厚みより広く取ること。**
-     短冊の横幅 = 字の太さ + 左右の padding×2。これが柱の間隔を超えると
-     隣の短冊と重なって字が読めなくなる(2026-12-12 に実際そうなった)。
-     字 ≒ 1em、padding 左右で .84rem ぶん。だから間隔は 2.3em 取る。 */
-  .hero-split .hs-copy{background:none;box-shadow:none;padding:0;
-    line-height:2.3}
-  /* 脇書きは、細い画面では題字より一段小さく。短冊も一段下げて始める。
-     **margin-top と書くこと。**縦書きの要素では margin-block-start が「右」になる */
-  .hero-split .hs-waki{font-size:var(--s-micro);margin-top:2.1rem;padding:0}
-  .hero-split .hs-waki{line-height:2.4}
-  .hero-split .hs-waki .hs-mark{padding:1.1rem .4rem 1.1rem;
+  /* 白い短冊。**柱ごとに1枚、頭をそろえて、余白をそろえる。**
+     2026-12-12 今井「トップの字がチープだねー。間隔もバラバラだし」。
+     参考の湯処葛西も、短冊の**上端はそろっていて、下端だけが字数で変わる**。
+     ずらしをやめ、余白と間隔を1つの値で揃えた。 */
+  .hero-split .hs-mark{display:block;background:var(--white);
+    padding:1.15rem .5rem 1.3rem;
     box-shadow:0 2px 14px rgb(50 43 41 / .2)}
+  /* 縦書きの中では、ブロックは**右から左へ**積まれる。だから最初の span が右。
+     柱の間は margin-left（＝左隣との間）で取る。論理方向で書くと向きを間違える。 */
+  /* **flex にすること。**ただの block だと、短冊が親の高さいっぱいに伸びて、
+     字の下に白い空きが残る（＝今井の言う「四角」に戻る）。
+     縦書きの中では flex-direction:column が**右から左**の並び。
+     だから1つ目の span が右、align-items:flex-start で頭がそろう。 */
+  .hero-split .hs-copy{background:none;box-shadow:none;padding:0;line-height:1.5;
+    display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
+  .hero-split .hs-waki{font-size:var(--s-micro);margin:0;padding:0;line-height:1.6}
   /* 題字が抜けた分、下の札は一文から始まる。
      position は付けない(付けると題字の札がこの中を基準にしてしまう)。
      grid の子なので position なしでも z-index は効く */
@@ -2164,9 +2164,28 @@ p,dd,li{overflow-wrap:anywhere}
 .tk-stop:hover,.tk-stop:focus-visible{color:var(--ink);border-color:var(--muted)}
 
 /* 街の催しの札。2〜3枚を横に並べる */
-.machi{list-style:none;margin:0 0 clamp(1.4rem,3vw,2rem);padding:0;
-  display:grid;max-inline-size:34rem}
+/* 2026-12-12 今井「スマホは1つだけ。PCは3つを並べて、それ以上ならスライドショー」
+   「左右にそれぞれのカードの左右がちょっと見えるぐらい出しておいて」。
+   **DOM で組を切らず、横に送れる帯1本にする。**見える枚数は幅で決まるので、
+   同じ作りのままスマホ1枚・パソコン3枚になり、はみ出したぶんは指でなぞって送れる。
+   両隣がのぞくのは、札の幅を 84% にしているから（＝まだ続きがある、の合図）。 */
+.machi{list-style:none;margin:0 0 clamp(1.4rem,3vw,2rem);padding:0 var(--g) .5rem;
+  margin-inline:calc(var(--g) * -1);
+  display:grid;grid-auto-flow:column;grid-auto-columns:84%;
+  gap:clamp(.8rem,2vw,1.3rem);
+  overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);
+  scrollbar-width:none}
+.machi::-webkit-scrollbar{display:none}
+.mc{scroll-snap-align:start}
+@media (min-width:861px){
+  /* パソコンは3枚ならび。3枚までなら送りは起きない */
+  .machi{grid-auto-columns:calc((100% - clamp(.8rem,2vw,1.3rem) * 2) / 3)}
+}
 .machi-car{margin-block-end:clamp(2.5rem,5vw,4rem)}
+/* 全部見えているとき（パソコンで3枚以下）は、送る必要が無いので点を消す */
+.machi-car.no-dots .mc-dots{display:none}
+.mc-dots{margin-block-start:1.1rem}
 /* 2026-12-12 今井「イベントのページもチープすぎる」。
    紙(--white #FBF8F1)と地(--paper #F5F0E6)はほとんど同じ明るさなので、
    背景を変えただけでは札に見えなかった。**影と細い線で浮かせる。** */
@@ -2212,7 +2231,7 @@ p,dd,li{overflow-wrap:anywhere}
 /* ── 押すと開くポップ ──
    closedby="any" で、外を押しても Esc でも閉じる。Safari はまだこの札を知らないので
    shared/site.js に外押しの受け(フォールバック)を書いてある。**両方を保つこと。** */
-.mc-dlg{border:0;padding:clamp(1.6rem,4vw,2.4rem);max-inline-size:min(34rem,calc(100% - 2rem));
+.mc-dlg{border:0;padding:1.3rem 1.25rem 1.4rem;max-inline-size:min(32rem,calc(100% - 1.6rem));
   background:var(--white);color:var(--ink);box-shadow:0 18px 60px rgb(30 24 20 / .3)}
 .mc-dlg::backdrop{background:rgb(30 24 20 / .55)}
 .mc-dlg h3{margin:0 0 1rem;font-family:var(--disp);font-weight:var(--w-disp);

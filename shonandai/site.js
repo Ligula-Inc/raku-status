@@ -492,3 +492,34 @@ document.querySelectorAll('[data-carousel]').forEach(function (root) {
     }
   });
 })();
+
+/* ── 街の催しの帯の点。押すとその札まで滑る／見ている札の点を濃くする ──
+   2026-12-12。送り自体は CSS（scroll-snap）がやる。ここは目印だけ。
+   **3枚以下で全部見えているときは点を出さない**(送る必要が無いので)。 */
+(function () {
+  document.querySelectorAll('[data-mc-car]').forEach(function (car) {
+    var row = car.querySelector('.machi');
+    var dots = [].slice.call(car.querySelectorAll('[data-mc-go]'));
+    var cards = [].slice.call(row.querySelectorAll('.mc'));
+    if (!row || !dots.length) return;
+    function fit() { car.classList.toggle('no-dots', row.scrollWidth <= row.clientWidth + 2); }
+    fit();
+    window.addEventListener('resize', fit);
+    dots.forEach(function (d, i) {
+      d.addEventListener('click', function () {
+        var c = cards[i];
+        if (c) { row.scrollTo({ left: c.offsetLeft - row.offsetLeft, behavior: 'smooth' }); }
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var i = cards.indexOf(e.target);
+          dots.forEach(function (d, n) { d.classList.toggle('on', n === i); });
+        });
+      }, { root: row, threshold: 0.6 });
+      cards.forEach(function (c) { io.observe(c); });
+    }
+  });
+})();

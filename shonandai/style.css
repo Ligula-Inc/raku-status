@@ -1969,21 +1969,27 @@ p,dd,li{overflow-wrap:anywhere}
   .hero-split .hs-ttl{position:absolute;z-index:3;
     top:1.3rem;right:1.1rem;
     background:none;border:0;box-shadow:none;padding:0;
-    max-height:calc(62svh - 4.5rem);gap:.5rem;align-items:flex-start}
+    max-height:calc(62svh - 4.5rem);gap:.9rem;align-items:flex-start}
   /* **白地は箱ではなく字に敷く。**box-decoration-break:clone を付けると、
      縦書きの行（＝柱）ごとに背景と余白が1枚ずつ付く。だから「泊まれる天然温泉」と
      「らく」が別々の短冊になり、短い柱の下に白い空きが残らない。
      -webkit- も書くこと（Safari はこちらしか見ない）。 */
   .hero-split .hs-mark{background:var(--white);
     -webkit-box-decoration-break:clone;box-decoration-break:clone;
-    padding:1.05rem .6rem 1.2rem;
-    box-shadow:0 3px 20px rgb(50 43 41 / .26)}
-  .hero-split .hs-copy{background:none;box-shadow:none;padding:0}
+    padding:1.05rem .42rem 1.2rem;
+    box-shadow:0 2px 14px rgb(50 43 41 / .22)}
+  /* **柱の間隔（縦書きでは line-height）を、短冊の厚みより広く取ること。**
+     短冊の横幅 = 字の太さ + 左右の padding×2。これが柱の間隔を超えると
+     隣の短冊と重なって字が読めなくなる(2026-12-12 に実際そうなった)。
+     字 ≒ 1em、padding 左右で .84rem ぶん。だから間隔は 2.3em 取る。 */
+  .hero-split .hs-copy{background:none;box-shadow:none;padding:0;
+    line-height:2.3}
   /* 脇書きは、細い画面では題字より一段小さく。短冊も一段下げて始める。
      **margin-top と書くこと。**縦書きの要素では margin-block-start が「右」になる */
   .hero-split .hs-waki{font-size:var(--s-micro);margin-top:2.1rem;padding:0}
-  .hero-split .hs-waki .hs-mark{padding:1.1rem .48rem 1.1rem;
-    box-shadow:0 3px 20px rgb(50 43 41 / .22)}
+  .hero-split .hs-waki{line-height:2.4}
+  .hero-split .hs-waki .hs-mark{padding:1.1rem .4rem 1.1rem;
+    box-shadow:0 2px 14px rgb(50 43 41 / .2)}
   /* 題字が抜けた分、下の札は一文から始まる。
      position は付けない(付けると題字の札がこの中を基準にしてしまう)。
      grid の子なので position なしでも z-index は効く */
@@ -2158,34 +2164,69 @@ p,dd,li{overflow-wrap:anywhere}
 .tk-stop:hover,.tk-stop:focus-visible{color:var(--ink);border-color:var(--muted)}
 
 /* 街の催しの札。2〜3枚を横に並べる */
-.machi{list-style:none;margin:0 0 clamp(2.5rem,5vw,4rem);padding:0;
-  display:grid;gap:clamp(1rem,2vw,1.6rem);
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.machi{list-style:none;margin:0 0 clamp(1.4rem,3vw,2rem);padding:0;
+  display:grid;max-inline-size:34rem}
+.machi-car{margin-block-end:clamp(2.5rem,5vw,4rem)}
 /* 2026-12-12 今井「イベントのページもチープすぎる」。
    紙(--white #FBF8F1)と地(--paper #F5F0E6)はほとんど同じ明るさなので、
    背景を変えただけでは札に見えなかった。**影と細い線で浮かせる。** */
-.mc{background:var(--white);padding:clamp(1.3rem,2.6vw,2.1rem);
-  display:grid;gap:.75rem;align-content:start;
-  border:1px solid var(--line);border-block-start:3px solid var(--bengara);
-  box-shadow:0 2px 14px rgb(50 43 41 / .07)}
-.mc h3{margin:0;font-family:var(--disp);font-weight:var(--w-disp);
-  font-size:clamp(1.125rem,1.6vw,1.375rem);letter-spacing:.06em;line-height:1.5}
-/* 時期・ところは、見出しのすぐ下に**ひとかたまり**で置く。
-   dt を小さな朱の札にして、本文(dd)と役目を分ける */
+/* ── 街の催し。1枚ずつ、写真で見せる札 ────────────────────────
+   2026-12-12 今井「イベントは、基本1個だけ、写真で表示させたい。タップしたら
+   文字が書いてあるポップが開く感じで」。おもては写真と名前だけ、中身はポップへ。 */
+.mc{list-style:none;margin:0;padding:0}
+.mc-btn{display:block;inline-size:100%;text-align:start;cursor:pointer;
+  background:var(--white);border:1px solid var(--line);padding:0 0 1.25rem;
+  box-shadow:0 2px 14px rgb(50 43 41 / .07);
+  transition:box-shadow var(--t),transform var(--t)}
+.mc-btn:hover{box-shadow:0 6px 24px rgb(50 43 41 / .13);transform:translateY(-2px)}
+.mc-btn:focus-visible{outline:2px solid var(--yu);outline-offset:3px}
+/* 写真。**下の縁を波形に切る**(2026-12-12 今井「このなみなみ結構可愛い」)。
+   半円を並べたマスクで抜く。-webkit- も書くこと(Safari はこちらしか見ない)。 */
+.mc-ph{margin:0;position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--paper-2)}
+.mc-ph img{inline-size:100%;block-size:100%;object-fit:cover;display:block}
+.nami{--nami:13px;
+  -webkit-mask:
+    radial-gradient(circle var(--nami) at 50% 0,#0000 98%,#000 100%)
+      50% 100%/calc(var(--nami)*2) var(--nami) repeat-x,
+    linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--nami) + 1px) no-repeat;
+  mask:
+    radial-gradient(circle var(--nami) at 50% 0,#0000 98%,#000 100%)
+      50% 100%/calc(var(--nami)*2) var(--nami) repeat-x,
+    linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--nami) + 1px) no-repeat}
+/* 写真が無い催し。**よその催しの写真を勝手に使わない。**紋を置いて、無いと分かる形に */
+.mc-ph-non{display:grid;place-items:center;
+  background:
+    repeating-linear-gradient(45deg,rgb(179 95 56 / .05) 0 2px,#0000 2px 9px),
+    var(--paper-2)}
+.mc-mon{display:block;color:var(--bengara);opacity:.5}
+.mc-mon svg{inline-size:clamp(3rem,9vw,4.2rem);block-size:auto}
+.mc-ttl{display:block;margin:1.15rem clamp(1.2rem,2.4vw,1.9rem) 0;
+  font-family:var(--disp);font-weight:var(--w-disp);
+  font-size:clamp(1.125rem,1.7vw,1.4rem);letter-spacing:.06em;line-height:1.5;color:var(--ink)}
+.mc-when{display:block;margin:.5rem clamp(1.2rem,2.4vw,1.9rem) 0;
+  font-size:var(--s-small);color:var(--muted)}
+.mc-more{display:inline-block;margin:.95rem clamp(1.2rem,2.4vw,1.9rem) 0;
+  font-size:var(--s-small);font-weight:700;color:var(--bengara);
+  border-bottom:1px solid currentColor;padding-bottom:.15rem}
+.mc-more::after{content:"＋";margin-inline-start:.5em;border:0}
+/* ── 押すと開くポップ ──
+   closedby="any" で、外を押しても Esc でも閉じる。Safari はまだこの札を知らないので
+   shared/site.js に外押しの受け(フォールバック)を書いてある。**両方を保つこと。** */
+.mc-dlg{border:0;padding:clamp(1.6rem,4vw,2.4rem);max-inline-size:min(34rem,calc(100% - 2rem));
+  background:var(--white);color:var(--ink);box-shadow:0 18px 60px rgb(30 24 20 / .3)}
+.mc-dlg::backdrop{background:rgb(30 24 20 / .55)}
+.mc-dlg h3{margin:0 0 1rem;font-family:var(--disp);font-weight:var(--w-disp);
+  font-size:clamp(1.25rem,2.4vw,1.6rem);letter-spacing:.06em;line-height:1.5}
+.mc-x{margin-block-start:1.6rem;background:none;border:1px solid var(--line);
+  padding:.6rem 1.4rem;cursor:pointer;font-size:var(--s-small);color:var(--muted)}
+.mc-x:hover{border-color:var(--bengara);color:var(--bengara)}
 .mc-f{margin:0;display:grid;gap:.3rem;font-size:var(--s-small);
   padding-block:.6rem;border-block:1px solid var(--line)}
 .mc-f > div{display:flex;gap:.7rem;align-items:baseline}
 .mc-f dt{color:var(--bengara);white-space:nowrap;min-width:3.4em;
   font-size:var(--s-micro);letter-spacing:.14em}
 .mc-f dd{margin:0;color:var(--ink);font-weight:600}
-.mc-say{margin:0;font-size:var(--s-small);line-height:1.9;color:var(--muted)}
-/* 細い画面では、札がひとつずつ縦に積まれる。間を少し詰めて、
-   1枚に収まる情報量を増やす(2026-12-12) */
-@media (max-width:640px){
-  .machi{gap:1.1rem}
-  .mc{padding:1.2rem 1.15rem 1.35rem;gap:.65rem}
-  .mc h3{font-size:1.125rem}
-}
+.mc-say{margin:.9rem 0 0;font-size:var(--s-small);line-height:1.9;color:var(--muted)}
 .mc-cta{margin:0}
 /* Instagram は主役ではないので、札の下に小さく敷く */
 .news-machi .ig-col{border-block-start:1px solid var(--line);padding-block-start:clamp(1.6rem,3vw,2.4rem)}

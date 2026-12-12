@@ -466,3 +466,29 @@ document.querySelectorAll('[data-carousel]').forEach(function (root) {
     document.fonts.ready.then(function () { bands.forEach(measure); });
   }
 })();
+
+/* ── 街の催しのポップ。押すと開く、外を押すか Esc で閉じる ──────────
+   2026-12-12 今井「タップしたら文字が書いてあるポップが開く感じで」。
+   <dialog closedby="any"> を使うので、普段は script なしでも閉じられる。
+   **Safari はまだ closedby を知らない。**外押しの受けをここで補う。 */
+(function () {
+  var opens = document.querySelectorAll('[data-dlg]');
+  if (!opens.length) return;
+  var noClosedBy = !('closedBy' in HTMLDialogElement.prototype);
+  opens.forEach(function (b) {
+    var d = document.getElementById(b.getAttribute('data-dlg'));
+    if (!d) return;
+    b.addEventListener('click', function () { d.showModal(); });
+    d.querySelectorAll('[data-dlg-close]').forEach(function (x) {
+      x.addEventListener('click', function () { d.close(); });
+    });
+    if (noClosedBy) {
+      d.addEventListener('click', function (e) {
+        // 押した場所がポップの箱の外なら閉じる(背景を押した、ということ)
+        var r = d.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right ||
+            e.clientY < r.top || e.clientY > r.bottom) { d.close(); }
+      });
+    }
+  });
+})();
